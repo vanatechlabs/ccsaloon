@@ -1,6 +1,6 @@
 "use client";
 
-// SS Luxe Salon — ServicesFaqSection.tsx (Premium Redesign)
+// HiGlow — ServicesFaqSection.tsx (Premium Redesign)
 // Dependencies: lucide-react, framer-motion, React 18+
 // Google Fonts in index.html / layout.tsx:
 // <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -45,10 +45,9 @@ const FAQS = [
 // ─── STYLES ──────────────────────────────────────────────────────────────────
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
 
   .faq-section {
-    background: #090804;
+    background: #18120e;
     padding: 6rem 1.5rem 7rem;
     position: relative;
     overflow: hidden;
@@ -61,7 +60,7 @@ const CSS = `
     top: 0; left: 50%;
     transform: translateX(-50%);
     width: 700px; height: 400px;
-    background: radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%);
+    background: radial-gradient(ellipse, rgba(197,141,100,0.06) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -76,30 +75,30 @@ const CSS = `
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Jost', sans-serif;
     font-size: 10px;
     font-weight: 400;
     letter-spacing: 0.4em;
     text-transform: uppercase;
-    color: #C9A84C;
+    color: #c58d64;
     margin-bottom: 1.1rem;
   }
   .faq-eyebrow .dot {
     width: 4px; height: 4px;
-    background: rgba(201,168,76,0.5);
+    background: rgba(197,141,100,0.5);
     border-radius: 50%;
   }
   .faq-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Tw Cen MT', 'Jost', serif;
     font-size: clamp(2.2rem, 5vw, 3.8rem);
     font-weight: 600;
-    color: #F0E4C4;
+    color: #f2e2d7;
     line-height: 1.1;
     letter-spacing: -0.01em;
   }
   .faq-title em {
     font-style: italic;
-    color: #C9A84C;
+    color: #c58d64;
     font-weight: 400;
   }
   .faq-ornament {
@@ -110,10 +109,10 @@ const CSS = `
     margin: 1.4rem auto 0;
     max-width: 220px;
   }
-  .faq-ornament .dash { flex: 1; height: 1px; background: rgba(201,168,76,0.25); }
+  .faq-ornament .dash { flex: 1; height: 1px; background: rgba(197,141,100,0.25); }
   .faq-ornament .gem {
     width: 6px; height: 6px;
-    background: #C9A84C;
+    background: #c58d64;
     transform: rotate(45deg);
     border-radius: 1px;
     flex-shrink: 0;
@@ -133,8 +132,8 @@ const CSS = `
   /* ── FAQ item ── */
   .faq-item {
     border-radius: 16px;
-    border: 1px solid rgba(201,168,76,0.12);
-    background: linear-gradient(160deg, #131108, #0D0B07);
+    border: 1px solid rgba(197,141,100,0.12);
+    background: linear-gradient(160deg, #1f1711, #1c140f);
     overflow: hidden;
     transition: border-color 0.3s ease;
     position: relative;
@@ -144,12 +143,12 @@ const CSS = `
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    background: linear-gradient(90deg, transparent, rgba(197,141,100,0.3), transparent);
     opacity: 0;
     transition: opacity 0.3s;
   }
   .faq-item.open {
-    border-color: rgba(201,168,76,0.28);
+    border-color: rgba(197,141,100,0.28);
     box-shadow: 0 12px 40px rgba(0,0,0,0.3);
   }
   .faq-item.open::before { opacity: 1; }
@@ -171,42 +170,42 @@ const CSS = `
   .faq-q-wrap { display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 0; }
 
   .faq-num {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Tw Cen MT', 'Jost', serif;
     font-size: 0.75rem;
     font-weight: 400;
     font-style: italic;
-    color: rgba(201,168,76,0.4);
+    color: rgba(197,141,100,0.4);
     flex-shrink: 0;
     min-width: 1.4rem;
     transition: color 0.25s;
   }
-  .faq-item.open .faq-num { color: #C9A84C; }
+  .faq-item.open .faq-num { color: #c58d64; }
 
   .faq-q {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Tw Cen MT', 'Jost', serif;
     font-size: 1.05rem;
     font-weight: 600;
-    color: #DDD3B8;
+    color: #e1d3c8;
     line-height: 1.4;
     transition: color 0.25s;
   }
-  .faq-item.open .faq-q { color: #F0E4C4; }
+  .faq-item.open .faq-q { color: #f2e2d7; }
 
   /* ── Icon circle ── */
   .faq-icon {
     width: 32px; height: 32px;
     border-radius: 50%;
-    border: 1px solid rgba(201,168,76,0.2);
-    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(197,141,100,0.2);
+    background: rgba(197,141,100,0.04);
     display: flex; align-items: center; justify-content: center;
-    color: rgba(201,168,76,0.55);
+    color: rgba(197,141,100,0.55);
     flex-shrink: 0;
     transition: all 0.25s ease;
   }
   .faq-item.open .faq-icon {
-    background: rgba(201,168,76,0.1);
-    border-color: rgba(201,168,76,0.4);
-    color: #C9A84C;
+    background: rgba(197,141,100,0.1);
+    border-color: rgba(197,141,100,0.4);
+    color: #c58d64;
   }
 
   /* ── Answer ── */
@@ -217,15 +216,15 @@ const CSS = `
 
   .faq-answer-divider {
     height: 1px;
-    background: rgba(201,168,76,0.08);
+    background: rgba(197,141,100,0.08);
     margin-bottom: 1.1rem;
   }
 
   .faq-a {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Jost', sans-serif;
     font-size: 14px;
     font-weight: 300;
-    color: #9E9480;
+    color: #a5978e;
     line-height: 1.75;
   }
 
@@ -238,30 +237,30 @@ const CSS = `
     justify-content: center;
     gap: 0.75rem;
     padding: 1.4rem 1.8rem;
-    background: rgba(201,168,76,0.03);
-    border: 1px solid rgba(201,168,76,0.12);
+    background: rgba(197,141,100,0.03);
+    border: 1px solid rgba(197,141,100,0.12);
     border-radius: 14px;
     position: relative;
     z-index: 1;
   }
   .faq-bottom-text {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Jost', sans-serif;
     font-size: 13px;
     font-weight: 300;
-    color: rgba(221,211,184,0.45);
+    color: rgba(225,211,200,0.45);
   }
   .faq-bottom-link {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Jost', sans-serif;
     font-size: 13px;
     font-weight: 500;
-    color: #C9A84C;
+    color: #c58d64;
     text-decoration: none;
     letter-spacing: 0.04em;
     transition: color 0.2s;
-    border-bottom: 1px solid rgba(201,168,76,0.3);
+    border-bottom: 1px solid rgba(197,141,100,0.3);
     padding-bottom: 1px;
   }
-  .faq-bottom-link:hover { color: #E8D08A; border-color: rgba(232,208,138,0.5); }
+  .faq-bottom-link:hover { color: #e4bea2; border-color: rgba(228,190,162,0.5); }
 `;
 
 // ─── COMPONENT ───────────────────────────────────────────────────────────────
@@ -341,7 +340,7 @@ export function ServicesFaqSection() {
 
         {/* ── Still have questions? ── */}
         <div className="faq-bottom">
-          <Sparkles size={14} color="rgba(201,168,76,0.5)" strokeWidth={1.5} />
+          <Sparkles size={14} color="rgba(197,141,100,0.5)" strokeWidth={1.5} />
           <p className="faq-bottom-text">Still have a question?</p>
           <a
             href="https://wa.me/918796047447"

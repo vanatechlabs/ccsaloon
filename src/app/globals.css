@@ -1,14 +1,18 @@
-
 @import "tailwindcss" source(none);
 @source "../";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
+/* HiGlow — beauty & salon …by CityCalls.
+   Brand font Tw Cen MT (Jost, its closest web font, where it isn't installed);
+   Cormorant Garamond for the italic accents. */
 @theme inline {
-  --font-display: "Lato", sans-serif;
-  --font-luxury: "Lato", sans-serif;
-  --font-sans: "Lato", sans-serif;
+  --font-display: "Tw Cen MT", "Tw Cen MT Std", "Jost", sans-serif;
+  --font-luxury: "Cormorant Garamond", "Tw Cen MT", serif;
+  --font-sans: "Jost", "Tw Cen MT", sans-serif;
+  --font-brand: "Tw Cen MT", "Tw Cen MT Std", "Jost", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -37,46 +41,51 @@
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
   --color-rose-gold: var(--rose-gold);
+  --color-coke: var(--coke);
+  --color-cream: var(--cream);
 }
 
 :root {
   --radius: 0.5rem;
 
-  /* Luxury Dark Olive palette */
-  --background: #0e1a0e;
-  --foreground: oklch(1 0 0);                /* #FFFFFF */
-  --secondary: #111d11;
-  --secondary-foreground: oklch(1 0 0);
-  --card: #152415;
-  --card-foreground: oklch(1 0 0);
-  --popover: #152415;
-  --popover-foreground: oklch(1 0 0);
+  /* HiGlow palette: coke brown (the brand colour) with a rose-caramel glow */
+  --coke: #3c3127;
+  --cream: #f5e9e0;
+  --background: #1c1511;
+  --foreground: #fffaf6;
+  --secondary: #231a15;
+  --secondary-foreground: #fffaf6;
+  --card: #2a2019;
+  --card-foreground: #fffaf6;
+  --popover: #2a2019;
+  --popover-foreground: #fffaf6;
 
-  --primary: oklch(0.79 0.135 87);           /* #D4AF37 gold */
-  --primary-foreground: oklch(0.05 0 0);
-  --accent: oklch(0.85 0.16 92);             /* #FFD700 luxe gold */
-  --accent-foreground: oklch(0.05 0 0);
-  --gold: oklch(0.79 0.135 87);
-  --gold-light: oklch(0.85 0.16 92);
-  --rose-gold: oklch(0.78 0.08 70);          /* #E6BE8A */
+  --primary: #c58d64;
+  --primary-foreground: #1c1511;
+  --accent: #e4bda2;
+  --accent-foreground: #1c1511;
+  --gold: #c58d64;
+  --gold-light: #e4bda2;
+  --rose-gold: #e8c4a8;
 
-  --muted: #1a2c1a;
-  --muted-foreground: oklch(0.7 0 0);        /* #A9A9A9 */
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(1 0 0);
+  --muted: #3c3127;
+  --muted-foreground: #bfb0a4;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
 
-  --border: oklch(0.79 0.135 87 / 0.2);      /* gold @ 20% */
-  --input: oklch(0.79 0.135 87 / 0.25);
-  --ring: oklch(0.79 0.135 87 / 0.5);
+  --border: rgba(197, 141, 100, 0.2);
+  --input: rgba(197, 141, 100, 0.25);
+  --ring: rgba(197, 141, 100, 0.5);
 
   /* Brand gradients & shadows */
-  --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #E6BE8A 100%);
-  --gradient-gold-soft: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(255,215,0,0.05));
-  --gradient-dark-veil: linear-gradient(180deg, rgba(14,26,14,0.4) 0%, rgba(14,26,14,0.75) 60%, rgba(14,26,14,0.95) 100%);
-  --gradient-radial-gold: radial-gradient(circle at center, rgba(212,175,55,0.25), transparent 70%);
+  --gradient-gold: linear-gradient(135deg, #b9784f 0%, #e4bda2 50%, #c58d64 100%);
+  --gradient-gold-soft: linear-gradient(135deg, rgba(197,141,100,0.15), rgba(228,189,162,0.05));
+  --gradient-dark-veil: linear-gradient(180deg, rgba(28,21,17,0.4) 0%, rgba(28,21,17,0.75) 60%, rgba(28,21,17,0.95) 100%);
+  --gradient-radial-gold: radial-gradient(circle at center, rgba(197,141,100,0.25), transparent 70%);
+  --gradient-coke: linear-gradient(135deg, #4a3c30 0%, #3c3127 45%, #2a2019 100%);
 
-  --shadow-gold-glow: 0 0 40px rgba(212,175,55,0.35), 0 0 80px rgba(212,175,55,0.15);
-  --shadow-luxe: 0 20px 60px -10px rgba(0,0,0,0.7), 0 0 0 1px rgba(212,175,55,0.15);
+  --shadow-gold-glow: 0 0 40px rgba(197,141,100,0.35), 0 0 80px rgba(197,141,100,0.15);
+  --shadow-luxe: 0 20px 60px -10px rgba(0,0,0,0.7), 0 0 0 1px rgba(197,141,100,0.15);
   --shadow-card: 0 10px 40px -10px rgba(0,0,0,0.5);
 }
 
@@ -114,7 +123,7 @@
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: var(--background); }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #D4AF37, #FFD700);
+    background: linear-gradient(180deg, #cd8653, #ca7f49);
     border-radius: 8px;
   }
 }
@@ -148,28 +157,28 @@
     background: rgba(20, 20, 20, 0.55);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(212, 175, 55, 0.18);
+    border: 1px solid rgba(205,134,83,0.18);
   }
 
   .glass-strong {
     background: rgba(5, 5, 5, 0.78);
     backdrop-filter: blur(28px) saturate(180%);
     -webkit-backdrop-filter: blur(28px) saturate(180%);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    border-bottom: 1px solid rgba(205,134,83,0.18);
   }
 
   .text-stroke {
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(212, 175, 55, 0.55);
+    -webkit-text-stroke: 1.5px rgba(205,134,83,0.55);
   }
   .text-stroke-bold {
     color: transparent;
-    -webkit-text-stroke: 2px #D4AF37;
+    -webkit-text-stroke: 2px #cd8653;
   }
 
   .gold-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    background: linear-gradient(90deg, transparent, #cd8653, transparent);
   }
 
   .hide-scrollbar::-webkit-scrollbar { display: none; }
@@ -202,7 +211,7 @@
     100% { background-position: 200% 0; }
   }
   .animate-shimmer-gold {
-    background: linear-gradient(110deg, transparent 40%, rgba(255,215,0,0.4) 50%, transparent 60%);
+    background: linear-gradient(110deg, transparent 40%, rgba(202,127,73,0.4) 50%, transparent 60%);
     background-size: 200% 100%;
     animation: shimmer-gold 2.5s linear infinite;
   }
@@ -214,8 +223,8 @@
   .animate-float { animation: float-soft 6s ease-in-out infinite; }
 
   @keyframes pulse-gold {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.5); }
-    50% { box-shadow: 0 0 0 12px rgba(212,175,55,0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(205,134,83,0.5); }
+    50% { box-shadow: 0 0 0 12px rgba(205,134,83,0); }
   }
   .animate-pulse-gold { animation: pulse-gold 2s ease-out infinite; }
 
@@ -233,14 +242,73 @@
 
 /* Swiper overrides */
 .swiper-pagination-bullet {
-  background: rgba(255, 215, 0, 0.4) !important;
+  background: rgba(202,127,73,0.4) !important;
   opacity: 1 !important;
 }
 .swiper-pagination-bullet-active {
-  background: #FFD700 !important;
+  background: #ca7f49 !important;
   width: 32px !important;
   border-radius: 4px !important;
 }
 .swiper-button-prev, .swiper-button-next {
-  color: #D4AF37 !important;
+  color: #cd8653 !important;
+}
+
+/* ── HiGlow motion ─────────────────────────────────────────────────────── */
+@layer utilities {
+  .font-brand { font-family: var(--font-brand); }
+  .font-serif-accent { font-family: var(--font-serif); }
+  .bg-coke { background-color: var(--coke); }
+  .bg-gradient-coke { background-image: var(--gradient-coke); }
+
+  .text-gradient-glow {
+    background-image: linear-gradient(110deg, #c58d64 0%, #f3d9c4 45%, #c58d64 60%, #e4bda2 100%);
+    background-size: 220% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: hg-pan 6s ease-in-out infinite;
+  }
+
+  @keyframes hg-pan {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* A soft light sweep across buttons and cards on hover */
+  .hg-shine { position: relative; overflow: hidden; isolation: isolate; }
+  .hg-shine::after {
+    content: "";
+    position: absolute;
+    inset: -50% auto -50% -60%;
+    width: 40%;
+    transform: rotate(18deg) translateX(-120%);
+    background: linear-gradient(90deg, transparent, rgba(255, 240, 228, 0.35), transparent);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hg-shine:hover::after { transform: rotate(18deg) translateX(420%); }
+
+  @keyframes hg-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(197, 141, 100, 0.45); }
+    50% { box-shadow: 0 0 0 10px rgba(197, 141, 100, 0); }
+  }
+  .animate-glow { animation: hg-glow 2.4s ease-out infinite; }
+
+  @keyframes hg-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-rise { animation: hg-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  @keyframes hg-spin-slow { to { transform: rotate(360deg); } }
+  .animate-spin-slow { animation: hg-spin-slow 18s linear infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient-glow, .animate-glow, .animate-rise, .animate-spin-slow, .animate-float, .animate-shimmer-gold, .animate-pulse-gold {
+    animation: none !important;
+  }
+  .hg-shine::after { display: none; }
 }

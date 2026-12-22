@@ -76,7 +76,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(255, 200, 120, ${Math.max(0, p.alpha)})`;
           ctx.shadowBlur = 8;
-          ctx.shadowColor = "#ffcf7a";
+          ctx.shadowColor = "#e6c2a8";
           ctx.fill();
         });
 
@@ -231,8 +231,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
   return (
     <div
       ref={containerRef}
-      aria-label="Loading CityCalls Saloon"
-      className="fixed inset-0 z-[999999] pointer-events-auto select-none overflow-hidden bg-[#0d0202]"
+      aria-label="Loading HiGlow"
+      className="fixed inset-0 z-[999999] pointer-events-auto select-none overflow-hidden bg-[#19130e]"
     >
       {/* Particle Canvas */}
       <canvas
@@ -246,7 +246,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none z-10"
         style={{
           background:
-            "radial-gradient(circle, rgba(255,223,128,0.85) 0%, rgba(212,175,55,0.45) 30%, rgba(20,4,4,0.1) 65%, transparent 80%)",
+            "radial-gradient(circle, rgba(231,197,172,0.85) 0%, rgba(205,134,83,0.45) 30%, rgba(29,22,17,0.1) 65%, transparent 80%)",
           filter: "blur(24px)",
         }}
       />
@@ -257,16 +257,16 @@ export function Preloader({ onComplete }: PreloaderProps) {
         className="absolute top-0 left-0 w-[50.5vw] h-full z-20 overflow-hidden shadow-[20px_0_40px_rgba(0,0,0,0.8)]"
         style={{
           background: `
-            linear-gradient(180deg, rgba(212, 175, 55, 0.10) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0.8) 100%),
+            linear-gradient(180deg, rgba(205,134,83,0.10) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0.8) 100%),
             repeating-linear-gradient(
               90deg,
-              #1a0404 0px,
-              #300808 14px,
-              #4d0d0d 28px,
-              #7a1414 42px,
-              #3d0a0a 56px,
-              #1c0505 70px,
-              #2a0707 84px
+              #201812 0px,
+              #2d2119 14px,
+              #40281a 28px,
+              #663f28 42px,
+              #34261d 56px,
+              #221913 70px,
+              #291f17 84px
             )
           `,
           boxShadow: "inset -14px 0 26px rgba(0,0,0,0.9), 10px 0 30px rgba(0,0,0,0.7)",
@@ -277,7 +277,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
           className="absolute inset-0 pointer-events-none opacity-45"
           style={{
             background:
-              "repeating-linear-gradient(90deg, transparent 0px, rgba(255,180,140,0.14) 42px, transparent 84px)",
+              "repeating-linear-gradient(90deg, transparent 0px, rgba(234,203,182,0.14) 42px, transparent 84px)",
           }}
         />
 
@@ -295,8 +295,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
           className="absolute top-0 right-0 w-[8px] h-full flex flex-col items-center justify-between"
           style={{
             background:
-              "linear-gradient(180deg, #aa822a 0%, #f7e47a 25%, #d4af37 50%, #f7e47a 75%, #8b651b 100%)",
-            boxShadow: "-2px 0 10px rgba(212,175,55,0.6), inset 0 0 4px rgba(255,255,255,0.4)",
+              "linear-gradient(180deg, #b06a39 0%, #e4bda2 25%, #cd8653 50%, #e4bda2 75%, #90552a 100%)",
+            boxShadow: "-2px 0 10px rgba(205,134,83,0.6), inset 0 0 4px rgba(255,255,255,0.4)",
           }}
         >
           {/* Subtle gold stitch pattern dots */}
@@ -304,7 +304,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             className="w-full h-full opacity-60"
             style={{
               backgroundImage:
-                "radial-gradient(circle at 50% 50%, #2a1f06 1.5px, transparent 2px)",
+                "radial-gradient(circle at 50% 50%, #291e17 1.5px, transparent 2px)",
               backgroundSize: "6px 12px",
             }}
           />
@@ -315,8 +315,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
           className="absolute bottom-0 left-0 w-full h-[14px]"
           style={{
             background:
-              "repeating-linear-gradient(90deg, #b8860b 0px, #ffd700 3px, #5c4308 6px)",
-            boxShadow: "0 -2px 10px rgba(212,175,55,0.4)",
+              "repeating-linear-gradient(90deg, #a76230 0px, #ca7f49 3px, #5d371b 6px)",
+            boxShadow: "0 -2px 10px rgba(205,134,83,0.4)",
           }}
         />
 
@@ -324,7 +324,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         <div
           className="absolute top-[48%] left-0 w-full h-[3px] opacity-25 pointer-events-none"
           style={{
-            background: "linear-gradient(90deg, rgba(212,175,55,0.4), transparent)",
+            background: "linear-gradient(90deg, rgba(205,134,83,0.4), transparent)",
           }}
         />
       </div>
@@ -335,16 +335,16 @@ export function Preloader({ onComplete }: PreloaderProps) {
         className="absolute top-0 right-0 w-[50.5vw] h-full z-20 overflow-hidden shadow-[-20px_0_40px_rgba(0,0,0,0.8)]"
         style={{
           background: `
-            linear-gradient(180deg, rgba(212, 175, 55, 0.10) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0.8) 100%),
+            linear-gradient(180deg, rgba(205,134,83,0.10) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0.8) 100%),
             repeating-linear-gradient(
               90deg,
-              #2a0707 0px,
-              #1c0505 14px,
-              #3d0a0a 28px,
-              #7a1414 42px,
-              #4d0d0d 56px,
-              #300808 70px,
-              #1a0404 84px
+              #291f17 0px,
+              #221913 14px,
+              #34261d 28px,
+              #663f28 42px,
+              #40281a 56px,
+              #2d2119 70px,
+              #201812 84px
             )
           `,
           boxShadow: "inset 14px 0 26px rgba(0,0,0,0.9), -10px 0 30px rgba(0,0,0,0.7)",
@@ -355,7 +355,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
           className="absolute inset-0 pointer-events-none opacity-45"
           style={{
             background:
-              "repeating-linear-gradient(90deg, transparent 0px, rgba(255,180,140,0.14) 42px, transparent 84px)",
+              "repeating-linear-gradient(90deg, transparent 0px, rgba(234,203,182,0.14) 42px, transparent 84px)",
           }}
         />
 
@@ -373,8 +373,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
           className="absolute top-0 left-0 w-[8px] h-full flex flex-col items-center justify-between"
           style={{
             background:
-              "linear-gradient(180deg, #aa822a 0%, #f7e47a 25%, #d4af37 50%, #f7e47a 75%, #8b651b 100%)",
-            boxShadow: "2px 0 10px rgba(212,175,55,0.6), inset 0 0 4px rgba(255,255,255,0.4)",
+              "linear-gradient(180deg, #b06a39 0%, #e4bda2 25%, #cd8653 50%, #e4bda2 75%, #90552a 100%)",
+            boxShadow: "2px 0 10px rgba(205,134,83,0.6), inset 0 0 4px rgba(255,255,255,0.4)",
           }}
         >
           {/* Subtle gold stitch pattern dots */}
@@ -382,7 +382,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             className="w-full h-full opacity-60"
             style={{
               backgroundImage:
-                "radial-gradient(circle at 50% 50%, #2a1f06 1.5px, transparent 2px)",
+                "radial-gradient(circle at 50% 50%, #291e17 1.5px, transparent 2px)",
               backgroundSize: "6px 12px",
             }}
           />
@@ -393,8 +393,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
           className="absolute bottom-0 right-0 w-full h-[14px]"
           style={{
             background:
-              "repeating-linear-gradient(90deg, #b8860b 0px, #ffd700 3px, #5c4308 6px)",
-            boxShadow: "0 -2px 10px rgba(212,175,55,0.4)",
+              "repeating-linear-gradient(90deg, #a76230 0px, #ca7f49 3px, #5d371b 6px)",
+            boxShadow: "0 -2px 10px rgba(205,134,83,0.4)",
           }}
         />
 
@@ -402,7 +402,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         <div
           className="absolute top-[48%] right-0 w-full h-[3px] opacity-25 pointer-events-none"
           style={{
-            background: "linear-gradient(270deg, rgba(212,175,55,0.4), transparent)",
+            background: "linear-gradient(270deg, rgba(205,134,83,0.4), transparent)",
           }}
         />
       </div>
@@ -413,17 +413,17 @@ export function Preloader({ onComplete }: PreloaderProps) {
         className="absolute top-0 left-0 w-full h-[60px] md:h-[80px] z-25 pointer-events-none overflow-hidden"
         style={{
           background: `
-            linear-gradient(180deg, #3d0a0a 0%, #1c0505 70%, #0a0202 100%)
+            linear-gradient(180deg, #34261d 0%, #221913 70%, #18110d 100%)
           `,
           boxShadow: "0 10px 30px rgba(0,0,0,0.85)",
-          borderBottom: "2px solid #d4af37",
+          borderBottom: "2px solid #cd8653",
         }}
       >
         {/* Scalloped / Drapery swag arches along valance */}
         <div
           className="w-full h-full opacity-35"
           style={{
-            backgroundImage: `radial-gradient(circle at 50% -20%, #7a1a1a 30%, transparent 70%)`,
+            backgroundImage: `radial-gradient(circle at 50% -20%, #67422d 30%, transparent 70%)`,
             backgroundSize: "120px 80px",
           }}
         />
@@ -432,8 +432,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
           className="absolute bottom-0 left-0 w-full h-[4px]"
           style={{
             background:
-              "repeating-linear-gradient(90deg, #aa822a 0px, #f7e47a 10px, #d4af37 20px, #aa822a 30px)",
-            boxShadow: "0 0 10px #ffd700",
+              "repeating-linear-gradient(90deg, #b06a39 0px, #e4bda2 10px, #cd8653 20px, #b06a39 30px)",
+            boxShadow: "0 0 10px #ca7f49",
           }}
         />
       </div>
@@ -443,26 +443,26 @@ export function Preloader({ onComplete }: PreloaderProps) {
         ref={emblemRef}
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 flex flex-col items-center justify-center pointer-events-none"
         style={{
-          filter: "drop-shadow(0 15px 35px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 30px rgba(212, 175, 55, 0.4))",
+          filter: "drop-shadow(0 15px 35px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 30px rgba(205,134,83,0.4))",
         }}
       >
         {/* Outer Circular Royal Medallion */}
-        <div className="relative w-[130px] h-[130px] md:w-[160px] md:h-[160px] rounded-full flex items-center justify-center p-[3px] bg-gradient-to-tr from-[#997524] via-[#f7e47a] to-[#d4af37] shadow-[0_0_40px_rgba(212,175,55,0.45)]">
+        <div className="relative w-[130px] h-[130px] md:w-[160px] md:h-[160px] rounded-full flex items-center justify-center p-[3px] bg-gradient-to-tr from-[#a06032] via-[#e4bda2] to-[#cd8653] shadow-[0_0_40px_rgba(205,134,83,0.45)]">
           {/* Inner dark core */}
-          <div className="w-full h-full rounded-full bg-[#1a0505] border border-[#d4af37]/40 flex flex-col items-center justify-center relative overflow-hidden backdrop-blur-md">
+          <div className="w-full h-full rounded-full bg-[#211812] border border-[#cd8653]/40 flex flex-col items-center justify-center relative overflow-hidden backdrop-blur-md">
             {/* Shimmer light bar passing over badge */}
             <div
               className="curtain-shimmer-line absolute top-0 -left-[120%] w-[80%] h-full pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), rgba(247,228,122,0.8), transparent)",
+                  "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), rgba(228,189,162,0.8), transparent)",
                 transform: "skewX(-25deg)",
               }}
             />
 
             {/* Stylized Scissors & Crown Monogram Icon */}
             <svg
-              className="w-10 h-10 md:w-12 md:h-12 text-[#f7e47a] mb-1 drop-shadow-[0_2px_8px_rgba(247,228,122,0.6)]"
+              className="w-10 h-10 md:w-12 md:h-12 text-[#e4bda2] mb-1 drop-shadow-[0_2px_8px_rgba(228,189,162,0.6)]"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -482,15 +482,15 @@ export function Preloader({ onComplete }: PreloaderProps) {
         {/* Brand Name — matches the real CityCalls logo styling */}
         <div className="mt-6 text-center flex flex-col items-center">
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-none">
-            <span className="text-[#8CC63F] drop-shadow-[0_2px_10px_rgba(140,198,63,0.45)]">City</span>
+            <span className="text-[#c18458] drop-shadow-[0_2px_10px_rgba(193,132,88,0.45)]">City</span>
             <span className="text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">Calls</span>
           </h1>
           <div className="flex items-center gap-3 mt-3">
-            <span className="w-8 md:w-14 h-[1px] bg-gradient-to-r from-transparent to-[#d4af37]" />
-            <span className="text-[9px] md:text-[11px] uppercase tracking-[0.4em] text-[#e6be8a] font-light">
+            <span className="w-8 md:w-14 h-[1px] bg-gradient-to-r from-transparent to-[#cd8653]" />
+            <span className="text-[9px] md:text-[11px] uppercase tracking-[0.4em] text-[#e4bda1] font-light">
               Beauty &amp; Salon
             </span>
-            <span className="w-8 md:w-14 h-[1px] bg-gradient-to-l from-transparent to-[#d4af37]" />
+            <span className="w-8 md:w-14 h-[1px] bg-gradient-to-l from-transparent to-[#cd8653]" />
           </div>
         </div>
       </div>
@@ -499,7 +499,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
       <button
         onClick={handleSkip}
         type="button"
-        className="absolute bottom-6 right-6 z-50 px-4 py-2 rounded-full border border-[#d4af37]/40 bg-[#1a0505]/80 hover:bg-[#2a0808] text-[#f7e47a] text-[11px] uppercase tracking-[0.2em] font-medium transition-all duration-300 hover:scale-105 hover:border-[#ffd700] hover:shadow-[0_0_15px_rgba(212,175,55,0.4)] backdrop-blur-md cursor-pointer"
+        className="absolute bottom-6 right-6 z-50 px-4 py-2 rounded-full border border-[#cd8653]/40 bg-[#211812]/80 hover:bg-[#2a1f18] text-[#e4bda2] text-[11px] uppercase tracking-[0.2em] font-medium transition-all duration-300 hover:scale-105 hover:border-[#ca7f49] hover:shadow-[0_0_15px_rgba(205,134,83,0.4)] backdrop-blur-md cursor-pointer"
       >
         Enter Salon &rarr;
       </button>

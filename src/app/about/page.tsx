@@ -8,11 +8,11 @@ import { TimelineSection } from "@/components/about/TimelineSection/TimelineSect
 import { TeamSection } from "@/components/about/TeamSection/TeamSection";
 
 export const metadata: Metadata = {
-  title: `About — ${SITE.name}`,
-  description: "Inside CityCalls Saloon — our story, our team, our award-winning craft.",
+  title: "About",
+  description: "Inside HiGlow — our story, our team, our award-winning craft.",
   openGraph: {
     title: `About — ${SITE.name}`,
-    description: "Meet the team and the philosophy behind CityCalls Saloon.",
+    description: "Meet the team and the philosophy behind HiGlow.",
     url: "/about",
     images: ["/assets/about-interior.jpg"],
   },

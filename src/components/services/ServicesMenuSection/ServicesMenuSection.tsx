@@ -1,283 +1,198 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Sparkles, Scissors, Droplets, HandMetal, Brush, Wand2, Search, Phone, ArrowRight } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Clock, Home, Phone, Search, Sparkles, X } from "lucide-react";
+import { SITE } from "@/data/site";
+import { SERVICE_CATEGORIES, ServiceCategoryKey, ServiceItem, formatDuration, formatPrice, servicePath } from "@/data/services";
+import { useBooking } from "@/components/layout/BookingDrawer/BookingDrawer";
+import { cn } from "@/lib/utils";
 
-const CATEGORIES = [
-  {
-    key: "beauty",
-    icon: Sparkles,
-    title: "Beauty Services",
-    items: [
-      { name: "Eyebrows", price: 40 },
-      { name: "Upper Lips", price: 20 },
-      { name: "Forehead", price: 20 },
-      { name: "Chin", price: 20 },
-      { name: "Eyebrows (Wax)", price: 100 },
-      { name: "Upper Lips (Wax)", price: 60 },
-      { name: "Forehead (Wax)", price: 40 },
-      { name: "Chin (Wax)", price: 40 },
-      { name: "Side Lock Wax", price: 200 },
-      { name: "Face Wax", price: 400 },
-      { name: "Under Arms (Normal)", price: 80 },
-      { name: "Under Arms (Rica)", price: 100 },
-      { name: "Hand Wax (Normal)", price: 250 },
-      { name: "Half Legs Wax (Normal)", price: 400 },
-      { name: "Full Legs Wax (Normal)", price: 600 },
-      { name: "Hand Wax (Rica)", price: 400 },
-      { name: "Half Legs Wax (Rica)", price: 500 },
-      { name: "Full Legs Wax (Rica)", price: 800 },
-      { name: "B. Wax (Normal)", price: 1500, popular: true },
-      { name: "B. Wax (Rica)", price: 2000 },
-    ],
-  },
-  {
-    key: "hair",
-    icon: Scissors,
-    title: "Hair Services",
-    items: [
-      { name: "Headwash", price: 200 },
-      { name: "Blow Dryer", price: 300 },
-      { name: "Hair Spa (Basic)", price: 800 },
-      { name: "Hair Spa (Advance)", price: 1200 },
-      { name: "Baby Haircuts", price: 250 },
-      { name: "Haircuts", price: 500 },
-      { name: "Smoothing / Rebonding", price: 3000, popular: true },
-      { name: "Keratin", price: 2500, popular: true },
-      { name: "Botox", price: 3500 },
-      { name: "Nenoplastia", price: 5000 },
-      { name: "Highlights Per Stick", price: 250 },
-      { name: "Global Color", price: 3000 },
-      { name: "Highlights + Global Color", price: 5000 },
-      { name: "Hair Ironing", price: 500 },
-      { name: "Hair Curls", price: 700 },
-      { name: "Advance Hairstyling", price: 1000 },
-    ],
-  },
-  {
-    key: "facials",
-    icon: Droplets,
-    title: "Facials",
-    items: [
-      { name: "Cleanup", price: 800 },
-      { name: "Face Bleach", price: 200 },
-      { name: "Full Back Bleach", price: 200 },
-      { name: "Face Dtan", price: 500 },
-      { name: "Skin Brightening Mask", price: 500 },
-      { name: "VLCC Facial", price: 1000 },
-      { name: "Lotus Facial", price: 1500, popular: true },
-      { name: "Kanpeki", price: 2000 },
-      { name: "O3+ Facial", price: 2500 },
-      { name: "Hydra Facial", price: 3500, popular: true },
-    ],
-  },
-  {
-    key: "mani-pedi",
-    icon: HandMetal,
-    title: "Mani / Pedi Services",
-    items: [
-      { name: "Manicure (Basic)", price: 500 },
-      { name: "Manicure (Deluxe)", price: 800, popular: true },
-      { name: "Foot Massage", price: 350 },
-      { name: "Pedicure (Basic)", price: 800 },
-      { name: "Pedicure (Deluxe)", price: 1200, popular: true },
-    ],
-  },
-  {
-    key: "makeup",
-    icon: Brush,
-    title: "Makeup",
-    items: [
-      { name: "Basic Makeup", price: 1500 },
-      { name: "Party Makeup", price: 2500, popular: true },
-      { name: "HD Party Makeup", price: 3500 },
-      { name: "HD + Airbrush Party Makeup", price: 5000 },
-      { name: "Engagement Makeup", price: 8000 },
-      { name: "Reception Makeup", price: 10000 },
-      { name: "Bridal Makeup", price: 15000, popular: true },
-    ],
-  },
-  {
-    key: "nails",
-    icon: Wand2,
-    title: "Nail Services",
-    items: [
-      { name: "Nail Paint Overlay", price: 600 },
-      { name: "Nail Extension", price: 800 },
-      { name: "Acrylic Nails Extensions", price: 1400 },
-      { name: "Gel Nail Extensions", price: 1200, popular: true },
-      { name: "French Nails Art", price: 300 },
-      { name: "Ombre Nails Art", price: 400 },
-      { name: "Cat Eye Nail Art", price: 600 },
-      { name: "Advance Chrome Nail Art", price: 200 },
-      { name: "Brush Nail Art Per Finger", price: 50 },
-      { name: "Poly Gel Nail", price: 1400 },
-    ],
-  },
-];
+type Tab = "all" | ServiceCategoryKey;
 
-const WHATSAPP = "https://wa.me/917428808884";
+function ServiceCard({ item, index }: { item: ServiceItem; index: number }) {
+  const { openBooking } = useBooking();
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.45, delay: Math.min(index, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
+      className="hg-shine group relative flex flex-col rounded-2xl border border-[rgba(197,141,100,0.16)] bg-gradient-to-br from-[#2a2019] to-[#1f1712] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-[rgba(197,141,100,0.5)] hover:shadow-[0_18px_50px_-12px_rgba(197,141,100,0.25)]"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-brand text-[19px] leading-snug text-[#fffaf6]">
+          <Link href={servicePath(item.slug)} className="after:absolute after:inset-0 after:content-['']">
+            {item.name}
+          </Link>
+        </h3>
+        <p className="shrink-0 font-brand text-xl text-[#e4bda2]">{formatPrice(item.price)}</p>
+      </div>
+      <p className="mt-2 flex-1 text-[13px] leading-relaxed text-[rgba(245,233,224,0.62)]">{item.description}</p>
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[rgba(245,233,224,0.55)]">
+          <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {formatDuration(item.duration)}</span>
+          {item.popular && (
+            <span className="rounded-full border border-[rgba(197,141,100,0.45)] bg-[rgba(197,141,100,0.1)] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#e4bda2]">
+              Popular
+            </span>
+          )}
+          {item.atHome && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[rgba(255,250,246,0.06)] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.15em]">
+              <Home className="h-3 w-3" /> At home
+            </span>
+          )}
+        </div>
+        {/* Above the card-wide link, so it opens the booking form instead */}
+        <button
+          type="button"
+          onClick={() => openBooking(item.slug)}
+          className="relative z-[2] inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#c58d64] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1c1511] transition-all duration-300 hover:bg-[#e4bda2] hover:shadow-[0_0_24px_rgba(197,141,100,0.45)]"
+        >
+          Book <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+        </button>
+      </div>
+    </motion.article>
+  );
+}
 
 export function ServicesMenuSection() {
-  const [active, setActive] = useState("all");
+  const [active, setActive] = useState<Tab>("all");
   const [query, setQuery] = useState("");
 
+  // /services#makeup opens that category (links from the home page).
+  useEffect(() => {
+    const pick = () => {
+      const hash = window.location.hash.slice(1);
+      if (SERVICE_CATEGORIES.some((c) => c.key === hash)) {
+        setActive(hash as ServiceCategoryKey);
+        document.getElementById("service-menu")?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+    pick();
+    window.addEventListener("hashchange", pick);
+    return () => window.removeEventListener("hashchange", pick);
+  }, []);
+
   const visible = useMemo(() => {
-    const pool = active === "all" ? CATEGORIES : CATEGORIES.filter((c) => c.key === active);
-    if (!query.trim()) return pool;
-    const q = query.toLowerCase();
+    const pool = active === "all" ? SERVICE_CATEGORIES : SERVICE_CATEGORIES.filter((c) => c.key === active);
+    const q = query.trim().toLowerCase();
+    if (!q) return pool;
     return pool
-      .map((c) => ({
-        ...c,
-        items: c.items.filter((i) => i.name.toLowerCase().includes(q)),
-      }))
+      .map((c) => ({ ...c, items: c.items.filter((i) => `${i.name} ${i.description}`.toLowerCase().includes(q)) }))
       .filter((c) => c.items.length > 0);
   }, [active, query]);
 
+  const total = SERVICE_CATEGORIES.reduce((n, c) => n + c.items.length, 0);
+
   return (
-    <div className="bg-[#0e0c09] text-[#f5edd8] min-h-screen font-['Jost',sans-serif]">
-      {/* ── Hero / Header ── */}
-      <header className="relative px-6 pt-24 pb-12 text-center border-b border-[rgba(201,168,76,0.15)]">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-16 bg-gradient-to-b from-transparent to-[#c9a84c]" />
-        
-        <p className="mb-4 text-[14px] font-medium tracking-[0.35em] uppercase text-[#c9a84c]">
-          Established in Excellence
-        </p>
-        <h1 className="font-['Cormorant_Garamond',serif] text-[clamp(2.5rem,6vw,4.5rem)] font-light leading-[1.05] text-[#f5edd8]">
-          SS <em className="italic text-[#c9a84c]">Luxe</em> Salon
-        </h1>
-        
-        <div className="mx-auto my-6 flex max-w-[260px] items-center justify-center gap-4">
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#c9a84c]" />
-          <div className="h-1.5 w-1.5 rotate-45 bg-[#c9a84c]" />
-          <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#c9a84c]" />
-        </div>
-        
-        <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[rgba(232,215,140,0.45)]">
-          Service Price List
+    <div id="service-menu" className="scroll-mt-20 bg-[#1c1511] text-[#f5e9e0]">
+      {/* ── Header ── */}
+      <header className="relative overflow-hidden px-6 pb-12 pt-20 text-center">
+        <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-[rgba(197,141,100,0.16)] blur-[110px]" />
+        <motion.p initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="eyebrow mb-4">
+          The HiGlow menu
+        </motion.p>
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="font-brand text-[clamp(2.3rem,5.5vw,4rem)] leading-[1.05] text-[#fffaf6]"
+        >
+          {total} services, <span className="text-gradient-glow">one glow</span>
+        </motion.h2>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[rgba(245,233,224,0.6)]">
+          Transparent prices, no hidden charges. Tap <b className="text-[#e4bda2]">Book</b> on any service to pick a slot and pay online — or pay at your visit.
         </p>
       </header>
 
-      {/* ── Filters & Search ── */}
-      <div className="sticky top-[57px] xl:top-[65px] z-40 bg-[rgba(14,12,9,0.95)] px-6 py-6 border-b border-[rgba(201,168,76,0.15)] backdrop-blur-md">
-        <div className="mx-auto max-w-7xl flex flex-col items-center justify-between gap-6 lg:flex-row">
-          
-          {/* Categories */}
-          <nav className="flex w-full overflow-x-auto hide-scrollbar gap-2 lg:w-auto" aria-label="Filter services">
-            {[{ key: "all", label: "All Services" }, ...CATEGORIES.map((c) => ({ key: c.key, label: c.title }))].map((t) => (
+      {/* ── Filters & search ── */}
+      <div className="sticky top-[57px] z-40 border-y border-[rgba(197,141,100,0.15)] bg-[rgba(28,21,17,0.92)] px-4 py-4 backdrop-blur-md xl:top-[65px]">
+        <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <nav className="hide-scrollbar flex gap-2 overflow-x-auto" aria-label="Filter services">
+            {[{ key: "all" as Tab, label: "All" }, ...SERVICE_CATEGORIES.map((c) => ({ key: c.key as Tab, label: c.title }))].map((t) => (
               <button
                 key={t.key}
+                type="button"
                 onClick={() => setActive(t.key)}
-                className={`whitespace-nowrap rounded-full border px-5 py-2.5 text-[10px] font-medium tracking-[0.2em] uppercase transition-all duration-300 ${
-                  active === t.key
-                    ? "border-[#c9a84c] bg-[#c9a84c] text-[#0e0c09]"
-                    : "border-[rgba(201,168,76,0.25)] text-[rgba(245,237,216,0.6)] hover:border-[#c9a84c] hover:text-[#f5edd8]"
-                }`}
+                className={cn(
+                  "relative whitespace-nowrap rounded-full px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300",
+                  active === t.key ? "text-[#1c1511]" : "text-[rgba(245,233,224,0.65)] hover:text-[#fffaf6]"
+                )}
               >
-                {t.label}
+                {active === t.key && (
+                  <motion.span layoutId="menu-tab" className="absolute inset-0 rounded-full bg-gradient-to-r from-[#c58d64] to-[#e4bda2]" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
+                )}
+                <span className="relative">{t.label}</span>
               </button>
             ))}
           </nav>
-
-          {/* Search */}
-          <div className="relative w-full max-w-[260px] shrink-0">
-            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#c9a84c]" />
+          <div className="relative w-full shrink-0 lg:max-w-[280px]">
+            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#c58d64]" />
             <input
               type="search"
-              placeholder="Search a service..."
+              placeholder="Search a service…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full rounded-full border border-[rgba(201,168,76,0.25)] bg-[rgba(255,255,255,0.02)] py-3 pl-12 pr-6 text-sm text-[#f5edd8] placeholder-[rgba(245,237,216,0.3)] outline-none transition-all focus:border-[#c9a84c]"
+              className="w-full rounded-full border border-[rgba(197,141,100,0.25)] bg-[rgba(255,250,246,0.03)] py-2.5 pl-11 pr-10 text-sm text-[#fffaf6] placeholder:text-[rgba(245,233,224,0.35)] outline-none transition-all focus:border-[#c58d64] focus:shadow-[0_0_0_4px_rgba(197,141,100,0.12)]"
             />
+            {query && (
+              <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-[rgba(245,233,224,0.5)] hover:text-[#fffaf6]">
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
         </div>
       </div>
 
-      {/* ── Grid ── */}
-      <main className="mx-auto max-w-7xl px-6 py-16">
+      {/* ── Menu ── */}
+      <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         {visible.length === 0 && (
           <div className="py-24 text-center">
-            <p className="text-sm font-light tracking-[0.1em] text-[rgba(245,237,216,0.4)]">
-              No services found for "{query}"
-            </p>
+            <Sparkles className="mx-auto mb-4 h-8 w-8 text-[#c58d64]" />
+            <p className="text-sm text-[rgba(245,233,224,0.55)]">No services found for “{query}”. Try another word, or call us.</p>
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {visible.map((cat) => (
-            <article
-              key={cat.key}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[rgba(201,168,76,0.15)] bg-[#12100d] transition-all duration-500 hover:border-[rgba(201,168,76,0.4)] hover:shadow-[0_8px_30px_rgba(201,168,76,0.08)]"
-            >
-              {/* Card Header */}
-              <div className="flex items-center gap-4 border-b border-[rgba(201,168,76,0.1)] px-7 py-6">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[rgba(201,168,76,0.3)] bg-[rgba(201,168,76,0.08)] text-[#c9a84c] transition-transform duration-500 group-hover:scale-110">
-                  <cat.icon className="h-5 w-5" strokeWidth={1.5} />
+        <div className="space-y-16">
+          {visible.map((category) => (
+            <section key={category.key} aria-labelledby={`cat-${category.key}`}>
+              <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl ring-1 ring-[rgba(197,141,100,0.35)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={category.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#c58d64]">{category.tagline}</p>
+                    <h2 id={`cat-${category.key}`} className="font-brand text-3xl text-[#fffaf6]">{category.title}</h2>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="font-['Cormorant_Garamond',serif] text-2xl font-semibold text-[#f5edd8]">
-                    {cat.title}
-                  </h2>
-                  <p className="mt-1 text-[9px] font-medium tracking-[0.15em] uppercase text-[rgba(201,168,76,0.6)]">
-                    {cat.items.length} services
-                  </p>
-                </div>
+                <p className="max-w-md text-[13px] leading-relaxed text-[rgba(245,233,224,0.55)] sm:text-right">{category.description}</p>
               </div>
-
-              {/* Items List */}
-              <ul className="flex-1 divide-y divide-dashed divide-[rgba(201,168,76,0.1)] px-3 py-2">
-                {cat.items.map((item) => (
-                  <li
-                    key={item.name}
-                    className="flex items-center justify-between gap-4 rounded-lg px-4 py-3.5 transition-colors hover:bg-[rgba(201,168,76,0.04)]"
-                  >
-                    <div className="flex flex-1 items-center gap-3">
-                      <span className="text-[13.5px] font-light text-[#e0d6c1]">
-                        {item.name}
-                      </span>
-                      {item.popular && (
-                        <span className="rounded-full border border-[rgba(201,168,76,0.4)] bg-[rgba(201,168,76,0.05)] px-2 py-0.5 text-[7px] font-medium tracking-[0.15em] uppercase text-[#c9a84c]">
-                          Popular
-                        </span>
-                      )}
-                    </div>
-                    <span className="shrink-0 font-['Cormorant_Garamond',serif] text-[1.15rem] font-semibold text-[#c9a84c]">
-                      <span className="mr-0.5 text-xs opacity-70 font-sans font-light">₹</span>
-                      {item.price.toLocaleString("en-IN")}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Card Footer */}
-              <div className="border-t border-[rgba(201,168,76,0.1)] p-5">
-                <a
-                  href={WHATSAPP}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[rgba(201,168,76,0.4)] px-6 py-3.5 text-[10px] font-medium tracking-[0.25em] uppercase text-[#c9a84c] transition-all duration-300 hover:bg-[#c9a84c] hover:text-[#0e0c09]"
-                >
-                  Book {cat.title}
-                  <ArrowRight className="h-3 w-3" />
-                </a>
-              </div>
-            </article>
+              <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <AnimatePresence mode="popLayout">
+                  {category.items.map((item, i) => <ServiceCard key={item.slug} item={item} index={i} />)}
+                </AnimatePresence>
+              </motion.div>
+            </section>
           ))}
         </div>
       </main>
 
-      {/* ── Footer ── */}
-      <footer className="border-t border-[rgba(201,168,76,0.15)] bg-[#0a0806] px-6 py-16 text-center">
-        <p className="font-['Cormorant_Garamond',serif] text-3xl font-light italic text-[rgba(245,237,216,0.7)]">
-          Beauty Begins Here, Confidence Stays Forever.
-        </p>
-        <div className="mx-auto mt-8 mb-6 h-px w-24 bg-[rgba(201,168,76,0.3)]" />
-        <p className="mb-4 text-[9px] font-medium tracking-[0.3em] uppercase text-[rgba(201,168,76,0.6)]">
-          Book Your Appointment Today
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-6 text-lg font-light text-[#c9a84c]">
-          <a href="tel:7428808884" className="flex items-center gap-2 transition-colors hover:text-[#f5edd8]">
-            <Phone className="h-4 w-4" /> 7428808884
+      {/* ── Help ── */}
+      <footer className="border-t border-[rgba(197,141,100,0.15)] bg-gradient-coke px-6 py-14 text-center">
+        <p className="font-serif-accent text-3xl italic text-[rgba(245,233,224,0.85)]">Not sure what to pick?</p>
+        <p className="mx-auto mt-3 max-w-md text-sm text-[rgba(245,233,224,0.6)]">Our beauty experts will suggest the right service for your hair and skin.</p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a href={`tel:${SITE.phonesRaw[0]}`} className="hg-shine inline-flex items-center gap-2 rounded-full bg-[#c58d64] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1c1511]">
+            <Phone className="h-4 w-4" /> {SITE.phones[0]}
+          </a>
+          <a href={SITE.socials.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[rgba(197,141,100,0.45)] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#e4bda2] transition-colors hover:bg-[rgba(197,141,100,0.1)]">
+            WhatsApp us
           </a>
         </div>
       </footer>

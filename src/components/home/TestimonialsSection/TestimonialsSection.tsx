@@ -5,7 +5,7 @@ import { useState } from "react";
 const TESTIMONIALS = [
   {
     quote:
-      "I have been to high-end salons across the world. CityCalls Saloon stands proudly among them — same quality, warmer hospitality.",
+      "I have been to high-end salons across the world. HiGlow stands proudly among them — same quality, warmer hospitality.",
     name: "Neha Sinha",
     role: "Fashion Editor",
     rating: 5,
@@ -32,7 +32,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "My bridal look was beyond a dream. The team at CityCalls Saloon made me feel like absolute royalty — every detail was perfection.",
+      "My bridal look was beyond a dream. The team at HiGlow made me feel like absolute royalty — every detail was perfection.",
     name: "Priya Verma",
     role: "Bride · 2025",
     rating: 5,
@@ -67,15 +67,14 @@ export function TestimonialsSection() {
     <section
       style={{
         background:
-          "linear-gradient(135deg, #0f0c0a 0%, #1a1410 40%, #0f0c0a 100%)",
+          "linear-gradient(135deg, #1e1611 0%, #261c15 40%, #1e1611 100%)",
         padding: "48px 0 64px",
-        fontFamily: "'Montserrat', sans-serif",
+        fontFamily: "var(--font-sans)",
         position: "relative",
         overflow: "hidden",
       }}
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
 
         .marquee-container {
           overflow: hidden;
@@ -114,11 +113,11 @@ export function TestimonialsSection() {
         }
         .marquee-container::before {
           left: 0;
-          background: linear-gradient(to right, #0f0c0a, transparent);
+          background: linear-gradient(to right, #1e1611, transparent);
         }
         .marquee-container::after {
           right: 0;
-          background: linear-gradient(to left, #0f0c0a, transparent);
+          background: linear-gradient(to left, #1e1611, transparent);
         }
       `}</style>
 
@@ -132,7 +131,7 @@ export function TestimonialsSection() {
           width: 320,
           height: 1,
           background:
-            "linear-gradient(90deg, transparent, #c9a96e, transparent)",
+            "linear-gradient(90deg, transparent, #c8a083, transparent)",
         }}
       />
 
@@ -146,7 +145,7 @@ export function TestimonialsSection() {
           width: 320,
           height: 1,
           background:
-            "linear-gradient(90deg, transparent, #c9a96e, transparent)",
+            "linear-gradient(90deg, transparent, #c8a083, transparent)",
         }}
       />
 
@@ -156,7 +155,7 @@ export function TestimonialsSection() {
           textAlign: "center",
           fontSize: 10,
           letterSpacing: "0.35em",
-          color: "#c9a96e",
+          color: "#c8a083",
           fontWeight: 500,
           textTransform: "uppercase",
           marginBottom: 10,
@@ -172,13 +171,13 @@ export function TestimonialsSection() {
           fontFamily: "'Cormorant Garamond', serif",
           fontSize: 40,
           fontWeight: 400,
-          color: "#f5efe6",
+          color: "#f2e9e3",
           marginBottom: 48,
           lineHeight: 1.2,
         }}
       >
         Loved By Our{" "}
-        <span style={{ color: "#c9a96e", fontStyle: "italic" }}>Clients</span>
+        <span style={{ color: "#c8a083", fontStyle: "italic" }}>Clients</span>
       </h2>
 
       {/* Marquee Track */}
@@ -208,14 +207,14 @@ function TestimonialCard({
         width: "320px", // Fixed width to ensure 4 fit cleanly
         minWidth: "320px",
         background: testimonial.featured
-          ? "rgba(201, 169, 110, 0.04)"
+          ? "rgba(200,160,131,0.04)"
           : hovered
           ? "rgba(255,255,255,0.05)"
           : "rgba(255,255,255,0.03)",
         border: `0.5px solid ${
           hovered || testimonial.featured
-            ? "rgba(201,169,110,0.5)"
-            : "rgba(201,169,110,0.2)"
+            ? "rgba(200,160,131,0.5)"
+            : "rgba(200,160,131,0.2)"
         }`,
         borderRadius: 12,
         padding: "28px 22px 26px",
@@ -232,7 +231,7 @@ function TestimonialCard({
           fontFamily: "'Cormorant Garamond', serif",
           fontSize: 52,
           lineHeight: 1,
-          color: "#c9a96e",
+          color: "#c8a083",
           opacity: 0.4,
           marginBottom: -8,
         }}
@@ -250,7 +249,7 @@ function TestimonialCard({
         }}
       >
         {Array.from({ length: testimonial.rating }).map((_, i) => (
-          <span key={i} style={{ color: "#c9a96e", fontSize: 12 }}>
+          <span key={i} style={{ color: "#c8a083", fontSize: 12 }}>
             ★
           </span>
         ))}
@@ -263,7 +262,7 @@ function TestimonialCard({
           fontStyle: "italic",
           fontSize: 15,
           lineHeight: 1.75,
-          color: "#d4c4a8",
+          color: "#d8c6b8",
           marginBottom: 20,
           flex: 1,
         }}
@@ -277,7 +276,7 @@ function TestimonialCard({
           width: 32,
           height: 0.5,
           background:
-            "linear-gradient(90deg, transparent, #c9a96e, transparent)",
+            "linear-gradient(90deg, transparent, #c8a083, transparent)",
           marginBottom: 16,
         }}
       />
@@ -288,14 +287,14 @@ function TestimonialCard({
           width: 44,
           height: 44,
           borderRadius: "50%",
-          border: "1px solid rgba(201,169,110,0.4)",
-          background: "rgba(201,169,110,0.08)",
+          border: "1px solid rgba(200,160,131,0.4)",
+          background: "rgba(200,160,131,0.08)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           fontFamily: "'Cormorant Garamond', serif",
           fontSize: 16,
-          color: "#c9a96e",
+          color: "#c8a083",
           fontWeight: 500,
           marginBottom: 10,
         }}
@@ -309,7 +308,7 @@ function TestimonialCard({
           fontSize: 10,
           letterSpacing: "0.22em",
           textTransform: "uppercase",
-          color: "#c9a96e",
+          color: "#c8a083",
           fontWeight: 500,
           marginBottom: 4,
         }}
@@ -321,7 +320,7 @@ function TestimonialCard({
       <p
         style={{
           fontSize: 10,
-          color: "rgba(212, 196, 168, 0.5)",
+          color: "rgba(216,198,184,0.5)",
           letterSpacing: "0.05em",
           fontWeight: 300,
         }}

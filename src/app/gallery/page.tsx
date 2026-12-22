@@ -4,11 +4,11 @@ import { GalleryHeroSection } from "@/components/gallery/GalleryHeroSection/Gall
 import { GalleryGridSection } from "@/components/gallery/GalleryGridSection/GalleryGridSection";
 
 export const metadata: Metadata = {
-  title: `Gallery — ${SITE.name}`,
-  description: "Step inside our visual archive — hair, bridal, makeup, nails, facials and the CityCalls Saloon atelier.",
+  title: "Gallery",
+  description: "Step inside our visual archive — hair, bridal, makeup, nails, facials and the HiGlow atelier.",
   openGraph: {
     title: `Gallery — ${SITE.name}`,
-    description: "A curated visual archive of CityCalls Saloon transformations and ambience.",
+    description: "A curated visual archive of HiGlow transformations and ambience.",
     url: "/gallery",
   },
   alternates: { canonical: "/gallery" },

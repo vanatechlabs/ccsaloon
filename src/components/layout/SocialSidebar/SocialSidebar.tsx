@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import { Facebook, Instagram, Youtube, Linkedin, Twitter } from "lucide-react";
 
-const GOLD = "#b8945a";
-const DARK = "#0e0c0b";
+const GOLD = "#b88d6f";
+const DARK = "#1e1611";
 
 const socialData = [
   { icon: Facebook,  url: "https://www.facebook.com/namogangewellness.event", label: "Facebook"  },
@@ -43,7 +43,7 @@ export function SocialSidebar() {
         }
 
         .sb-label {
-          font-family: 'Montserrat', sans-serif;
+          font-family: 'Jost', sans-serif;
           font-size: 9px;
           font-weight: 600;
           letter-spacing: 0.25em;
@@ -69,8 +69,8 @@ export function SocialSidebar() {
           position: relative;
           width: 38px;
           height: 38px;
-          border: 0.5px solid rgba(184,148,90,0.22);
-          background: rgba(14,12,11,0.92);
+          border: 0.5px solid rgba(184,141,111,0.22);
+          background: rgba(30,22,17,0.92);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -81,7 +81,7 @@ export function SocialSidebar() {
         }
         .sb-item:hover .sb-btn {
           border-color: ${GOLD};
-          background: rgba(184,148,90,0.07);
+          background: rgba(184,141,111,0.07);
         }
 
         /* fill wipe from bottom */
@@ -89,7 +89,7 @@ export function SocialSidebar() {
           position: absolute;
           bottom: 0; left: 0; right: 0;
           height: 0;
-          background: rgba(184,148,90,0.06);
+          background: rgba(184,141,111,0.06);
           transition: height 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
           pointer-events: none;
         }
@@ -143,7 +143,7 @@ export function SocialSidebar() {
           background: linear-gradient(
             to bottom,
             transparent,
-            rgba(184,148,90,0.18),
+            rgba(184,141,111,0.18),
             transparent
           );
           pointer-events: none;

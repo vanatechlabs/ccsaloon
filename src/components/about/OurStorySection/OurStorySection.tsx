@@ -23,11 +23,10 @@ export function OurStorySection() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap');
 
         .os-title-underline {
           height: 0.5px;
-          background: linear-gradient(90deg, #b8945a, transparent);
+          background: linear-gradient(90deg, #b88d6f, transparent);
           width: 0;
           margin-bottom: 28px;
           transition: width 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -38,14 +37,14 @@ export function OurStorySection() {
           display: inline-flex;
           align-items: center;
           gap: 12px;
-          font-family: 'Montserrat', sans-serif;
+          font-family: 'Jost', sans-serif;
           font-size: 9px;
           font-weight: 600;
           letter-spacing: 0.32em;
           text-transform: uppercase;
-          color: #f2ede8;
+          color: #efeae6;
           padding: 13px 28px;
-          border: 0.5px solid rgba(184,148,90,0.35);
+          border: 0.5px solid rgba(184,141,111,0.35);
           position: relative;
           overflow: hidden;
           transition: color 0.4s ease, border-color 0.4s ease;
@@ -55,14 +54,14 @@ export function OurStorySection() {
           content: '';
           position: absolute;
           inset: 0;
-          background: #b8945a;
+          background: #b88d6f;
           transform: scaleX(0);
           transform-origin: left;
           transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
           z-index: -1;
         }
         .os-cta:hover::before { transform: scaleX(1); }
-        .os-cta:hover { color: #0a0806; border-color: #b8945a; }
+        .os-cta:hover { color: #1a130e; border-color: #b88d6f; }
 
         .os-arrow {
           width: 18px; height: 1px;
@@ -83,7 +82,7 @@ export function OurStorySection() {
         .os-cta:hover .os-arrow { width: 26px; }
       `}</style>
 
-      <section className="relative overflow-hidden bg-[#0a0806] py-24 lg:py-32">
+      <section className="relative overflow-hidden bg-[#1a130e] py-24 lg:py-32">
         <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-2 lg:gap-20">
 
           {/* ── IMAGE SIDE ── */}
@@ -92,9 +91,9 @@ export function OurStorySection() {
               {/* Offset decorative frame */}
               <div className="relative pl-4 pt-4">
                 {/* TL corner */}
-                <div className="absolute left-0 top-0 h-12 w-12 border-l border-t border-[#b8945a]/60 pointer-events-none" />
+                <div className="absolute left-0 top-0 h-12 w-12 border-l border-t border-[#b88d6f]/60 pointer-events-none" />
                 {/* BR corner */}
-                <div className="absolute -bottom-4 -right-4 h-12 w-12 border-b border-r border-[#b8945a]/60 pointer-events-none" />
+                <div className="absolute -bottom-4 -right-4 h-12 w-12 border-b border-r border-[#b88d6f]/60 pointer-events-none" />
 
                 <img
                   src={aboutInterior}
@@ -106,18 +105,18 @@ export function OurStorySection() {
 
               {/* Floating stat badge */}
               <div
-                className="absolute -left-5 bottom-8 border border-[#b8945a]/30 bg-[#0a0806] px-5 py-3.5"
+                className="absolute -left-5 bottom-8 border border-[#b88d6f]/30 bg-[#1a130e] px-5 py-3.5"
                 style={{ zIndex: 10 }}
               >
                 <p
-                  className="leading-none text-[#b8945a]"
+                  className="leading-none text-[#b88d6f]"
                   style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "38px", fontWeight: 300 }}
                 >
                   10+
                 </p>
                 <p
-                  className="mt-1 text-[8px] font-semibold uppercase tracking-[0.28em] text-[#b8945a]/50"
-                  style={{ fontFamily: "'Montserrat', sans-serif" }}
+                  className="mt-1 text-[8px] font-semibold uppercase tracking-[0.28em] text-[#b88d6f]/50"
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   Years of Artistry
                 </p>
@@ -131,18 +130,18 @@ export function OurStorySection() {
 
               {/* Vertical ghost label */}
               <span
-                className="pointer-events-none absolute -right-6 top-1/2 -translate-y-1/2 rotate-90 select-none whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.35em] text-[#b8945a]/15"
-                style={{ fontFamily: "'Montserrat', sans-serif" }}
+                className="pointer-events-none absolute -right-6 top-1/2 -translate-y-1/2 rotate-90 select-none whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.35em] text-[#b88d6f]/15"
+                style={{ fontFamily: "var(--font-sans)" }}
               >
-                CityCalls Saloon
+                HiGlow
               </span>
 
               {/* Eyebrow */}
               <div className="mb-5 flex items-center gap-3">
-                <span className="block h-px w-7 bg-[#b8945a]/55" />
+                <span className="block h-px w-7 bg-[#b88d6f]/55" />
                 <span
-                  className="text-[13px] font-semibold uppercase tracking-[0.38em] text-[#b8945a]/80"
-                  style={{ fontFamily: "'Montserrat', sans-serif" }}
+                  className="text-[13px] font-semibold uppercase tracking-[0.38em] text-[#b88d6f]/80"
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   Our Story
                 </span>
@@ -150,7 +149,7 @@ export function OurStorySection() {
 
               {/* Title */}
               <h2
-                className="mb-1.5 font-light leading-[1.08] text-[#f2ede8]"
+                className="mb-1.5 font-light leading-[1.08] text-[#efeae6]"
                 style={{
                   fontFamily: "'Cormorant Garamond', serif",
                   fontSize: "clamp(38px, 4vw, 56px)",
@@ -159,7 +158,7 @@ export function OurStorySection() {
                 Built on artistry,
                 <br />
                 refined by{" "}
-                <em className="italic text-[#b8945a]" style={{ fontStyle: "italic" }}>time</em>
+                <em className="italic text-[#b88d6f]" style={{ fontStyle: "italic" }}>time</em>
               </h2>
 
               {/* Animated underline */}
@@ -170,7 +169,7 @@ export function OurStorySection() {
 
               {/* Lead quote */}
               <p
-                className="mb-5 border-l border-[#b8945a]/30 pl-4 font-light italic leading-relaxed text-[#b8945a]/75"
+                className="mb-5 border-l border-[#b88d6f]/30 pl-4 font-light italic leading-relaxed text-[#b88d6f]/75"
                 style={{
                   fontFamily: "'Cormorant Garamond', serif",
                   fontSize: "19px",
@@ -183,23 +182,23 @@ export function OurStorySection() {
               {/* Body */}
               <p
                 className="font-light leading-[1.85] tracking-wide text-[#ffffff]"
-                style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "13px" }}
+                style={{ fontFamily: "var(--font-sans)", fontSize: "13px" }}
               >
-                CityCalls Saloon began as a quiet dream — to build a sanctuary where women could
+                HiGlow began as a quiet dream — to build a sanctuary where women could
                 feel pampered, understood and genuinely transformed. A decade later, we are one
                 of the most loved luxury salons in the country.
               </p>
 
               {/* Ornament divider */}
               <div className="my-6 flex items-center gap-2.5 opacity-35">
-                <span className="block h-px w-10 bg-[#b8945a]" />
-                <span className="block h-1 w-1 rotate-45 bg-[#b8945a]" />
-                <span className="block h-px w-10 bg-[#b8945a]" />
+                <span className="block h-px w-10 bg-[#b88d6f]" />
+                <span className="block h-1 w-1 rotate-45 bg-[#b88d6f]" />
+                <span className="block h-px w-10 bg-[#b88d6f]" />
               </div>
 
               <p
                 className="font-light leading-[1.85] tracking-wide text-[#ffffff]"
-                style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "13px" }}
+                style={{ fontFamily: "var(--font-sans)", fontSize: "13px" }}
               >
                 Our team is trained internationally, our products are sourced globally, and our
                 standards stay obsessively local — to you.

@@ -7,7 +7,6 @@ export function ServicesHeroSection() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap');
 
         @keyframes ah-fadeup {
           from { opacity: 0; transform: translateY(24px); }
@@ -26,7 +25,7 @@ export function ServicesHeroSection() {
           font-weight: 300;
           line-height: 0.95;
           letter-spacing: -0.01em;
-          color: #f5ede2;
+          color: #f3e9e2;
           text-shadow: 0 2px 40px rgba(0,0,0,0.5);
         }
 
@@ -38,7 +37,7 @@ export function ServicesHeroSection() {
           font-style: italic;
           line-height: 0.95;
           letter-spacing: 0.01em;
-          background: linear-gradient(135deg, #c9a55a 0%, #e8c97a 45%, #b8945a 100%);
+          background: linear-gradient(135deg, #c69571 0%, #e0b596 45%, #b88d6f 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -51,19 +50,19 @@ export function ServicesHeroSection() {
           font-size: clamp(17px, 2vw, 22px);
           font-weight: 300;
           font-style: italic;
-          color: rgba(242, 237, 232, 0.88);
+          color: rgba(239,234,230,0.88);
           letter-spacing: 0.04em;
           line-height: 1.55;
           text-shadow: 0 1px 20px rgba(0,0,0,0.6);
         }
 
         .ah-eyebrow {
-          font-family: 'Montserrat', sans-serif;
+          font-family: 'Jost', sans-serif;
           font-size: 14px;
           font-weight: 600;
           letter-spacing: 0.38em;
           text-transform: uppercase;
-          color: rgba(220, 185, 110, 0.95);
+          color: rgba(217,168,134,0.95);
           text-shadow: 0 1px 12px rgba(0,0,0,0.5);
         }
       `}</style>
@@ -79,7 +78,7 @@ export function ServicesHeroSection() {
             {/* Layer 1 — full-screen base tint, keeps image visible */}
             <div
               className="absolute inset-0 pointer-events-none"
-              style={{ background: "rgba(8,6,4,0.28)" }}
+              style={{ background: "rgba(24,17,13,0.28)" }}
             />
 
             {/* Layer 2 — strong bottom-up gradient so text area is dark enough */}
@@ -87,7 +86,7 @@ export function ServicesHeroSection() {
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(to top, rgba(6,4,2,0.82) 0%, rgba(6,4,2,0.55) 35%, rgba(6,4,2,0.10) 65%, transparent 100%)",
+                  "linear-gradient(to top, rgba(22,16,12,0.82) 0%, rgba(22,16,12,0.55) 35%, rgba(22,16,12,0.10) 65%, transparent 100%)",
               }}
             />
 
@@ -96,7 +95,7 @@ export function ServicesHeroSection() {
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(to bottom, rgba(6,4,2,0.45) 0%, transparent 30%)",
+                  "linear-gradient(to bottom, rgba(22,16,12,0.45) 0%, transparent 30%)",
               }}
             />
 
@@ -105,9 +104,9 @@ export function ServicesHeroSection() {
 
               {/* Eyebrow */}
               <div className="flex items-center justify-center gap-3 mb-6">
-                <span className="block w-12 h-px bg-[#c9a55a] opacity-70" />
+                <span className="block w-12 h-px bg-[#c69571] opacity-70" />
                 <span className="ah-eyebrow">Our Services</span>
-                <span className="block w-12 h-px bg-[#c9a55a] opacity-70" />
+                <span className="block w-12 h-px bg-[#c69571] opacity-70" />
               </div>
 
               {/* Title */}
@@ -118,9 +117,9 @@ export function ServicesHeroSection() {
 
               {/* Gold ornament divider */}
               <div className="flex items-center justify-center gap-4 mb-6 opacity-70">
-                <span className="block w-9 h-px bg-[#c9a55a]" />
-                <span className="block w-1.5 h-1.5 bg-[#c9a55a] rotate-45" />
-                <span className="block w-9 h-px bg-[#c9a55a]" />
+                <span className="block w-9 h-px bg-[#c69571]" />
+                <span className="block w-1.5 h-1.5 bg-[#c69571] rotate-45" />
+                <span className="block w-9 h-px bg-[#c69571]" />
               </div>
 
               {/* Subtitle */}

@@ -9,7 +9,7 @@ const CARDS = [
   {
     tag: "Our Mission",
     bgLetter: "M",
-    title: <>The art of<br /><em className="italic text-[#b8945a]">celebration</em></>,
+    title: <>The art of<br /><em className="italic text-[#b88d6f]">celebration</em></>,
     body: "To celebrate every woman through the art of beauty, blending world-class technique with warm, intentional hospitality.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
@@ -21,7 +21,7 @@ const CARDS = [
   {
     tag: "Our Vision",
     bgLetter: "V",
-    title: <>Luxury,<br /><em className="italic text-[#b8945a]">redefined</em></>,
+    title: <>Luxury,<br /><em className="italic text-[#b88d6f]">redefined</em></>,
     body: "To redefine what luxury beauty feels like in India — intimate, inclusive, and quietly opulent.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
@@ -39,10 +39,9 @@ export function MissionVisionSection() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap');
 
         .mv-card {
-          background: #0e0c0b;
+          background: #1e1611;
           position: relative;
           overflow: hidden;
           padding: 52px 48px;
@@ -68,11 +67,11 @@ export function MissionVisionSection() {
 
         .mv-icon-box {
           width: 44px; height: 44px;
-          border: 0.5px solid rgba(184,148,90,0.25);
+          border: 0.5px solid rgba(184,141,111,0.25);
           display: flex; align-items: center; justify-content: center;
           margin-bottom: 28px;
-          background: rgba(184,148,90,0.03);
-          color: rgba(184,148,90,0.65);
+          background: rgba(184,141,111,0.03);
+          color: rgba(184,141,111,0.65);
           position: relative;
           flex-shrink: 0;
         }
@@ -80,7 +79,7 @@ export function MissionVisionSection() {
           content: '';
           position: absolute; bottom: -1px; left: 0; right: 0;
           height: 1px;
-          background: linear-gradient(90deg, #b8945a, transparent);
+          background: linear-gradient(90deg, #b88d6f, transparent);
           transform: scaleX(0); transform-origin: left;
           transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
         }
@@ -88,7 +87,7 @@ export function MissionVisionSection() {
 
         .mv-gold-bar {
           height: 0.5px;
-          background: linear-gradient(90deg, #b8945a, transparent);
+          background: linear-gradient(90deg, #b88d6f, transparent);
           width: 0; margin-bottom: 22px;
           transition: width 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 0.1s;
         }
@@ -97,7 +96,7 @@ export function MissionVisionSection() {
         .mv-corner {
           position: absolute; bottom: 0; right: 0;
           width: 0; height: 0;
-          border-bottom: 24px solid rgba(184,148,90,0.12);
+          border-bottom: 24px solid rgba(184,141,111,0.12);
           border-left: 24px solid transparent;
           transition: border-bottom-width 0.3s ease, border-left-width 0.3s ease;
         }
@@ -107,27 +106,27 @@ export function MissionVisionSection() {
         }
       `}</style>
 
-      <section ref={ref} className="relative overflow-hidden bg-[#0e0c0b] pt-12 pb-24">
+      <section ref={ref} className="relative overflow-hidden bg-[#1e1611] pt-12 pb-24">
         {/* Top + bottom gold edge lines */}
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#b8945a]/40 to-transparent" />
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#b8945a]/40 to-transparent" />
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#b88d6f]/40 to-transparent" />
+        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#b88d6f]/40 to-transparent" />
 
         {/* Eyebrow */}
         <div className="mb-10 flex items-center justify-center gap-3">
-          <span className="h-px w-12 bg-[#b8945a]/40" />
+          <span className="h-px w-12 bg-[#b88d6f]/40" />
           <span
-            className="text-[14px] font-semibold uppercase tracking-[0.38em] text-[#b8945a]/70"
-            style={{ fontFamily: "'Montserrat', sans-serif" }}
+            className="text-[14px] font-semibold uppercase tracking-[0.38em] text-[#b88d6f]/70"
+            style={{ fontFamily: "var(--font-sans)" }}
           >
             What Drives Us
           </span>
-          <span className="h-px w-12 bg-[#b8945a]/40" />
+          <span className="h-px w-12 bg-[#b88d6f]/40" />
         </div>
 
         {/* Cards grid */}
         <div
           className="mx-auto grid max-w-4xl grid-cols-1 gap-px md:grid-cols-2"
-          style={{ background: "rgba(184,148,90,0.10)", border: "0.5px solid rgba(184,148,90,0.12)" }}
+          style={{ background: "rgba(184,141,111,0.10)", border: "0.5px solid rgba(184,141,111,0.12)" }}
         >
           {CARDS.map((card, i) => (
             <RevealText key={card.tag} delay={i * 0.12}>
@@ -157,7 +156,7 @@ function MissionCard({ card, inView, index }: { card: any; inView: boolean; inde
       <div className="relative z-10">
         {/* Large faded background letter */}
         <span
-          className="pointer-events-none absolute -bottom-5 -right-2.5 select-none leading-none text-[#b8945a]/[0.04]"
+          className="pointer-events-none absolute -bottom-5 -right-2.5 select-none leading-none text-[#b88d6f]/[0.04]"
           style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "180px", fontWeight: 300 }}
           aria-hidden="true"
         >
@@ -169,15 +168,15 @@ function MissionCard({ card, inView, index }: { card: any; inView: boolean; inde
 
         {/* Tag */}
         <span
-          className="mb-3.5 block text-[13px] font-semibold uppercase tracking-[0.32em] text-[#b8945a]/60"
-          style={{ fontFamily: "'Montserrat', sans-serif" }}
+          className="mb-3.5 block text-[13px] font-semibold uppercase tracking-[0.32em] text-[#b88d6f]/60"
+          style={{ fontFamily: "var(--font-sans)" }}
         >
           {card.tag}
         </span>
 
         {/* Title */}
         <h3
-          className="mb-2 font-light leading-[1.05] text-[#f2ede8]"
+          className="mb-2 font-light leading-[1.05] text-[#efeae6]"
           style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(34px, 3.5vw, 44px)" }}
         >
           {card.title}
@@ -188,7 +187,7 @@ function MissionCard({ card, inView, index }: { card: any; inView: boolean; inde
 
         {/* Body */}
         <p
-          className="font-light italic leading-[1.7] tracking-wide text-[rgba(220,210,198,0.68)]"
+          className="font-light italic leading-[1.7] tracking-wide text-[rgba(226,218,212,0.68)]"
           style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "18px", letterSpacing: "0.02em" }}
         >
           {card.body}

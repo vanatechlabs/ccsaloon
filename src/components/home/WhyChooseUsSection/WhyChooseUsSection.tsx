@@ -12,9 +12,9 @@ const WHY_TOP = [
     image: GALLERY[0].src,
     icon: (
       <svg viewBox="0 0 44 44" fill="none" className="h-full w-full">
-        <circle cx="22" cy="22" r="20" stroke="#c9a227" strokeWidth=".8" opacity=".3" />
+        <circle cx="22" cy="22" r="20" stroke="#c7773e" strokeWidth=".8" opacity=".3" />
         <path d="M22 10L25 18L34 18L27 23L29 32L22 27L15 32L17 23L10 18L19 18Z"
-          stroke="#c9a227" strokeWidth="1" fill="none" strokeLinejoin="round" />
+          stroke="#c7773e" strokeWidth="1" fill="none" strokeLinejoin="round" />
       </svg>
     ),
   },
@@ -26,8 +26,8 @@ const WHY_TOP = [
     icon: (
       <svg viewBox="0 0 44 44" fill="none" className="h-full w-full">
         <path d="M22 6L28 14L38 16L30 24L32 34L22 30L12 34L14 24L6 16L16 14Z"
-          stroke="#c9a227" strokeWidth=".9" fill="none" strokeLinejoin="round" />
-        <circle cx="22" cy="22" r="4" stroke="#c9a227" strokeWidth=".8" fill="rgba(201,162,39,.12)" />
+          stroke="#c7773e" strokeWidth=".9" fill="none" strokeLinejoin="round" />
+        <circle cx="22" cy="22" r="4" stroke="#c7773e" strokeWidth=".8" fill="rgba(199,119,62,.12)" />
       </svg>
     ),
   },
@@ -41,10 +41,10 @@ const WHY_STRIP = [
     image: GALLERY[2].src,
     icon: (
       <svg viewBox="0 0 36 36" fill="none" className="h-full w-full">
-        <rect x="4" y="10" width="28" height="18" rx="2" stroke="#c9a227" strokeWidth=".9" />
-        <line x1="18" y1="4" x2="18" y2="10" stroke="#c9a227" strokeWidth=".9" />
-        <circle cx="18" cy="19" r="4" stroke="#c9a227" strokeWidth=".8" fill="rgba(201,162,39,.1)" />
-        <line x1="10" y1="28" x2="26" y2="28" stroke="#c9a227" strokeWidth=".8" opacity=".4" />
+        <rect x="4" y="10" width="28" height="18" rx="2" stroke="#c7773e" strokeWidth=".9" />
+        <line x1="18" y1="4" x2="18" y2="10" stroke="#c7773e" strokeWidth=".9" />
+        <circle cx="18" cy="19" r="4" stroke="#c7773e" strokeWidth=".8" fill="rgba(199,119,62,.1)" />
+        <line x1="10" y1="28" x2="26" y2="28" stroke="#c7773e" strokeWidth=".8" opacity=".4" />
       </svg>
     ),
   },
@@ -55,10 +55,10 @@ const WHY_STRIP = [
     image: GALLERY[3].src,
     icon: (
       <svg viewBox="0 0 36 36" fill="none" className="h-full w-full">
-        <circle cx="14" cy="12" r="5" stroke="#c9a227" strokeWidth=".9" />
-        <circle cx="24" cy="10" r="4" stroke="#c9a227" strokeWidth=".8" opacity=".6" />
-        <path d="M6 28Q14 20 22 28" stroke="#c9a227" strokeWidth=".9" fill="none" />
-        <path d="M20 26Q26 20 32 26" stroke="#c9a227" strokeWidth=".8" fill="none" opacity=".6" />
+        <circle cx="14" cy="12" r="5" stroke="#c7773e" strokeWidth=".9" />
+        <circle cx="24" cy="10" r="4" stroke="#c7773e" strokeWidth=".8" opacity=".6" />
+        <path d="M6 28Q14 20 22 28" stroke="#c7773e" strokeWidth=".9" fill="none" />
+        <path d="M20 26Q26 20 32 26" stroke="#c7773e" strokeWidth=".8" fill="none" opacity=".6" />
       </svg>
     ),
   },
@@ -69,22 +69,22 @@ const WHY_STRIP = [
     image: GALLERY[4].src,
     icon: (
       <svg viewBox="0 0 36 36" fill="none" className="h-full w-full">
-        <circle cx="11" cy="12" r="5" stroke="#c9a227" strokeWidth=".9" />
-        <circle cx="11" cy="26" r="5" stroke="#c9a227" strokeWidth=".9" />
-        <line x1="14.5" y1="16" x2="32" y2="8" stroke="#c9a227" strokeWidth=".9" strokeLinecap="round" />
-        <line x1="14.5" y1="22" x2="32" y2="30" stroke="#c9a227" strokeWidth=".9" strokeLinecap="round" />
-        <circle cx="14.5" cy="19" r="2" fill="#c9a227" opacity=".6" />
+        <circle cx="11" cy="12" r="5" stroke="#c7773e" strokeWidth=".9" />
+        <circle cx="11" cy="26" r="5" stroke="#c7773e" strokeWidth=".9" />
+        <line x1="14.5" y1="16" x2="32" y2="8" stroke="#c7773e" strokeWidth=".9" strokeLinecap="round" />
+        <line x1="14.5" y1="22" x2="32" y2="30" stroke="#c7773e" strokeWidth=".9" strokeLinecap="round" />
+        <circle cx="14.5" cy="19" r="2" fill="#c7773e" opacity=".6" />
       </svg>
     ),
   },
 ];
 
 // Card bg & text colors — same as section bg so they blend
-const CARD_BG   = "#0d0a06";   // ← change this one value to match your section bg
-const CARD_BG2  = "#110e08";   // hover state (slightly lighter)
-const CARD_FEAT = "linear-gradient(160deg,#1a1206 0%,#0d0a05 100%)";
-const CELL_TEXT = "#e8dcc8";   // warm cream — matches card feel
-const MUTED     = "#7a6a4a";
+const CARD_BG   = "#1b140f";   // ← change this one value to match your section bg
+const CARD_BG2  = "#1e1611";   // hover state (slightly lighter)
+const CARD_FEAT = "linear-gradient(160deg,#211913 0%,#1b140f 100%)";
+const CELL_TEXT = "#ece1d8";   // warm cream — matches card feel
+const MUTED     = "#836856";
 
 export function WhyChooseUsSection() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.25 });
@@ -94,20 +94,20 @@ export function WhyChooseUsSection() {
     <section ref={ref} className="pt-12 pb-28 px-6" style={{ background: CARD_BG }}>
       <style>{`
         .why-cell{position:relative;overflow:hidden;cursor:default;transition:background .4s;}
-        .why-cell::before{content:'';position:absolute;top:0;left:0;width:0;height:0;border-top:40px solid #c9a227;border-right:40px solid transparent;opacity:0;transition:opacity .35s;z-index:2;}
+        .why-cell::before{content:'';position:absolute;top:0;left:0;width:0;height:0;border-top:40px solid #c7773e;border-right:40px solid transparent;opacity:0;transition:opacity .35s;z-index:2;}
         .why-cell:hover::before{opacity:1;}
         .why-cell:hover{background:${CARD_BG2} !important;}
-        .why-cell:hover .cell-title{color:#f0d060 !important;}
-        .why-cell .title-line{display:block;width:0;height:.5px;background:#c9a227;margin-top:8px;transition:width .4s;}
+        .why-cell:hover .cell-title{color:#dcab88 !important;}
+        .why-cell .title-line{display:block;width:0;height:.5px;background:#c7773e;margin-top:8px;transition:width .4s;}
         .why-cell:hover .title-line{width:32px;}
-        .cell-num{position:absolute;right:20px;bottom:8px;font-family:'Playfair Display',serif;font-size:90px;font-weight:400;color:rgba(201,162,39,0.04);line-height:1;pointer-events:none;transition:color .4s;}
-        .why-cell:hover .cell-num{color:rgba(201,162,39,0.09);}
+        .cell-num{position:absolute;right:20px;bottom:8px;font-family:'Tw Cen MT', 'Jost',serif;font-size:90px;font-weight:400;color:rgba(199,119,62,0.04);line-height:1;pointer-events:none;transition:color .4s;}
+        .why-cell:hover .cell-num{color:rgba(199,119,62,0.09);}
         .why-strip-item{position:relative;overflow:hidden;cursor:default;transition:background .4s;flex:1;}
-        .why-strip-item::before{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:#c9a227;transition:width .5s;}
+        .why-strip-item::before{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:#c7773e;transition:width .5s;}
         .why-strip-item:hover::before{width:100%;}
         .why-strip-item:hover{background:${CARD_BG2} !important;}
-        .why-strip-item:hover .strip-title{color:#f0d060 !important;}
-        .shine-sweep::after{content:'';position:absolute;top:0;left:-80%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(247,228,122,.03),transparent);transform:skewX(-15deg);transition:left .6s ease;pointer-events:none;z-index:3;}
+        .why-strip-item:hover .strip-title{color:#dcab88 !important;}
+        .shine-sweep::after{content:'';position:absolute;top:0;left:-80%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(228,189,162,.03),transparent);transform:skewX(-15deg);transition:left .6s ease;pointer-events:none;z-index:3;}
         .shine-sweep:hover::after{left:130%;}
         .hover-bg-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.05); transition:opacity .5s ease, transform .5s ease; z-index:0; pointer-events:none; }
         .why-cell:hover .hover-bg-img, .why-strip-item:hover .hover-bg-img { opacity:0.6; transform:scale(1); }
@@ -126,16 +126,16 @@ export function WhyChooseUsSection() {
           display: "flex", alignItems: "center", justifyContent: "center",
           gap: 24, marginBottom: 20,
         }}>
-          <span style={{ flex: "0 0 50px", height: "1px", background: "linear-gradient(90deg,transparent,#c9a227)" }} />
+          <span style={{ flex: "0 0 50px", height: "1px", background: "linear-gradient(90deg,transparent,#c7773e)" }} />
           <span style={{ fontSize: 16, letterSpacing: ".4em", color: MUTED, textTransform: "uppercase", fontWeight: "bold" }}>
             Why Choose Us
           </span>
-          <span style={{ flex: "0 0 50px", height: "1px", background: "linear-gradient(90deg,#c9a227,transparent)" }} />
+          <span style={{ flex: "0 0 50px", height: "1px", background: "linear-gradient(90deg,#c7773e,transparent)" }} />
         </div>
 
         {/* Single-line title */}
         <h2 style={{
-          fontFamily: "'Playfair Display', serif",
+          fontFamily: "var(--font-display)",
           fontSize: "clamp(26px, 4vw, 42px)",
           fontWeight: 400,
           color: CELL_TEXT,
@@ -145,11 +145,11 @@ export function WhyChooseUsSection() {
           The{" "}
           <span style={{
             color: "transparent",
-            background: "linear-gradient(135deg,#7a5c1a 0%,#d4af37 40%,#f7e47a 55%,#d4af37 72%,#7a5c1a 100%)",
+            background: "linear-gradient(135deg,#834c26 0%,#cd8653 40%,#e4bda2 55%,#cd8653 72%,#834c26 100%)",
             WebkitBackgroundClip: "text",
             backgroundClip: "text",
           }}>
-            CityCalls Saloon
+            HiGlow
           </span>
           {" "}Difference
         </h2>
@@ -170,8 +170,8 @@ export function WhyChooseUsSection() {
           gridTemplateColumns: "1fr 1fr 1fr",
           gridTemplateRows: "auto auto",
           gap: "1px",
-          background: "rgba(201,162,39,0.15)",
-          border: "1px solid rgba(201,162,39,0.15)",
+          background: "rgba(199,119,62,0.15)",
+          border: "1px solid rgba(199,119,62,0.15)",
         }}
       >
         {/* Top two cells */}
@@ -189,7 +189,7 @@ export function WhyChooseUsSection() {
             <h3
               className="cell-title"
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "var(--font-display)",
                 fontSize: 18, fontWeight: 400,
                 color: CELL_TEXT,
                 marginBottom: 12, position: "relative", zIndex: 1,
@@ -218,35 +218,35 @@ export function WhyChooseUsSection() {
           <img src={GALLERY[5].src} alt="" className={`hover-bg-img ${inView ? "flash-anim" : ""}`} style={{ animationDelay: "0.3s" }} />
           <div style={{
             position: "absolute", inset: 0, zIndex: 0,
-            background: "radial-gradient(ellipse 60% 50% at 50% 30%,rgba(201,162,39,0.07),transparent)",
+            background: "radial-gradient(ellipse 60% 50% at 50% 30%,rgba(199,119,62,0.07),transparent)",
             pointerEvents: "none",
           }} />
           <span className="cell-num" style={{ fontSize: 130, right: 8, bottom: 0 }}>✦</span>
 
           <blockquote style={{
-            fontFamily: "'Playfair Display', serif", fontStyle: "italic",
-            fontSize: 26, color: "#c9a227", lineHeight: 1.4,
+            fontFamily: "var(--font-display)", fontStyle: "italic",
+            fontSize: 26, color: "#c7773e", lineHeight: 1.4,
             marginBottom: 28, position: "relative", zIndex: 1,
           }}>
-            <span style={{ display: "block", fontSize: 56, lineHeight: 0.6, color: "rgba(201,162,39,.22)", marginBottom: 12 }}>&ldquo;</span>
+            <span style={{ display: "block", fontSize: 56, lineHeight: 0.6, color: "rgba(199,119,62,.22)", marginBottom: 12 }}>&ldquo;</span>
             Beauty is confidence made visible.
           </blockquote>
 
-          <div style={{ width: 32, height: ".5px", background: "#c9a227", marginBottom: 28, position: "relative", zIndex: 1 }} />
+          <div style={{ width: 32, height: ".5px", background: "#c7773e", marginBottom: 28, position: "relative", zIndex: 1 }} />
 
           <div style={{ width: 40, height: 40, marginBottom: 18, position: "relative", zIndex: 1 }}>
             <svg viewBox="0 0 44 44" fill="none" style={{ width: "100%", height: "100%" }}>
-              <path d="M8 36Q22 4 36 36" stroke="#c9a227" strokeWidth="1" fill="none" />
-              <circle cx="22" cy="20" r="6" stroke="#c9a227" strokeWidth=".8" fill="rgba(201,162,39,.08)" />
-              <line x1="22" y1="14" x2="22" y2="8" stroke="#c9a227" strokeWidth=".7" opacity=".5" />
-              <line x1="22" y1="26" x2="22" y2="36" stroke="#c9a227" strokeWidth=".7" opacity=".5" />
+              <path d="M8 36Q22 4 36 36" stroke="#c7773e" strokeWidth="1" fill="none" />
+              <circle cx="22" cy="20" r="6" stroke="#c7773e" strokeWidth=".8" fill="rgba(199,119,62,.08)" />
+              <line x1="22" y1="14" x2="22" y2="8" stroke="#c7773e" strokeWidth=".7" opacity=".5" />
+              <line x1="22" y1="26" x2="22" y2="36" stroke="#c7773e" strokeWidth=".7" opacity=".5" />
             </svg>
           </div>
 
           <h3
             className="cell-title"
             style={{
-              fontFamily: "'Playfair Display', serif", fontSize: 22, fontWeight: 400,
+              fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 400,
               color: CELL_TEXT, marginBottom: 14,
               position: "relative", zIndex: 1, transition: "color .3s",
             }}
@@ -264,7 +264,7 @@ export function WhyChooseUsSection() {
           gridColumn: "1 / 3", gridRow: 2,
           display: "flex",
           background: CARD_BG,
-          borderTop: "1px solid rgba(201,162,39,0.15)",
+          borderTop: "1px solid rgba(199,119,62,0.15)",
         }}>
           {WHY_STRIP.map((w, i) => (
             <div
@@ -273,18 +273,18 @@ export function WhyChooseUsSection() {
               style={{
                 flex: 1, padding: "38px 32px",
                 background: CARD_BG,
-                borderRight: i < WHY_STRIP.length - 1 ? "1px solid rgba(201,162,39,0.15)" : "none",
+                borderRight: i < WHY_STRIP.length - 1 ? "1px solid rgba(199,119,62,0.15)" : "none",
               }}
             >
               <img src={w.image} alt="" className={`hover-bg-img ${inView ? "flash-anim" : ""}`} style={{ animationDelay: `${(i + 3) * 0.15}s` }} />
-              <div style={{ fontSize: 10, letterSpacing: ".3em", color: "rgba(201,162,39,.35)", marginBottom: 14, position: "relative", zIndex: 1 }}>
+              <div style={{ fontSize: 10, letterSpacing: ".3em", color: "rgba(199,119,62,.35)", marginBottom: 14, position: "relative", zIndex: 1 }}>
                 {w.num}
               </div>
               <div style={{ width: 34, height: 34, marginBottom: 16, position: "relative", zIndex: 1 }}>{w.icon}</div>
               <div
                 className="strip-title"
                 style={{
-                  fontFamily: "'Playfair Display', serif", fontSize: 16, fontWeight: 400,
+                  fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 400,
                   color: CELL_TEXT, marginBottom: 8, transition: "color .3s", position: "relative", zIndex: 1,
                 }}
               >

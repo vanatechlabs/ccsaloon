@@ -1,6 +1,6 @@
 "use client";
 
-// SS Luxe Salon — Footer.tsx (Premium Redesign)
+// HiGlow — Footer.tsx (Premium Redesign)
 // Dependencies: lucide-react, next/link
 // Replace @/data/site and @/data/services imports with your actual data files
 
@@ -17,17 +17,17 @@ import {
   Crown,
 } from "lucide-react";
 import { SITE, NAV_LINKS } from "@/data/site";
-import { SERVICE_CATEGORIES } from "@/data/services";
+import { ALL_SERVICES, servicePath } from "@/data/services";
+import { HiGlowLogo } from "@/components/brand/HiGlowLogo";
 
 // ─── STYLES ──────────────────────────────────────────────────────────────────
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
 
   .ft {
     position: relative;
-    background: #0A0D12;
-    font-family: 'DM Sans', sans-serif;
+    background: #1f1712;
+    font-family: 'Jost', sans-serif;
     overflow: hidden;
   }
 
@@ -37,8 +37,8 @@ const CSS = `
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(201,168,76,0.05) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 35% at 85% 100%, rgba(201,168,76,0.04) 0%, transparent 55%);
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(197,141,100,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 35% at 85% 100%, rgba(197,141,100,0.04) 0%, transparent 55%);
     pointer-events: none;
   }
 
@@ -47,9 +47,9 @@ const CSS = `
     height: 1px;
     background: linear-gradient(90deg,
       transparent 0%,
-      rgba(201,168,76,0.15) 20%,
-      rgba(201,168,76,0.7) 50%,
-      rgba(201,168,76,0.15) 80%,
+      rgba(197,141,100,0.15) 20%,
+      rgba(197,141,100,0.7) 50%,
+      rgba(197,141,100,0.15) 80%,
       transparent 100%
     );
   }
@@ -65,7 +65,7 @@ const CSS = `
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 2rem;
-    border-bottom: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(197,141,100,0.1);
     padding-bottom: 3.5rem;
   }
   @media (max-width: 700px) {
@@ -76,7 +76,7 @@ const CSS = `
     font-size: 13px;
     letter-spacing: 0.4em;
     text-transform: uppercase;
-    color: rgba(201,168,76,0.55);
+    color: rgba(197,141,100,0.55);
     margin-bottom: 0.6rem;
     display: flex;
     align-items: center;
@@ -85,19 +85,19 @@ const CSS = `
   .ft-cta-label::before {
     content: '';
     width: 24px; height: 1px;
-    background: rgba(201,168,76,0.4);
+    background: rgba(197,141,100,0.4);
   }
   .ft-cta-heading {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Tw Cen MT', 'Jost', serif;
     font-size: clamp(1.6rem, 3.5vw, 2.4rem);
     font-weight: 600;
-    color: #F0E4C4;
+    color: #f2e2d7;
     line-height: 1.2;
   }
   .ft-cta-heading em {
     font-style: italic;
     font-weight: 400;
-    color: #C9A84C;
+    color: #c58d64;
   }
   .ft-cta-btns {
     display: flex;
@@ -109,9 +109,9 @@ const CSS = `
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.6rem;
-    background: linear-gradient(135deg, #C9A84C, #A8843A);
-    color: #0A0D12;
-    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #c58d64, #ae7348);
+    color: #1f1712;
+    font-family: 'Jost', sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.15em;
@@ -124,7 +124,7 @@ const CSS = `
     white-space: nowrap;
   }
   .ft-btn-gold:hover {
-    box-shadow: 0 8px 28px rgba(201,168,76,0.3);
+    box-shadow: 0 8px 28px rgba(197,141,100,0.3);
     transform: translateY(-2px);
   }
   .ft-btn-outline {
@@ -133,22 +133,22 @@ const CSS = `
     gap: 0.5rem;
     padding: 0.75rem 1.6rem;
     background: transparent;
-    color: #C9A84C;
-    font-family: 'DM Sans', sans-serif;
+    color: #c58d64;
+    font-family: 'Jost', sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     border-radius: 50px;
     text-decoration: none;
-    border: 1px solid rgba(201,168,76,0.3);
+    border: 1px solid rgba(197,141,100,0.3);
     cursor: pointer;
     transition: background 0.22s, border-color 0.22s;
     white-space: nowrap;
   }
   .ft-btn-outline:hover {
-    background: rgba(201,168,76,0.06);
-    border-color: rgba(201,168,76,0.55);
+    background: rgba(197,141,100,0.06);
+    border-color: rgba(197,141,100,0.55);
   }
 
   /* ── Main grid ── */
@@ -180,22 +180,22 @@ const CSS = `
   .ft-logo-mark {
     width: 48px; height: 48px;
     border-radius: 50%;
-    border: 1px solid rgba(201,168,76,0.35);
-    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(197,141,100,0.35);
+    background: rgba(197,141,100,0.05);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Playfair Display', serif;
+    font-family: 'Tw Cen MT', 'Jost', serif;
     font-size: 1.1rem;
     font-weight: 600;
-    color: #C9A84C;
+    color: #c58d64;
     letter-spacing: 0.05em;
     flex-shrink: 0;
   }
   .ft-logo-text { line-height: 1; }
   .ft-logo-name {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Tw Cen MT', 'Jost', serif;
     font-size: 1.1rem;
     font-weight: 600;
-    color: #F0E4C4;
+    color: #f2e2d7;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     display: block;
@@ -204,24 +204,24 @@ const CSS = `
     font-size: 9px;
     letter-spacing: 0.35em;
     text-transform: uppercase;
-    color: #C9A84C;
+    color: #c58d64;
     margin-top: 2px;
     display: block;
   }
 
   .ft-tagline {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Tw Cen MT', 'Jost', serif;
     font-size: 1rem;
     font-style: italic;
     font-weight: 400;
-    color: rgba(221,211,184,0.5);
+    color: rgba(225,211,200,0.5);
     line-height: 1.5;
     margin-bottom: 0.85rem;
   }
   .ft-desc {
     font-size: 13px;
     font-weight: 300;
-    color: rgba(187,178,158,0.55);
+    color: rgba(194,181,172,0.55);
     line-height: 1.75;
     margin-bottom: 1.6rem;
     max-width: 260px;
@@ -232,28 +232,28 @@ const CSS = `
   .ft-social {
     width: 36px; height: 36px;
     border-radius: 50%;
-    border: 1px solid rgba(201,168,76,0.2);
+    border: 1px solid rgba(197,141,100,0.2);
     background: transparent;
     display: flex; align-items: center; justify-content: center;
-    color: rgba(201,168,76,0.55);
+    color: rgba(197,141,100,0.55);
     text-decoration: none;
     transition: all 0.22s ease;
   }
   .ft-social:hover {
-    border-color: rgba(201,168,76,0.55);
-    background: rgba(201,168,76,0.07);
-    color: #C9A84C;
+    border-color: rgba(197,141,100,0.55);
+    background: rgba(197,141,100,0.07);
+    color: #c58d64;
     transform: translateY(-2px);
   }
 
   /* ── Column shared ── */
   .ft-col-heading {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Jost', sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.38em;
     text-transform: uppercase;
-    color: rgba(201,168,76,0.55);
+    color: rgba(197,141,100,0.55);
     margin-bottom: 1.4rem;
     display: flex;
     align-items: center;
@@ -263,7 +263,7 @@ const CSS = `
     content: '';
     flex: 0 0 40px;
     height: 1px;
-    background: rgba(201,168,76,0.15);
+    background: rgba(197,141,100,0.15);
   }
 
   .ft-nav-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
@@ -273,7 +273,7 @@ const CSS = `
     gap: 0.4rem;
     font-size: 13px;
     font-weight: 300;
-    color: #E8D08A;
+    color: #e4bea2;
     text-decoration: none;
     transition: color 0.2s;
   }
@@ -287,10 +287,10 @@ const CSS = `
   .ft-contact-icon {
     width: 32px; height: 32px;
     border-radius: 8px;
-    background: rgba(201,168,76,0.06);
-    border: 1px solid rgba(201,168,76,0.14);
+    background: rgba(197,141,100,0.06);
+    border: 1px solid rgba(197,141,100,0.14);
     display: flex; align-items: center; justify-content: center;
-    color: #C9A84C;
+    color: #c58d64;
     flex-shrink: 0;
     margin-top: 1px;
   }
@@ -298,14 +298,14 @@ const CSS = `
     font-size: 9px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #C9A84C;
+    color: #c58d64;
     margin-bottom: 0.25rem;
     display: block;
   }
   .ft-contact-value {
     font-size: 13px;
     font-weight: 300;
-    color: #E8D08A;
+    color: #e4bea2;
     text-decoration: none;
     display: block;
     line-height: 1.55;
@@ -322,9 +322,9 @@ const CSS = `
     height: 1px;
     background: linear-gradient(90deg,
       transparent,
-      rgba(201,168,76,0.12) 20%,
-      rgba(201,168,76,0.22) 50%,
-      rgba(201,168,76,0.12) 80%,
+      rgba(197,141,100,0.12) 20%,
+      rgba(197,141,100,0.22) 50%,
+      rgba(197,141,100,0.12) 80%,
       transparent
     );
   }
@@ -414,13 +414,13 @@ export function Footer() {
           {/* Brand */}
           <div>
             <Link href="/" className="inline-flex items-center mb-4 transition-transform hover:-translate-y-1 duration-300">
-              <img src="/logo.png" alt="CityCalls Saloon" className="h-12 md:h-14 w-auto object-contain brightness-0 invert" />
+              <HiGlowLogo size="md" />
             </Link>
 
             <p className="ft-tagline">{SITE.tagline}</p>
             <p className="ft-desc">
-              A luxury beauty studio crafted for women who appreciate detail,
-              intention, and timeless elegance.
+              Hair, skin, nails, makeup &amp; bridal — at our Raj Nagar salon or
+              at your home. Book online in a minute.
             </p>
 
             <div className="ft-socials">
@@ -467,10 +467,10 @@ export function Footer() {
           <div>
             <h4 className="ft-col-heading">Services</h4>
             <ul className="ft-nav-list">
-              {SERVICE_CATEGORIES.slice(0, 6).map((s) => (
-                <li key={s.key}>
-                  <Link href="/services" className="ft-nav-link">
-                    {s.title}
+              {ALL_SERVICES.filter((s) => s.popular).slice(0, 7).map((s) => (
+                <li key={s.slug}>
+                  <Link href={servicePath(s.slug)} className="ft-nav-link">
+                    {s.name}
                     <ArrowUpRight size={11} strokeWidth={2} />
                   </Link>
                 </li>
@@ -533,7 +533,7 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="mt-6 pt-5 border-t border-[rgba(201,168,76,0.15)]">
+            <div className="mt-6 pt-5 border-t border-[rgba(197,141,100,0.15)]">
               <h4 className="ft-col-heading !mb-3">Download Our App</h4>
               <div className="flex items-center gap-2.5 flex-wrap">
                 <a
@@ -569,7 +569,7 @@ export function Footer() {
         {/* ── Bottom bar ── */}
         <div className="ft-bottom">
           <p className="ft-copy">
-            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            © {new Date().getFullYear()} {SITE.name} — beauty &amp; salon by CityCalls. All rights reserved.
           </p>
         </div>
       </footer>

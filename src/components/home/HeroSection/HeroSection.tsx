@@ -124,7 +124,7 @@ export function HeroSection() {
                 }}
                 transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                style={{ fontFamily: "var(--font-sans)" }}
               >
                 {heroSlides[current].title}
               </motion.h1>
@@ -140,7 +140,7 @@ export function HeroSection() {
                 }}
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                 className="text-sm md:text-lg font-light max-w-xl text-white/80 leading-relaxed tracking-wide"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                style={{ fontFamily: "var(--font-sans)" }}
               >
                 {heroSlides[current].description}
               </motion.p>
@@ -159,7 +159,7 @@ export function HeroSection() {
               <a href={SITE.socials.whatsapp}>
                 <button 
                   className="group relative overflow-hidden rounded-none px-5 py-3 md:px-8 md:py-4 bg-[var(--gold)] text-black transition-all duration-500 uppercase tracking-[0.25em] text-[10px] font-bold border border-[var(--gold)]"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     Book Appointment
@@ -177,7 +177,7 @@ export function HeroSection() {
               <Link href="/services">
                 <button
                   className="group relative overflow-hidden rounded-none px-5 py-3 md:px-8 md:py-4 border border-white/40 text-white hover:border-white transition-all duration-500 uppercase tracking-[0.25em] text-[10px] font-bold bg-white/5 backdrop-blur-md hover:bg-white hover:text-black"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     Explore Services
@@ -215,7 +215,7 @@ export function HeroSection() {
             <span
               className={cn(
                 "ml-3 w-2 h-2 rounded-full transition-all duration-300",
-                i === current ? "bg-[var(--gold)] scale-125 shadow-[0_0_10px_rgba(212,175,55,0.5)]" : "bg-white/30 scale-75 group-hover:bg-[var(--gold)]/50",
+                i === current ? "bg-[var(--gold)] scale-125 shadow-[0_0_10px_rgba(205,134,83,0.5)]" : "bg-white/30 scale-75 group-hover:bg-[var(--gold)]/50",
               )}
             />
           </button>

@@ -96,7 +96,7 @@ function AnimatedCounter({
     <>
       {display}
       <span
-        className="text-[36px] font-light text-[#b8945a]"
+        className="text-[36px] font-light text-[#b88d6f]"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
       >
         {suffix}
@@ -129,7 +129,6 @@ export function StatsSection() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@300;600&display=swap');
 
         .stat-item-enter {
           opacity: 0;
@@ -142,7 +141,7 @@ export function StatsSection() {
         }
         .stat-gold-bar {
           height: 1px;
-          background: linear-gradient(90deg, transparent, #b8945a, transparent);
+          background: linear-gradient(90deg, transparent, #b88d6f, transparent);
           width: 0;
           margin: 0 auto;
           transition: width 1.2s cubic-bezier(0.25,0.46,0.45,0.94);
@@ -154,23 +153,23 @@ export function StatsSection() {
 
       <section
         ref={sectionRef}
-        className="relative overflow-hidden bg-[#0a0806] pt-10 pb-10"
+        className="relative overflow-hidden bg-[#1a130e] pt-10 pb-10"
       >
         {/* Top border */}
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#b8945a]/50 to-transparent" />
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#b88d6f]/50 to-transparent" />
         {/* Bottom border */}
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#b8945a]/50 to-transparent" />
+        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#b88d6f]/50 to-transparent" />
 
         {/* Eyebrow */}
         <div className="flex items-center justify-center gap-4 mb-8">
-          <span className="w-12 h-px bg-[#b8945a]/60" />
+          <span className="w-12 h-px bg-[#b88d6f]/60" />
           <span
-            className="text-[12px] font-semibold tracking-[0.4em] uppercase text-[#b8945a]"
-            style={{ fontFamily: "'Montserrat', sans-serif" }}
+            className="text-[12px] font-semibold tracking-[0.4em] uppercase text-[#b88d6f]"
+            style={{ fontFamily: "var(--font-sans)" }}
           >
             Our Numbers
           </span>
-          <span className="w-12 h-px bg-[#b8945a]/30" />
+          <span className="w-12 h-px bg-[#b88d6f]/30" />
         </div>
 
         {/* Grid */}
@@ -183,17 +182,17 @@ export function StatsSection() {
             >
               {/* Vertical divider */}
               {i > 0 && (
-                <div className="absolute left-0 top-[20%] bottom-[20%] w-px bg-gradient-to-b from-transparent via-[#b8945a]/20 to-transparent" />
+                <div className="absolute left-0 top-[20%] bottom-[20%] w-px bg-gradient-to-b from-transparent via-[#b88d6f]/20 to-transparent" />
               )}
 
               {/* Icon box */}
-              <div className="relative w-9 h-9 mx-auto mb-5 border border-[#b8945a]/40 flex items-center justify-center bg-[#b8945a]/[0.05]">
-                <span className="text-[#b8945a]">{stat.icon}</span>
+              <div className="relative w-9 h-9 mx-auto mb-5 border border-[#b88d6f]/40 flex items-center justify-center bg-[#b88d6f]/[0.05]">
+                <span className="text-[#b88d6f]">{stat.icon}</span>
               </div>
 
               {/* Number */}
               <div
-                className="flex items-baseline justify-center gap-0.5 mb-4 text-[#f2ede8] text-[72px] font-light leading-none tracking-tight"
+                className="flex items-baseline justify-center gap-0.5 mb-4 text-[#efeae6] text-[72px] font-light leading-none tracking-tight"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 <AnimatedCounter
@@ -209,8 +208,8 @@ export function StatsSection() {
 
               {/* Label */}
               <p
-                className="text-[12px] font-semibold tracking-[0.3em] uppercase text-[#e8dcc8]"
-                style={{ fontFamily: "'Montserrat', sans-serif" }}
+                className="text-[12px] font-semibold tracking-[0.3em] uppercase text-[#ece1d8]"
+                style={{ fontFamily: "var(--font-sans)" }}
               >
                 {stat.label}
               </p>

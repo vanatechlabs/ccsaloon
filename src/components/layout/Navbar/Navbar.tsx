@@ -5,14 +5,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { NAV_LINKS, SITE } from "@/data/site";
+import { NAV_LINKS } from "@/data/site";
 import { cn } from "@/lib/utils";
-import { BookingDrawer } from "@/components/layout/BookingDrawer/BookingDrawer";
+import { useBooking } from "@/components/layout/BookingDrawer/BookingDrawer";
+import { HiGlowLogo } from "@/components/brand/HiGlowLogo";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const { openBooking } = useBooking();
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -53,7 +54,7 @@ export function Navbar() {
           "fixed left-0 w-full z-50 transition-all duration-700 ease-in-out",
           isHome && !isScrolled
             ? "top-0 bg-transparent py-4"
-            : "top-0 bg-[#0e1a0e]/95 backdrop-blur-md py-2 border-b border-[var(--gold)]/20 shadow-sm"
+            : "top-0 bg-[#251b15]/95 backdrop-blur-md py-2 border-b border-[var(--gold)]/20 shadow-sm"
         )}
       >
         <div className="container mx-auto px-6">
@@ -68,7 +69,7 @@ export function Navbar() {
                     "text-[11px] xl:text-[13px] uppercase tracking-[0.1em] xl:tracking-[0.15em] font-medium transition-all duration-300 relative group whitespace-nowrap",
                     "text-white hover:text-[var(--gold-light)]"
                   )}
-                  style={{ fontFamily: "'Roboto', sans-serif" }}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {link.label}
                   <span className={cn(
@@ -86,23 +87,12 @@ export function Navbar() {
                 "transition-all duration-500 hover:opacity-80 flex-shrink-0"
               )}
             >
-              {isHome && !isScrolled ? (
-                <div className="flex flex-col items-center min-w-[120px] xl:min-w-[160px]">
-                  <img
-                    src="/logo.png"
-                    alt="CityCalls Saloon"
-                    className="h-12 xl:h-16 w-auto object-contain brightness-0 invert"
-                  />
-                </div>
-              ) : (
-                <div className="relative min-w-[120px] xl:min-w-[160px] flex justify-center items-center">
-                  <img
-                    src="/logo.png"
-                    alt="CityCalls Saloon"
-                    className="relative z-10 h-10 xl:h-12 w-auto object-contain transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-              )}
+              <div className="flex min-w-[120px] xl:min-w-[160px] items-center justify-center" aria-label="HiGlow — beauty & salon by CityCalls">
+                <HiGlowLogo
+                  size={isHome && !isScrolled ? "md" : "sm"}
+                  className="transition-all duration-500 hover:scale-105"
+                />
+              </div>
             </Link>
 
             {/* Right Navigation Links - Flexible container */}
@@ -115,7 +105,7 @@ export function Navbar() {
                     "text-[11px] xl:text-[13px] uppercase tracking-[0.1em] xl:tracking-[0.15em] font-medium transition-all duration-300 relative group whitespace-nowrap",
                     "text-white hover:text-[var(--gold-light)]"
                   )}
-                  style={{ fontFamily: "'Roboto', sans-serif" }}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {link.label}
                   <span className={cn(
@@ -133,14 +123,14 @@ export function Navbar() {
               )}
             >
               <button
-                onClick={() => setIsBookingOpen(true)}
+                onClick={() => openBooking()}
                 className={cn(
                   "hidden xl:flex items-center justify-center rounded-none uppercase text-[11px] tracking-[0.12em] font-semibold px-5 h-9 transition-all duration-300 border",
                   isHome && !isScrolled
                     ? "border-white/40 text-white hover:bg-white hover:text-black bg-transparent"
                     : "border-[var(--gold)]/50 text-[var(--gold)] hover:bg-[var(--gold)] hover:text-black bg-transparent"
                 )}
-                style={{ fontFamily: "'Roboto', sans-serif" }}
+                style={{ fontFamily: "var(--font-sans)" }}
               >
                 Book Appointment
               </button>
@@ -173,13 +163,13 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 h-full w-[85%] max-w-sm bg-[#0e1a0e]/95 shadow-2xl z-50 lg:hidden border-l border-[var(--gold)]/20 text-white"
+              className="fixed top-0 right-0 h-full w-[85%] max-w-sm bg-[#251b15]/95 shadow-2xl z-50 lg:hidden border-l border-[var(--gold)]/20 text-white"
             >
               <div className="flex flex-col h-full">
                 <div className="flex items-center justify-between p-6 border-b border-white/10">
                   <span
                     className="text-lg font-semibold tracking-wider uppercase"
-                    style={{ fontFamily: "'Roboto', sans-serif" }}
+                    style={{ fontFamily: "var(--font-sans)" }}
                   >
                     Menu
                   </span>
@@ -196,7 +186,7 @@ export function Navbar() {
                         href={link.to}
                         onClick={() => setIsMobileMenuOpen(false)}
                         className="text-base uppercase tracking-[0.12em] font-medium py-3 border-b border-white/10 hover:text-[var(--gold)] transition-colors"
-                        style={{ fontFamily: "'Roboto', sans-serif" }}
+                        style={{ fontFamily: "var(--font-sans)" }}
                       >
                         {link.label}
                       </Link>
@@ -207,10 +197,10 @@ export function Navbar() {
                     <button
                       onClick={() => {
                         setIsMobileMenuOpen(false);
-                        setIsBookingOpen(true);
+                        openBooking();
                       }}
                       className="w-full flex items-center justify-center rounded-none uppercase text-xs tracking-[0.15em] font-semibold h-11 bg-[var(--gold)] hover:bg-[var(--gold)]/90 text-black"
-                      style={{ fontFamily: "'Roboto', sans-serif" }}
+                      style={{ fontFamily: "var(--font-sans)" }}
                     >
                       Book Appointment
                     </button>
@@ -220,9 +210,9 @@ export function Navbar() {
                 <div className="p-6 border-t border-white/10 bg-black/40">
                   <p
                     className="text-xs text-white/50 uppercase tracking-wider"
-                    style={{ fontFamily: "'Roboto', sans-serif" }}
+                    style={{ fontFamily: "var(--font-sans)" }}
                   >
-                    Est. 2024 — Luxury Beauty
+                    HiGlow · beauty &amp; salon …by CityCalls
                   </p>
                 </div>
               </div>
@@ -230,7 +220,6 @@ export function Navbar() {
           </>
         )}
       </AnimatePresence>
-      <BookingDrawer isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
     </>
   );
 }

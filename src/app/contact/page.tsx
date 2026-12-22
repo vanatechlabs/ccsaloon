@@ -5,11 +5,11 @@ import { ContactDetailsSection } from "@/components/contact/ContactDetailsSectio
 import { ContactMapSection } from "@/components/contact/ContactMapSection/ContactMapSection";
 
 export const metadata: Metadata = {
-  title: `Contact — ${SITE.name}`,
-  description: "Book your appointment or visit CityCalls Saloon. Reach us on phone, WhatsApp or our quick contact form.",
+  title: "Contact",
+  description: "Book your appointment or visit HiGlow. Reach us on phone, WhatsApp or our quick contact form.",
   openGraph: {
     title: `Contact — ${SITE.name}`,
-    description: "Book your appointment or get in touch with CityCalls Saloon.",
+    description: "Book your appointment or get in touch with HiGlow.",
     url: "/contact",
   },
   alternates: { canonical: "/contact" },

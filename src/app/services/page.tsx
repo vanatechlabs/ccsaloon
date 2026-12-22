@@ -5,8 +5,8 @@ import { ServicesMenuSection } from "@/components/services/ServicesMenuSection/S
 import { ServicesFaqSection } from "@/components/services/ServicesFaqSection/ServicesFaqSection";
 
 export const metadata: Metadata = {
-  title: `Services & Pricing — ${SITE.name}`,
-  description: "Explore luxury hair, skin, nail, makeup and bridal services at CityCalls Saloon with transparent pricing.",
+  title: "Services & Pricing",
+  description: "Explore luxury hair, skin, nail, makeup and bridal services at HiGlow with transparent pricing.",
   openGraph: {
     title: `Services & Pricing — ${SITE.name}`,
     description: "Luxury hair, skin, nails, makeup, bridal & spa rituals — premium pricing, transparent.",

@@ -8,7 +8,7 @@ export function TopBar() {
       className="hidden md:block relative overflow-hidden"
       style={{
         background: "transparent",
-        borderBottom: "1px solid rgba(212,175,55,0.5)",
+        borderBottom: "1px solid rgba(205,134,83,0.5)",
       }}
     >
       {/* Gold shimmer bottom line */}
@@ -16,7 +16,7 @@ export function TopBar() {
         className="pointer-events-none absolute bottom-0 left-0 right-0 h-px"
         style={{
           background:
-            "linear-gradient(90deg, transparent, #d4af37, #f5e070, #d4af37, transparent)",
+            "linear-gradient(90deg, transparent, #cd8653, #e1b798, #cd8653, transparent)",
         }}
       />
 
@@ -26,9 +26,9 @@ export function TopBar() {
         <div className="flex items-center">
           <a
             href={`tel:${SITE.phonesRaw[0]}`}
-            className="flex items-center gap-1.5 pr-3 text-[11px] font-normal tracking-[0.04em] text-white transition-colors hover:text-white/80 font-['Inter',sans-serif]"
+            className="flex items-center gap-1.5 pr-3 text-[11px] font-normal tracking-[0.04em] text-white transition-colors hover:text-white/80 font-['Jost',sans-serif]"
           >
-            <Phone className="h-3 w-3 text-[#d4af37]" />
+            <Phone className="h-3 w-3 text-[#cd8653]" />
             {SITE.phones[0]}
           </a>
 
@@ -36,11 +36,11 @@ export function TopBar() {
         </div>
 
         {/* Center — Hours */}
-        <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white font-['Inter',sans-serif]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#d4af37] opacity-60" />
-          <Clock className="h-2.5 w-2.5 text-[#d4af37]" />
+        <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white font-['Jost',sans-serif]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#cd8653] opacity-60" />
+          <Clock className="h-2.5 w-2.5 text-[#cd8653]" />
           {SITE.hours}
-          <span className="h-1.5 w-1.5 rounded-full bg-[#d4af37] opacity-60" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#cd8653] opacity-60" />
         </div>
 
         {/* Right — Socials */}
@@ -62,18 +62,18 @@ export function TopBar() {
               key={label}
               href={href}
               aria-label={label}
-              className="flex h-7 w-7 items-center justify-center rounded-full text-[#c8a84b] transition-all hover:-translate-y-px hover:text-[#f5e070]"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-[#c48c63] transition-all hover:-translate-y-px hover:text-[#e1b798]"
               style={{
-                border: "1px solid rgba(212,175,55,0.35)",
-                background: "rgba(212,175,55,0.05)",
+                border: "1px solid rgba(205,134,83,0.35)",
+                background: "rgba(205,134,83,0.05)",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "#d4af37";
-                (e.currentTarget as HTMLElement).style.background = "rgba(212,175,55,0.15)";
+                (e.currentTarget as HTMLElement).style.borderColor = "#cd8653";
+                (e.currentTarget as HTMLElement).style.background = "rgba(205,134,83,0.15)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(212,175,55,0.35)";
-                (e.currentTarget as HTMLElement).style.background = "rgba(212,175,55,0.05)";
+                (e.currentTarget as HTMLElement).style.borderColor = "rgba(205,134,83,0.35)";
+                (e.currentTarget as HTMLElement).style.background = "rgba(205,134,83,0.05)";
               }}
             >
               {icon}

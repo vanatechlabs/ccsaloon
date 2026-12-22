@@ -6,7 +6,7 @@ import { useInView } from "react-intersection-observer";
 import { useState } from "react";
 
 const TIMELINE = [
-  { year: "2014", title: "The Beginning", desc: "CityCalls Saloon is founded with a single chair and a single vision.", side: "left", image: GALLERY[1].src },
+  { year: "2014", title: "The Beginning", desc: "HiGlow is founded with a single chair and a single vision.", side: "left", image: GALLERY[1].src },
   { year: "2017", title: "Award-Winning Bridal Studio", desc: "Recognised as one of the city's top bridal studios.", side: "right", image: GALLERY[2].src },
   { year: "2020", title: "New Flagship Atelier", desc: "Our black & gold flagship opens — designed by interior maestros.", side: "left", image: GALLERY[3].src },
   { year: "2023", title: "10,000+ Happy Clients", desc: "A loyal community of women who trust us with their most precious moments.", side: "right", image: GALLERY[4].src },
@@ -19,8 +19,8 @@ export function TimelineSection() {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden rounded-xl bg-[#0e0c09] px-6 py-14"
-      style={{ fontFamily: "'Jost', sans-serif" }}
+      className="relative overflow-hidden rounded-xl bg-[#1d1510] px-6 py-14"
+      style={{ fontFamily: "var(--font-sans)" }}
     >
       <style>{`
         .hover-bg-img {
@@ -44,30 +44,30 @@ export function TimelineSection() {
       {/* Radial glow */}
       <div
         className="pointer-events-none absolute -top-24 left-1/2 h-[400px] w-[500px] -translate-x-1/2 rounded-full"
-        style={{ background: "radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 65%)" }}
+        style={{ background: "radial-gradient(ellipse, rgba(197,141,100,0.07) 0%, transparent 65%)" }}
       />
 
       {/* Corner brackets */}
-      <span className="absolute top-4 left-5 h-4 w-4 border-t border-l border-[rgba(201,168,76,0.3)]" />
-      <span className="absolute bottom-4 right-5 h-4 w-4 border-b border-r border-[rgba(201,168,76,0.3)]" />
+      <span className="absolute top-4 left-5 h-4 w-4 border-t border-l border-[rgba(197,141,100,0.3)]" />
+      <span className="absolute bottom-4 right-5 h-4 w-4 border-b border-r border-[rgba(197,141,100,0.3)]" />
 
       {/* Eyebrow */}
       <div className="flex items-center justify-center gap-3 mb-4">
-        <span className="h-px w-8 bg-[rgba(201,168,76,0.45)]" />
-        <span className="text-[14px] font-medium tracking-[0.22em] uppercase text-[#c9a84c]">
+        <span className="h-px w-8 bg-[rgba(197,141,100,0.45)]" />
+        <span className="text-[14px] font-medium tracking-[0.22em] uppercase text-[#c58d64]">
           Our Journey
         </span>
-        <span className="h-px w-8 bg-[rgba(201,168,76,0.45)]" />
+        <span className="h-px w-8 bg-[rgba(197,141,100,0.45)]" />
       </div>
 
       {/* Heading */}
       <h2
-        className="text-center text-[40px] font-light leading-tight text-[#f5edd8] mb-2"
+        className="text-center text-[40px] font-light leading-tight text-[#f5e9e0] mb-2"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
       >
-        A Decade Of <em className="italic text-[#d4a843]">Beauty</em>
+        A Decade Of <em className="italic text-[#ce8c5e]">Beauty</em>
       </h2>
-      <p className="text-center text-xs font-light tracking-widest text-[rgba(245,237,216,0.3)] mb-12">
+      <p className="text-center text-xs font-light tracking-widest text-[rgba(245,233,224,0.3)] mb-12">
         From a single chair to a city institution.
       </p>
 
@@ -77,7 +77,7 @@ export function TimelineSection() {
         {/* Center vertical line */}
         <div
           className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2"
-          style={{ background: "linear-gradient(to bottom, transparent 0%, rgba(201,168,76,0.5) 10%, rgba(201,168,76,0.5) 90%, transparent 100%)" }}
+          style={{ background: "linear-gradient(to bottom, transparent 0%, rgba(197,141,100,0.5) 10%, rgba(197,141,100,0.5) 90%, transparent 100%)" }}
         />
 
         {TIMELINE.map((item, index) => (
@@ -89,8 +89,8 @@ export function TimelineSection() {
 
             {/* Dot */}
             <div className="relative z-10 flex justify-center pb-10 pt-2.5">
-              <span className="relative flex h-[9px] w-[9px] items-center justify-center rounded-full border-[1.5px] border-[#c9a84c] bg-[#0e0c09]">
-                <span className="h-[4px] w-[4px] rounded-full bg-[#c9a84c]" />
+              <span className="relative flex h-[9px] w-[9px] items-center justify-center rounded-full border-[1.5px] border-[#c58d64] bg-[#1d1510]">
+                <span className="h-[4px] w-[4px] rounded-full bg-[#c58d64]" />
               </span>
             </div>
 
@@ -104,11 +104,11 @@ export function TimelineSection() {
 
       {/* Bottom ornament */}
       <div className="mt-2 flex items-center justify-center gap-2">
-        <span className="h-px w-12 bg-gradient-to-r from-transparent to-[rgba(201,168,76,0.35)]" />
-        <span className="h-[3px] w-[3px] rounded-full bg-[rgba(201,168,76,0.35)]" />
-        <span className="h-[3px] w-[3px] rounded-full bg-[rgba(201,168,76,0.35)]" />
-        <span className="h-[3px] w-[3px] rounded-full bg-[rgba(201,168,76,0.35)]" />
-        <span className="h-px w-12 bg-gradient-to-l from-transparent to-[rgba(201,168,76,0.35)]" />
+        <span className="h-px w-12 bg-gradient-to-r from-transparent to-[rgba(197,141,100,0.35)]" />
+        <span className="h-[3px] w-[3px] rounded-full bg-[rgba(197,141,100,0.35)]" />
+        <span className="h-[3px] w-[3px] rounded-full bg-[rgba(197,141,100,0.35)]" />
+        <span className="h-[3px] w-[3px] rounded-full bg-[rgba(197,141,100,0.35)]" />
+        <span className="h-px w-12 bg-gradient-to-l from-transparent to-[rgba(197,141,100,0.35)]" />
       </div>
     </section>
   );
@@ -118,7 +118,7 @@ function TimelineCard({ year, title, desc, image, inView, index }: { year: strin
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className="group relative overflow-hidden max-w-[280px] rounded-md border border-[rgba(201,168,76,0.15)] bg-[rgba(255,255,255,0.03)] p-5 transition-all duration-300 hover:border-[rgba(201,168,76,0.4)] hover:bg-[rgba(201,168,76,0.04)]">
+    <div className="group relative overflow-hidden max-w-[280px] rounded-md border border-[rgba(197,141,100,0.15)] bg-[rgba(255,255,255,0.03)] p-5 transition-all duration-300 hover:border-[rgba(197,141,100,0.4)] hover:bg-[rgba(197,141,100,0.04)]">
       {/* Image background */}
       <img
         src={image}
@@ -131,19 +131,19 @@ function TimelineCard({ year, title, desc, image, inView, index }: { year: strin
       {/* Content wrapper */}
       <div className="relative z-10">
         <p
-          className="mb-1 text-[32px] font-light leading-none text-[#c9a84c]"
+          className="mb-1 text-[32px] font-light leading-none text-[#c58d64]"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           {year}
         </p>
         <h4
-          className="mb-3 text-[17px] font-semibold leading-snug text-[#f5edd8]"
+          className="mb-3 text-[17px] font-semibold leading-snug text-[#f5e9e0]"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           {title}
         </h4>
-        <span className="mb-3 block h-px w-[18px] bg-[rgba(201,168,76,0.35)]" />
-        <p className="text-[11.5px] font-light leading-relaxed text-[#E8D08A]">
+        <span className="mb-3 block h-px w-[18px] bg-[rgba(197,141,100,0.35)]" />
+        <p className="text-[11.5px] font-light leading-relaxed text-[#e4bea2]">
           {desc}
         </p>
       </div>

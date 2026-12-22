@@ -34,7 +34,7 @@ export function FloatingParticles({ count = 22 }: Props) {
           initial={{ opacity: 0, y: 0 }}
           animate={{ opacity: [0, 0.9, 0], y: -60 }}
           transition={{ duration: d.duration, delay: d.delay, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute rounded-full bg-[var(--gold-light)] shadow-[0_0_8px_rgba(255,215,0,0.8)]"
+          className="absolute rounded-full bg-[var(--gold-light)] shadow-[0_0_8px_rgba(202,127,73,0.8)]"
           style={{ left: `${d.x}%`, top: `${d.y}%`, width: d.size, height: d.size }}
         />
       ))}

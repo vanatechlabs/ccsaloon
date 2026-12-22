@@ -27,7 +27,7 @@ function AnimatedNumber({ value }: { value: number }) {
 
 export function AboutPreviewSection() {
   return (
-    <section className="relative overflow-hidden bg-[#161311] pt-16 pb-12">
+    <section className="relative overflow-hidden bg-[#251b15] pt-16 pb-12">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
 
         {/* ── Image Panel ── */}
@@ -41,7 +41,7 @@ export function AboutPreviewSection() {
             >
               <motion.img
                 src={heroImage}
-                alt="SS Luxe About"
+                alt="HiGlow salon"
                 className="absolute inset-0 w-full h-full object-cover"
                 style={{ transformOrigin: "center center", willChange: "transform" }}
                 initial={{ scale: 1.15 }}
@@ -56,21 +56,21 @@ export function AboutPreviewSection() {
                 style={{
                   zIndex: 25,
                   background:
-                    "linear-gradient(to top,rgba(12,9,6,0.62) 0%,transparent 52%)," +
-                    "linear-gradient(to right,rgba(12,9,6,0.22) 0%,transparent 45%)",
+                    "linear-gradient(to top,rgba(27,20,15,0.62) 0%,transparent 52%)," +
+                    "linear-gradient(to right,rgba(27,20,15,0.22) 0%,transparent 45%)",
                 }}
               />
 
               {/* Gold border */}
               <div
                 className="absolute inset-0 rounded-lg pointer-events-none"
-                style={{ zIndex: 31, border: "1px solid rgba(201,162,39,0.2)" }}
+                style={{ zIndex: 31, border: "1px solid rgba(199,119,62,0.2)" }}
               />
             </div>
 
             {/* Floating badge */}
             <div
-              className="absolute -bottom-6 -right-6 hidden md:flex h-40 w-40 items-center justify-center rounded-lg border border-[var(--gold)] bg-[#1c1715] text-center shadow-luxe"
+              className="absolute -bottom-6 -right-6 hidden md:flex h-40 w-40 items-center justify-center rounded-lg border border-[var(--gold)] bg-[#291f17] text-center shadow-luxe"
               style={{ zIndex: 40 }}
             >
               <div>
@@ -87,7 +87,7 @@ export function AboutPreviewSection() {
 
         {/* ── Text Panel ── */}
         <div>
-          <p className="eyebrow mb-4">About CityCalls Saloon</p>
+          <p className="eyebrow mb-4">About HiGlow</p>
           <SplitHeading
             text={"Where Beauty \n Meets Confidence"}
             className="text-foreground !text-4xl md:!text-5xl lg:!text-[3.5rem] !leading-[1.1]"

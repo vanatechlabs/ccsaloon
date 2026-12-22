@@ -1,176 +1,108 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, CheckCircle2 } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { SERVICE_CATEGORIES } from "@/data/services";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
+import { BookingForm } from "@/components/booking/BookingForm";
+import { HiGlowLogo } from "@/components/brand/HiGlowLogo";
 
-const schema = z.object({
-  name: z.string().min(2, "Please share your name"),
-  phone: z.string().min(7, "Enter a valid phone number"),
-  email: z.string().email("Enter a valid email").optional().or(z.literal("")),
-  service: z.string().min(1, "Pick a service"),
-  date: z.string().min(1, "Pick a preferred date"),
-});
+interface BookingContextValue {
+  // Opens the booking drawer, with that service picked when a slug is given.
+  openBooking: (serviceSlug?: string) => void;
+}
 
-type FormVals = z.infer<typeof schema>;
+const BookingContext = createContext<BookingContextValue>({ openBooking: () => undefined });
 
-const inputCls =
-  "w-full rounded-[4px] border border-[rgba(201,168,76,0.18)] bg-[rgba(255,255,255,0.03)] px-3.5 py-3 font-[Jost] text-[13px] font-light text-[#f5edd8] placeholder:text-[rgba(245,237,216,0.3)] outline-none transition-all duration-300 focus:border-[rgba(201,168,76,0.55)] focus:bg-[rgba(201,168,76,0.04)]";
+export const useBooking = () => useContext(BookingContext);
 
-function Field({
-  label,
-  error,
-  children,
-}: {
-  label: string;
-  error?: string;
-  children: React.ReactNode;
-}) {
+// Wraps the site so any "Book" button can open the one booking drawer.
+export function BookingProvider({ children }: { children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const [serviceSlug, setServiceSlug] = useState<string | undefined>();
+  // A fresh form for every opening (with that service picked).
+  const [formKey, setFormKey] = useState(0);
+
+  const openBooking = useCallback((slug?: string) => {
+    setServiceSlug(slug);
+    setFormKey((k) => k + 1);
+    setOpen(true);
+  }, []);
+  const value = useMemo(() => ({ openBooking }), [openBooking]);
+
   return (
-    <label className="block mb-4">
-      <span className="mb-1.5 block text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#c9a84c]">
-        {label}
-      </span>
+    <BookingContext.Provider value={value}>
       {children}
-      {error && <span className="mt-1.5 block text-[11px] text-red-400">{error}</span>}
-    </label>
+      <BookingDrawer isOpen={open} onClose={() => setOpen(false)} serviceSlug={serviceSlug} formKey={formKey} />
+    </BookingContext.Provider>
   );
 }
 
 interface BookingDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  serviceSlug?: string;
+  formKey: number;
 }
 
-export function BookingDrawer({ isOpen, onClose }: BookingDrawerProps) {
-  const [sent, setSent] = useState(false);
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm<FormVals>({ resolver: zodResolver(schema) });
-
-  const onSubmit = async (_v: FormVals) => {
-    await new Promise((r) => setTimeout(r, 800));
-    setSent(true);
-    reset();
-    setTimeout(() => {
-      setSent(false);
-      onClose();
-    }, 3000);
-  };
+export function BookingDrawer({ isOpen, onClose, serviceSlug, formKey }: BookingDrawerProps) {
+  // Page behind stays put while the drawer is open; Esc closes it.
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Overlay */}
           <motion.div
+            className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
           />
-
-          {/* Drawer (Sliding from Left) */}
-          <motion.div
-            initial={{ x: "-100%" }}
+          <motion.aside
+            role="dialog"
+            aria-modal="true"
+            aria-label="Book an appointment"
+            className="fixed right-0 top-0 z-[100] flex h-full w-full max-w-[560px] flex-col border-l border-[rgba(197,141,100,0.25)] bg-[#1c1511] shadow-[-30px_0_80px_rgba(0,0,0,0.6)]"
+            initial={{ x: "100%" }}
             animate={{ x: 0 }}
-            exit={{ x: "-100%" }}
-            transition={{ type: "spring", damping: 28, stiffness: 300 }}
-            className="fixed inset-y-0 left-0 z-[70] flex w-[90%] max-w-[420px] flex-col border-r border-[rgba(201,168,76,0.15)] bg-[#0e0c09] shadow-2xl"
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", damping: 32, stiffness: 300 }}
           >
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-[rgba(201,168,76,0.15)] px-7 py-6">
-              <div>
-                <p className="text-[10px] font-medium tracking-[0.25em] uppercase text-[#c9a84c] mb-1">
-                  Reserve Your Spot
-                </p>
-                <h2 className="font-['Cormorant_Garamond',serif] text-2xl font-light text-[#f5edd8]">
-                  Book Appointment
-                </h2>
+            {/* Glow behind the header */}
+            <div className="pointer-events-none absolute -top-24 right-0 h-64 w-64 rounded-full bg-[rgba(197,141,100,0.22)] blur-[90px]" />
+            <header className="relative flex items-center justify-between border-b border-[rgba(197,141,100,0.18)] bg-gradient-coke px-6 py-4">
+              <div className="flex items-center gap-4">
+                <HiGlowLogo size="sm" />
+                <div>
+                  <p className="eyebrow text-[10px]">Book an appointment</p>
+                  <p className="text-xs text-[rgba(245,233,224,0.6)]">Takes about a minute</p>
+                </div>
               </div>
               <button
+                type="button"
                 onClick={onClose}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(201,168,76,0.2)] text-[rgba(201,168,76,0.6)] transition-all hover:border-[rgba(201,168,76,0.5)] hover:text-[#c9a84c]"
+                aria-label="Close"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(197,141,100,0.3)] text-[#e4bda2] transition-all duration-300 hover:rotate-90 hover:bg-[rgba(197,141,100,0.12)]"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
+            </header>
+            {/* data-lenis-prevent: let this panel scroll on its own under Lenis smooth scrolling */}
+            <div data-lenis-prevent className="relative flex-1 overflow-y-auto overscroll-contain px-6 py-7">
+              <BookingForm key={formKey} initialSlug={serviceSlug} onDone={onClose} />
             </div>
-
-            {/* Form Content */}
-            <div className="flex-1 overflow-y-auto px-7 py-8 hide-scrollbar">
-              {sent ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex h-full flex-col items-center justify-center text-center"
-                >
-                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#c9a84c] bg-[rgba(201,168,76,0.1)] text-[#c9a84c]">
-                    <CheckCircle2 className="h-8 w-8" />
-                  </div>
-                  <h3 className="font-['Cormorant_Garamond',serif] text-2xl text-[#f5edd8] mb-2">
-                    Request Received
-                  </h3>
-                  <p className="text-xs font-light tracking-wide text-[rgba(245,237,216,0.5)] leading-relaxed">
-                    Thank you for choosing CityCalls Saloon. Our concierge will contact you shortly to confirm your booking.
-                  </p>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col h-full justify-between">
-                  <div>
-                    <Field label="Full Name *" error={errors.name?.message}>
-                      <input {...register("name")} className={inputCls} placeholder="e.g. Aanya Sharma" />
-                    </Field>
-
-                    <Field label="Phone Number *" error={errors.phone?.message}>
-                      <input {...register("phone")} className={inputCls} placeholder="+91 99999 99999" />
-                    </Field>
-
-                    <Field label="Email Address (Optional)" error={errors.email?.message}>
-                      <input {...register("email")} type="email" className={inputCls} placeholder="your@email.com" />
-                    </Field>
-
-                    <Field label="Select Service *" error={errors.service?.message}>
-                      <select {...register("service")} className={inputCls}>
-                        <option value="" className="bg-[#0e0c09] text-[#f5edd8]">Choose a category...</option>
-                        {SERVICE_CATEGORIES.map((c) => (
-                          <option key={c.key} value={c.title} className="bg-[#0e0c09] text-[#f5edd8]">
-                            {c.title}
-                          </option>
-                        ))}
-                      </select>
-                    </Field>
-
-                    <Field label="Preferred Date *" error={errors.date?.message}>
-                      <input {...register("date")} type="date" className={inputCls} />
-                    </Field>
-                  </div>
-
-                  <div className="mt-8 pt-6 border-t border-[rgba(201,168,76,0.1)]">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="group flex w-full items-center justify-center gap-3 bg-[#c9a84c] px-6 py-4 text-[11px] font-medium tracking-[0.25em] uppercase text-[#0e0c09] transition-all hover:bg-[#d4a843] disabled:opacity-70"
-                      style={{ borderRadius: "2px" }}
-                    >
-                      {isSubmitting ? "Processing..." : "Confirm Booking"}
-                      <Send className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                    </button>
-                    <p className="mt-4 text-center text-[10px] text-[rgba(245,237,216,0.3)]">
-                      By booking, you agree to our salon policies.
-                    </p>
-                  </div>
-                </form>
-              )}
-            </div>
-          </motion.div>
+          </motion.aside>
         </>
       )}
     </AnimatePresence>
