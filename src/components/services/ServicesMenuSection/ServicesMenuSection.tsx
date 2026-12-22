@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Clock, Home, Phone, Search, Sparkles, X } from "lucide-react";
-import { SITE } from "@/data/site";
-import { SERVICE_CATEGORIES, ServiceCategoryKey, ServiceItem, formatDuration, formatPrice, servicePath } from "@/data/services";
+import { ServiceCategoryKey, ServiceItem, formatDuration, formatPrice, servicePath } from "@/data/services";
+import { useCatalog, useSite } from "@/components/content/SiteContentProvider";
+import { mediaUrl } from "@/lib/media";
 import { useBooking } from "@/components/layout/BookingDrawer/BookingDrawer";
 import { cn } from "@/lib/utils";
 
@@ -59,6 +60,9 @@ function ServiceCard({ item, index }: { item: ServiceItem; index: number }) {
 }
 
 export function ServicesMenuSection() {
+  const catalog = useCatalog();
+  const SITE = useSite();
+  const SERVICE_CATEGORIES = catalog.categories;
   const [active, setActive] = useState<Tab>("all");
   const [query, setQuery] = useState("");
 
@@ -74,7 +78,7 @@ export function ServicesMenuSection() {
     pick();
     window.addEventListener("hashchange", pick);
     return () => window.removeEventListener("hashchange", pick);
-  }, []);
+  }, [SERVICE_CATEGORIES]);
 
   const visible = useMemo(() => {
     const pool = active === "all" ? SERVICE_CATEGORIES : SERVICE_CATEGORIES.filter((c) => c.key === active);
@@ -83,7 +87,7 @@ export function ServicesMenuSection() {
     return pool
       .map((c) => ({ ...c, items: c.items.filter((i) => `${i.name} ${i.description}`.toLowerCase().includes(q)) }))
       .filter((c) => c.items.length > 0);
-  }, [active, query]);
+  }, [active, query, SERVICE_CATEGORIES]);
 
   const total = SERVICE_CATEGORIES.reduce((n, c) => n + c.items.length, 0);
 
@@ -164,7 +168,7 @@ export function ServicesMenuSection() {
                 <div className="flex items-center gap-4">
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl ring-1 ring-[rgba(197,141,100,0.35)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={category.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    <img src={mediaUrl(category.image)} alt="" loading="lazy" className="h-full w-full object-cover" />
                   </div>
                   <div>
                     <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#c58d64]">{category.tagline}</p>

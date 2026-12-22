@@ -11,10 +11,9 @@ const PHRASES = [
 
 const SEP = "✦";
 
-// Alternate filled ↔ stroke automatically
-const row = [...PHRASES, ...PHRASES];
-
-export function Marquee() {
+// Admin → HiGlow → Marquee Strip (falls back to the phrases above).
+export function Marquee({ phrases = PHRASES }: { phrases?: { text: string; filled: boolean }[] }) {
+  const row = [...phrases, ...phrases];
   return (
     <section className="relative overflow-hidden bg-[#1c1510] py-5 md:py-8"
       style={{ borderTop: "0.5px solid rgba(199,119,62,0.18)", borderBottom: "0.5px solid rgba(199,119,62,0.18)" }}

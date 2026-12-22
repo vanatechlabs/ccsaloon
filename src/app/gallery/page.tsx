@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
-import { SITE } from "@/data/site";
+import { getContent } from "@/lib/content";
 import { GalleryHeroSection } from "@/components/gallery/GalleryHeroSection/GalleryHeroSection";
 import { GalleryGridSection } from "@/components/gallery/GalleryGridSection/GalleryGridSection";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Step inside our visual archive — hair, bridal, makeup, nails, facials and the HiGlow atelier.",
-  openGraph: {
-    title: `Gallery — ${SITE.name}`,
-    description: "A curated visual archive of HiGlow transformations and ambience.",
-    url: "/gallery",
-  },
-  alternates: { canonical: "/gallery" },
-};
+export const revalidate = 60;
 
-export default function GalleryPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getContent();
+  return {
+    title: seo.galleryTitle,
+    description: seo.galleryDescription,
+    openGraph: { title: `${seo.galleryTitle} — HiGlow`, description: seo.galleryDescription, url: "/gallery" },
+    alternates: { canonical: "/gallery" },
+  };
+}
+
+// Photos: Admin → HiGlow → Gallery.
+export default async function GalleryPage() {
+  const { gallery } = await getContent();
   return (
     <>
       <GalleryHeroSection />
-      <GalleryGridSection />
+      <GalleryGridSection content={gallery} />
     </>
   );
 }

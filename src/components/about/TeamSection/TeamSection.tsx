@@ -2,8 +2,11 @@
 
 import { SectionHeading } from "@/components/ui/SectionHeading/SectionHeading";
 import { TEAM } from "@/data/team";
+import { mediaUrl } from "@/lib/media";
 
-export function TeamSection() {
+// Admin → HiGlow → About Page → Team.
+export function TeamSection({ team }: { team?: { name: string; role: string; experience: string; image: string }[] }) {
+  const members = team ? team.map((m) => ({ ...m, image: mediaUrl(m.image) })) : TEAM;
   return (
     <section
       className="relative overflow-hidden rounded-xl bg-[#1d1510] px-6 py-14"
@@ -41,7 +44,7 @@ export function TeamSection() {
 
       {/* Cards */}
       <div className="mx-auto grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {TEAM.map((member) => (
+        {members.map((member) => (
           <TeamCard key={member.name} {...member} />
         ))}
       </div>

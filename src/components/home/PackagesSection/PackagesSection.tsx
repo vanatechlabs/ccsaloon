@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Crown, Gem, Heart, Home } from "lucide-react";
-import { ServiceItem, categoryByKey, formatDuration, formatPrice, serviceBySlug, servicePath } from "@/data/services";
+import { ServiceItem, formatDuration, formatPrice, servicePath } from "@/data/services";
+import type { SiteContent } from "@/lib/content";
+import { mediaUrl } from "@/lib/media";
+import { useCatalog, useLocations } from "@/components/content/SiteContentProvider";
+import { Highlighted } from "@/components/ui/Highlighted/Highlighted";
 import { useBooking } from "@/components/layout/BookingDrawer/BookingDrawer";
 import { RevealText } from "@/components/ui/RevealText/RevealText";
 
-// Highlighted packages, with what each one covers.
-const HIGHLIGHTS: { slug: string; icon: typeof Crown; perks: string[]; featured?: boolean }[] = [
-  { slug: "glow-glam-package", icon: Gem, perks: ["Facial of your choice", "Arms, legs & underarms wax", "Threading", "Hair spa"] },
-  { slug: "bridal-beauty-package", icon: Crown, perks: ["Bridal makeup & hairstyling", "Saree / lehenga draping", "Manicure & pedicure", "Pre-bridal skin prep"], featured: true },
-  { slug: "party-ready-package", icon: Heart, perks: ["Skin clean-up", "Party makeup with lashes", "Event hairstyling", "Touch-up kit tips"] },
-];
+// Card icons, in turn.
+const ICONS = [Gem, Crown, Heart];
 
 function PackageCard({ service, icon: Icon, perks, featured, index }: { service: ServiceItem; icon: typeof Crown; perks: string[]; featured?: boolean; index: number }) {
   const { openBooking } = useBooking();
@@ -70,28 +70,32 @@ function PackageCard({ service, icon: Icon, perks, featured, index }: { service:
   );
 }
 
-export function PackagesSection() {
-  const atHome = categoryByKey("at-home");
+// Admin → HiGlow → Popular Packages (cards + Salon at Home banner).
+export function PackagesSection({ content }: { content: SiteContent["packages"] }) {
+  const catalog = useCatalog();
+  // The banner lists the home-visit-only services.
+  const homeServices = catalog.all.filter((s) => s.atHome);
+  const { cities } = useLocations();
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#1c1511] via-[#231a15] to-[#1c1511] py-24">
       <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[50rem] -translate-x-1/2 rounded-full bg-[rgba(197,141,100,0.12)] blur-[120px]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-14 text-center">
-          <RevealText><p className="eyebrow mb-3">Packages &amp; combos</p></RevealText>
+          <RevealText><p className="eyebrow mb-3">{content.eyebrow}</p></RevealText>
           <RevealText delay={0.08}>
             <h2 className="font-brand text-[clamp(2.2rem,5vw,3.6rem)] leading-tight text-[#fffaf6]">
-              More glow, <span className="text-gradient-glow">better value</span>
+              <Highlighted text={content.heading} highlight={content.highlight} />
             </h2>
           </RevealText>
           <RevealText delay={0.15}>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-[rgba(245,233,224,0.6)]">Bundle your favourite services in one relaxed visit — and save more than booking them one by one.</p>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-[rgba(245,233,224,0.6)]">{content.description}</p>
           </RevealText>
         </div>
 
         <div className="grid gap-6 pt-4 lg:grid-cols-3">
-          {HIGHLIGHTS.map((h, i) => {
-            const service = serviceBySlug(h.slug);
-            return service ? <PackageCard key={h.slug} service={service} icon={h.icon} perks={h.perks} featured={h.featured} index={i} /> : null;
+          {content.cards.map((card, i) => {
+            const service = catalog.bySlug(card.service);
+            return service ? <PackageCard key={`${card.service}-${i}`} service={service} icon={ICONS[i % ICONS.length]} perks={card.perks} featured={card.featured} index={i} /> : null;
           })}
         </div>
 
@@ -99,18 +103,18 @@ export function PackagesSection() {
         <RevealText delay={0.1}>
           <div className="relative mt-16 overflow-hidden rounded-3xl bg-gradient-coke ring-1 ring-[rgba(197,141,100,0.3)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={atHome.image} alt="" className="absolute inset-y-0 right-0 hidden h-full w-1/2 object-cover opacity-35 md:block [mask-image:linear-gradient(to_left,black,transparent)]" />
+            <img src={mediaUrl(content.homeImage)} alt="" className="absolute inset-y-0 right-0 hidden h-full w-1/2 object-cover opacity-35 md:block [mask-image:linear-gradient(to_left,black,transparent)]" />
             <div className="relative grid gap-8 p-8 md:grid-cols-[1.1fr_1fr] md:p-12">
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full bg-[rgba(197,141,100,0.15)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#e4bda2]">
                   <Home className="h-3.5 w-3.5" /> Salon at home
                 </span>
-                <h3 className="mt-4 font-brand text-[clamp(1.9rem,4vw,2.8rem)] leading-tight text-[#fffaf6]">HiGlow comes to your doorstep</h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-[rgba(245,233,224,0.7)]">{atHome.description}</p>
-                <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[rgba(245,233,224,0.5)]">Ghaziabad · Noida · Greater Noida · Delhi</p>
+                <h3 className="mt-4 font-brand text-[clamp(1.9rem,4vw,2.8rem)] leading-tight text-[#fffaf6]">{content.homeTitle}</h3>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-[rgba(245,233,224,0.7)]">{content.homeText}</p>
+                <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[rgba(245,233,224,0.5)]">{cities.map((c) => c.name).join(" · ")}</p>
               </div>
               <div className="space-y-3">
-                {atHome.items.map((item) => (
+                {homeServices.map((item) => (
                   <Link
                     key={item.slug}
                     href={servicePath(item.slug)}

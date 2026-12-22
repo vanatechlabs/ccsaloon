@@ -1,30 +1,33 @@
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import { CITIES, NCR_PATH, areaPath, cityPath } from "@/data/locations";
+import { Locations, NCR_PATH, areaPath, cityPath } from "@/data/locations";
+import { Highlighted } from "@/components/ui/Highlighted/Highlighted";
 import { RevealText } from "@/components/ui/RevealText/RevealText";
 
-// "Areas we serve" — every city with its areas, linking to the local pages.
-export function AreasSection() {
+// "Areas we serve" — every city with its areas, linking to the local pages
+// (Admin → HiGlow → Location Pages / Sub Location Pages).
+export function AreasSection({ locations }: { locations: Locations }) {
+  const { heading, cities } = locations;
   return (
     <section className="relative overflow-hidden bg-gradient-coke py-24">
       <div className="pointer-events-none absolute -left-20 top-0 h-80 w-80 rounded-full bg-[rgba(197,141,100,0.16)] blur-[110px]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-12 text-center">
-          <RevealText><p className="eyebrow mb-3">Areas we serve</p></RevealText>
+          <RevealText><p className="eyebrow mb-3">{heading.eyebrow}</p></RevealText>
           <RevealText delay={0.08}>
             <h2 className="font-brand text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-tight text-[#fffaf6]">
-              HiGlow across <span className="text-gradient-glow">Delhi NCR</span>
+              <Highlighted text={heading.heading} highlight={heading.highlight} />
             </h2>
           </RevealText>
           <RevealText delay={0.15}>
             <p className="mx-auto mt-3 max-w-xl text-sm text-[rgba(245,233,224,0.65)]">
-              Our salon is in Raj Nagar, Ghaziabad — and our beauticians bring the salon home across Ghaziabad, Noida, Delhi and Greater Noida.
+              {heading.description}
             </p>
           </RevealText>
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {CITIES.map((city, i) => (
+          {cities.map((city, i) => (
             <RevealText key={city.slug} delay={i * 0.08}>
               <div className="hg-shine h-full rounded-3xl border border-[rgba(197,141,100,0.22)] bg-[rgba(28,21,17,0.6)] p-6 backdrop-blur transition-all duration-500 hover:-translate-y-1 hover:border-[rgba(197,141,100,0.5)]">
                 <Link href={cityPath(city)} className="group flex items-center justify-between gap-4">

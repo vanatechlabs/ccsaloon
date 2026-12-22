@@ -8,6 +8,8 @@
 import { useState } from "react";
 import { Plus, Minus, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import type { SiteContent } from "@/lib/content";
+import { Highlighted } from "@/components/ui/Highlighted/Highlighted";
 
 // ─── FAQ DATA (replace with your @/data/faqs import) ─────────────────────────
 
@@ -266,7 +268,9 @@ const CSS = `
 
 // ─── COMPONENT ───────────────────────────────────────────────────────────────
 
-export function ServicesFaqSection() {
+// Admin → HiGlow → FAQ.
+export function ServicesFaqSection({ content }: { content: SiteContent["faq"] }) {
+  const FAQS = content.items;
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
@@ -278,11 +282,11 @@ export function ServicesFaqSection() {
         <div className="faq-head">
           <p className="faq-eyebrow">
             <span className="dot" />
-            Frequently Asked Questions
+            {content.eyebrow}
             <span className="dot" />
           </p>
           <h2 className="faq-title">
-            Good To <em>Know</em>
+            <Highlighted text={content.heading} highlight={content.highlight} as="em" className="" />
           </h2>
           <div className="faq-ornament">
             <span className="dash" />

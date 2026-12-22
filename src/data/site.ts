@@ -1,21 +1,34 @@
-export const SITE = {
-  name: "HiGlow",
-  shortName: "HiGlow",
-  tagline: "beauty & salon …by CityCalls",
-  url: "https://www.higlow.in",
-  description:
-    "HiGlow — beauty & salon by CityCalls. Hair, skin, nails, makeup, bridal and salon-at-home services in Ghaziabad, Noida & Delhi NCR. Book online in a minute and pay securely.",
-  phones: ["+91 74288 08884"] as const,
-  phonesRaw: ["+917428808884"] as const,
-  hours: "Mon – Sun · 10:00 AM – 9:00 PM",
-  email: "hello@citycalls.in",
-  address: "Raj Nagar, Ghaziabad, Uttar Pradesh 201002",
-  socials: {
-    instagram: "https://instagram.com/",
-    facebook: "https://facebook.com/",
-    whatsapp: "https://wa.me/917428808884",
-  },
-} as const;
+import DEFAULTS from "@/data/content.defaults.json";
+import type { SiteContent } from "@/lib/content";
+
+export type Site = ReturnType<typeof buildSite>;
+
+// Brand + contact details (Admin → HiGlow → Site Settings) in one object.
+export function buildSite(settings: SiteContent["settings"]) {
+  const whatsappDigits = settings.whatsapp.replace(/\D/g, "");
+  return {
+    name: "HiGlow",
+    shortName: "HiGlow",
+    tagline: settings.tagline,
+    url: "https://www.higlow.in",
+    description:
+      "HiGlow — beauty & salon by CityCalls. Hair, skin, nails, makeup, bridal and salon-at-home services in Ghaziabad, Noida & Delhi NCR. Book online in a minute and pay securely.",
+    phones: [settings.phone] as readonly string[],
+    phonesRaw: [`+${whatsappDigits}`] as readonly string[],
+    hours: settings.hours,
+    email: settings.email,
+    address: settings.address,
+    socials: {
+      instagram: settings.instagram,
+      facebook: settings.facebook,
+      youtube: settings.youtube,
+      whatsapp: `https://wa.me/${whatsappDigits}`,
+    },
+  };
+}
+
+// The default settings — for anything rendered without the saved content.
+export const SITE = buildSite(DEFAULTS.settings);
 
 export const NAV_LINKS = [
   { to: "/", label: "Home" },

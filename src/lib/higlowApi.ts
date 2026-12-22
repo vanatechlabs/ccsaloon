@@ -15,8 +15,8 @@ export const TIME_SLOTS = [
 ] as const;
 export type TimeSlot = (typeof TIME_SLOTS)[number];
 
-export const HOME_CITIES = ["Ghaziabad", "Noida", "Greater Noida", "Delhi"] as const;
-export type HomeCity = (typeof HOME_CITIES)[number];
+// Home-visit cities are the Location Pages cities (Admin → HiGlow).
+export type HomeCity = string;
 
 export type VisitType = "SALON" | "HOME";
 export type PaymentMode = "ONLINE" | "AFTER_SERVICE";
@@ -113,4 +113,13 @@ export function confirmPayment(input: { razorpayOrderId: string; razorpayPayment
 // to follow up, marked "payment failed". Best effort — never blocks the form.
 export function reportPaymentFailed(razorpayOrderId: string, reason: string) {
   return post<{ recorded: boolean }>(`${BOOKINGS_URL}/payment-failed`, { razorpayOrderId, reason: reason.slice(0, 300) }, "").catch(() => undefined);
+}
+
+// Quick Book ("call me back") → Admin → Enquiry Section → HiGlow Quick Booking.
+export function createQuickBooking(input: { name: string; phone: string; serviceName: string; message?: string; page?: string }) {
+  return post<{ referenceNo: string; serviceName: string }>(
+    `${API_BASE_URL}/public/websites/higlow/quick-bookings`,
+    input,
+    "Could not send your request. Please try again or call us."
+  );
 }

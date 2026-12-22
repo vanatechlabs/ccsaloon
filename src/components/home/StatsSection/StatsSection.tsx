@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { SiteContent } from "@/lib/content";
 
 /* ─── data ─────────────────────────────────────────────────── */
 const STATS = [
@@ -106,7 +107,9 @@ function AnimatedCounter({
 }
 
 /* ─── main section ──────────────────────────────────────────── */
-export function StatsSection() {
+// Admin → HiGlow → Counters (icons in turn).
+export function StatsSection({ content }: { content: SiteContent["stats"] }) {
+  const stats = content.items.map((s, i) => ({ end: s.value, suffix: s.suffix, label: s.label, icon: STATS[i % STATS.length].icon }));
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(false);
 
@@ -175,7 +178,7 @@ export function StatsSection() {
 
         {/* Grid */}
         <div className="mx-auto max-w-4xl px-6 grid grid-cols-2 md:grid-cols-4 gap-0">
-          {STATS.map((stat, i) => (
+          {stats.map((stat, i) => (
             <div
               key={stat.label}
               className={`stat-item-enter ${active ? "stat-active" : ""} relative px-6 py-8 text-center`}

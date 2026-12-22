@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { FEATURED } from "@/data/services";
+import type { SiteContent } from "@/lib/content";
+import { mediaUrl } from "@/lib/media";
+import { Highlighted } from "@/components/ui/Highlighted/Highlighted";
 import { SectionHeading } from "@/components/ui/SectionHeading/SectionHeading";
 import { RevealText } from "@/components/ui/RevealText/RevealText";
 
-export function FeaturedServicesSection() {
+// Admin → HiGlow → Features.
+export function FeaturedServicesSection({ content }: { content: SiteContent["features"] }) {
   return (
     <section className="relative pt-12 pb-16 bg-[#1e1611] overflow-hidden">
 
@@ -25,7 +28,7 @@ export function FeaturedServicesSection() {
         <div className="inline-flex items-center gap-3 mb-5">
           <span className="w-12 h-px bg-[#b88d6f] opacity-60" />
           <span className="font-sans text-[14px] font-semibold tracking-[0.35em] text-[#b88d6f] uppercase">
-            Our Services
+            {content.eyebrow}
           </span>
           <span className="w-12 h-px bg-[#b88d6f] opacity-60" />
         </div>
@@ -34,13 +37,11 @@ export function FeaturedServicesSection() {
           className="font-display text-[clamp(42px,6vw,72px)] font-light text-[#efeae6] leading-[1.1] tracking-tight mb-5"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
-          Crafted Beauty{" "}
-          <em className="italic text-[#b88d6f]">Rituals</em>
+          <Highlighted text={content.heading} highlight={content.highlight} as="em" className="italic text-[#b88d6f]" />
         </h2>
 
         <p className="font-sans text-[13px] font-light text-[#837971] tracking-wide leading-relaxed max-w-md mx-auto">
-          From editorial makeup to spa-grade hair restoration — each service is a
-          curated experience, never a transaction.
+          {content.description}
         </p>
 
         <div className="flex items-center justify-center gap-4 mt-8 opacity-40">
@@ -53,13 +54,13 @@ export function FeaturedServicesSection() {
       {/* Cards Grid */}
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#271d16] border border-[#271d16] rounded-sm overflow-hidden">
-          {FEATURED.map((s, i) => (
-            <RevealText key={s.key} delay={i * 0.1}>
+          {content.cards.map((s, i) => (
+            <RevealText key={`${s.category}-${i}`} delay={i * 0.1}>
               <div className="group relative h-[520px] overflow-hidden bg-[#1e1611] cursor-pointer">
 
                 {/* Image */}
                 <img
-                  src={s.image}
+                  src={mediaUrl(s.image)}
                   alt={s.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08] brightness-75 saturate-80 group-hover:brightness-[0.6]"
@@ -101,7 +102,7 @@ export function FeaturedServicesSection() {
 
                   {/* CTA */}
                   <Link
-                    href={`/services#${s.key}`}
+                    href={`/services#${s.category}`}
                     className="inline-flex items-center gap-2.5 text-[9px] font-semibold tracking-[0.3em] uppercase text-[#b88d6f] opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-400 delay-100 hover:gap-4"
                   >
                     Discover

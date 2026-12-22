@@ -4,17 +4,28 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Clock } from "lucide-react";
-import { SERVICE_CATEGORIES, ServiceCategoryKey, formatDuration, formatPrice, servicePath } from "@/data/services";
+import { ServiceCategoryKey, formatDuration, formatPrice, servicePath } from "@/data/services";
+import { useCatalog } from "@/components/content/SiteContentProvider";
+import { Highlighted } from "@/components/ui/Highlighted/Highlighted";
 import { useBooking } from "@/components/layout/BookingDrawer/BookingDrawer";
 import { RevealText } from "@/components/ui/RevealText/RevealText";
 import { cn } from "@/lib/utils";
+import { mediaUrl } from "@/lib/media";
 
 // Price list: every category, each service with its price and a Book button
 // (home page, and location pages with their own heading).
-export function PricingSection({ eyebrow = "Our prices", title }: { eyebrow?: string; title?: React.ReactNode }) {
-  const [active, setActive] = useState<ServiceCategoryKey>(SERVICE_CATEGORIES[0].key);
+export function PricingSection({ eyebrow = "Our prices", title, heading, subtitle = "Transparent pricing · No hidden charges · Pay online or at your visit" }: {
+  eyebrow?: string;
+  title?: React.ReactNode;
+  // Admin → HiGlow → Our Services (Price List): heading + its highlight.
+  heading?: { text: string; highlight?: string };
+  subtitle?: string;
+}) {
+  const catalog = useCatalog();
+  const [active, setActive] = useState<ServiceCategoryKey>(catalog.categories[0]?.key ?? "");
   const { openBooking } = useBooking();
-  const category = SERVICE_CATEGORIES.find((c) => c.key === active)!;
+  const category = catalog.categories.find((c) => c.key === active) ?? catalog.categories[0];
+  if (!category) return null;
 
   return (
     <section className="relative overflow-hidden bg-[#1c1511] py-24">
@@ -32,18 +43,18 @@ export function PricingSection({ eyebrow = "Our prices", title }: { eyebrow?: st
           </RevealText>
           <RevealText delay={0.1}>
             <h2 className="font-brand text-[clamp(2.2rem,5vw,3.6rem)] leading-tight text-[#fffaf6]">
-              {title ?? <>HiGlow <span className="text-gradient-glow">Salon Service</span> Price List</>}
+              {title ?? (heading ? <Highlighted text={heading.text} highlight={heading.highlight} /> : <>HiGlow <span className="text-gradient-glow">Salon Service</span> Price List</>)}
             </h2>
           </RevealText>
           <RevealText delay={0.18}>
-            <p className="mt-3 text-xs uppercase tracking-[0.22em] text-[rgba(245,233,224,0.5)]">Transparent pricing · No hidden charges · Pay online or at your visit</p>
+            {subtitle && <p className="mt-3 text-xs uppercase tracking-[0.22em] text-[rgba(245,233,224,0.5)]">{subtitle}</p>}
           </RevealText>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
           {/* Categories */}
           <div className="hide-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
-            {SERVICE_CATEGORIES.map((c, i) => {
+            {catalog.categories.map((c, i) => {
               const isActive = c.key === active;
               return (
                 <button
@@ -82,7 +93,7 @@ export function PricingSection({ eyebrow = "Our prices", title }: { eyebrow?: st
               >
                 <div className="relative h-40 overflow-hidden sm:h-48">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={category.image} alt={category.title} className="h-full w-full object-cover opacity-60" />
+                  <img src={mediaUrl(category.image)} alt={category.title} className="h-full w-full object-cover opacity-60" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#231a15] via-[rgba(35,26,21,0.6)] to-transparent" />
                   <div className="absolute bottom-4 left-6 right-6">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#e4bda2]">{category.tagline}</p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, CalendarCheck, Check, ChevronDown, Clock, CreditCard, Home, IndianRupee, Phone, Sparkles, Star, Store } from "lucide-react";
-import { SITE } from "@/data/site";
+import { mediaUrl } from "@/lib/media";
 import { ServiceCategory, ServiceItem, formatDuration, formatPrice, servicePath } from "@/data/services";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { BookButton } from "@/components/booking/BookButton";
@@ -13,7 +13,7 @@ const STEPS = [
   { icon: Sparkles, title: "Glow up", text: "Relax while our experts take care of you." },
 ];
 
-function faqs(service: ServiceItem) {
+function faqs(service: ServiceItem, phone: string) {
   return [
     {
       q: `How much does ${service.name} cost at HiGlow?`,
@@ -31,12 +31,12 @@ function faqs(service: ServiceItem) {
     },
     {
       q: "Can I reschedule or cancel my booking?",
-      a: `Of course. Call or WhatsApp us on ${SITE.phones[0]} with your booking ID and we'll move it or help you cancel.`,
+      a: `Of course. Call or WhatsApp us on ${phone} with your booking ID and we'll move it or help you cancel.`,
     },
   ];
 }
 
-export function ServiceDetail({ service, category }: { service: ServiceItem; category: ServiceCategory }) {
+export function ServiceDetail({ service, category, phone }: { service: ServiceItem; category: ServiceCategory; phone: string }) {
   const related = category.items.filter((s) => s.slug !== service.slug).slice(0, 6);
 
   return (
@@ -44,7 +44,7 @@ export function ServiceDetail({ service, category }: { service: ServiceItem; cat
       {/* ── Hero ── */}
       <section className="relative overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={category.image} alt={service.name} className="absolute inset-0 h-full w-full scale-105 object-cover opacity-40 [animation:hg-rise_1.4s_ease-out_both]" />
+        <img src={mediaUrl(category.image)} alt={service.name} className="absolute inset-0 h-full w-full scale-105 object-cover opacity-40 [animation:hg-rise_1.4s_ease-out_both]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[rgba(28,21,17,0.55)] via-[rgba(28,21,17,0.8)] to-[#1c1511]" />
         <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[rgba(197,141,100,0.25)] blur-[100px]" />
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 md:pt-20">
@@ -128,7 +128,7 @@ export function ServiceDetail({ service, category }: { service: ServiceItem; cat
           <RevealText>
             <h2 className="font-brand text-3xl text-[#fffaf6]">Questions, answered</h2>
             <div className="mt-5 divide-y divide-[rgba(197,141,100,0.15)] rounded-2xl border border-[rgba(197,141,100,0.18)]">
-              {faqs(service).map(({ q, a }) => (
+              {faqs(service, phone).map(({ q, a }) => (
                 <details key={q} className="group px-5 py-4 [&_summary::-webkit-details-marker]:hidden">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-[#fffaf6]">
                     {q}

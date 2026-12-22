@@ -6,8 +6,8 @@ import { RevealText, SplitHeading } from "@/components/ui/RevealText/RevealText"
 import { useState, useEffect } from "react";
 import { animate, motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-
-const heroImage = "/assets/banner/hero-hair.jpg";
+import type { SiteContent } from "@/lib/content";
+import { mediaUrl } from "@/lib/media";
 
 function AnimatedNumber({ value }: { value: number }) {
   const [count, setCount] = useState(0);
@@ -25,7 +25,8 @@ function AnimatedNumber({ value }: { value: number }) {
   return <span ref={ref}>{count}</span>;
 }
 
-export function AboutPreviewSection() {
+// Admin → HiGlow → About.
+export function AboutPreviewSection({ content }: { content: SiteContent["about"] }) {
   return (
     <section className="relative overflow-hidden bg-[#251b15] pt-16 pb-12">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
@@ -40,7 +41,7 @@ export function AboutPreviewSection() {
               style={{ height: 460, overflow: "hidden" }}
             >
               <motion.img
-                src={heroImage}
+                src={mediaUrl(content.image)}
                 alt="HiGlow salon"
                 className="absolute inset-0 w-full h-full object-cover"
                 style={{ transformOrigin: "center center", willChange: "transform" }}
@@ -75,10 +76,10 @@ export function AboutPreviewSection() {
             >
               <div>
                 <p className="font-display text-5xl text-[var(--gold)]">
-                  <AnimatedNumber value={10} />+
+                  <AnimatedNumber value={content.years} />+
                 </p>
                 <p className="text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">
-                  Years of Artistry
+                  {content.yearsLabel}
                 </p>
               </div>
             </div>
@@ -87,22 +88,20 @@ export function AboutPreviewSection() {
 
         {/* ── Text Panel ── */}
         <div>
-          <p className="eyebrow mb-4">About HiGlow</p>
+          <p className="eyebrow mb-4">{content.eyebrow}</p>
           <SplitHeading
-            text={"Where Beauty \n Meets Confidence"}
+            text={content.heading}
             className="text-foreground !text-4xl md:!text-5xl lg:!text-[3.5rem] !leading-[1.1]"
             lastWordClassName="text-[var(--gold)]"
           />
           <p className="font-luxury mt-6 text-xl italic leading-relaxed text-muted-foreground">
-            A salon imagined as an atelier — opulent in detail, intimate in service.
+            {content.lead}
           </p>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            From your first consultation to the final mirror moment, every step is curated. We blend
-            international training, world-class products and warm Indian hospitality into a single,
-            unforgettable experience.
+            {content.body}
           </p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {["10+ Years Experience", "Certified Experts", "Luxury Environment", "Premium Products", "Award-Winning Team"].map((f) => (
+            {content.points.map((f) => (
               <li key={f} className="flex items-center gap-3 text-sm text-foreground">
                 <span className="grid h-6 w-6 place-items-center rounded-full border border-[var(--gold)] text-[var(--gold)]">
                   <Star className="h-3 w-3 fill-current" />

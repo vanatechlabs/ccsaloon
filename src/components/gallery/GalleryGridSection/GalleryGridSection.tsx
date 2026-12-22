@@ -1,17 +1,21 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { GALLERY, GALLERY_CATEGORIES, type GalleryCategory } from "@/data/gallery";
+import { GALLERY_CATEGORIES, type GalleryCategory } from "@/data/gallery";
+import type { SiteContent } from "@/lib/content";
+import { mediaUrl } from "@/lib/media";
 import { Lightbox } from "@/components/ui/Lightbox/Lightbox";
 import { RevealText } from "@/components/ui/RevealText/RevealText";
 import { Heart } from "lucide-react";
 
-export function GalleryGridSection() {
+// Admin → HiGlow → Gallery.
+export function GalleryGridSection({ content }: { content: SiteContent["gallery"] }) {
+  const GALLERY = useMemo(() => content.items.map((g) => ({ src: mediaUrl(g.image), title: g.title, category: g.category })), [content.items]);
   const [cat, setCat] = useState<GalleryCategory>("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const filtered = useMemo(
     () => (cat === "all" ? GALLERY : GALLERY.filter((g) => g.category === cat)),
-    [cat]
+    [cat, GALLERY]
   );
 
   return (

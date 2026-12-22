@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { SITE } from "@/data/site";
+import { getContent } from "@/lib/content";
 import { ContactHeroSection } from "@/components/contact/ContactHeroSection/ContactHeroSection";
 import { ContactDetailsSection } from "@/components/contact/ContactDetailsSection/ContactDetailsSection";
 import { ContactMapSection } from "@/components/contact/ContactMapSection/ContactMapSection";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Book your appointment or visit HiGlow. Reach us on phone, WhatsApp or our quick contact form.",
-  openGraph: {
-    title: `Contact — ${SITE.name}`,
-    description: "Book your appointment or get in touch with HiGlow.",
-    url: "/contact",
-  },
-  alternates: { canonical: "/contact" },
-};
+export const revalidate = 60;
 
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getContent();
+  return {
+    title: seo.contactTitle,
+    description: seo.contactDescription,
+    openGraph: { title: `${seo.contactTitle} — HiGlow`, description: seo.contactDescription, url: "/contact" },
+    alternates: { canonical: "/contact" },
+  };
+}
+
+// Address, phone, email, hours and socials: Admin → HiGlow → Site Settings.
 export default function ContactPage() {
   return (
     <>

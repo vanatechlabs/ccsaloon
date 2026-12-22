@@ -1,8 +1,9 @@
 "use client";
 
-import { SITE } from "@/data/site";
+import { useSite } from "@/components/content/SiteContentProvider";
 
 export function ContactMapSection() {
+  const SITE = useSite();
   return (
     <section
       className="relative overflow-hidden rounded-xl bg-[#1d1510] px-6 py-14"

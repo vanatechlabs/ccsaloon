@@ -3,6 +3,8 @@
 import { SectionHeading } from "@/components/ui/SectionHeading/SectionHeading";
 import { GALLERY } from "@/data/gallery";
 import { useInView } from "react-intersection-observer";
+import type { SiteContent } from "@/lib/content";
+import { mediaUrl } from "@/lib/media";
 
 const WHY_TOP = [
   {
@@ -86,8 +88,21 @@ const CARD_FEAT = "linear-gradient(160deg,#211913 0%,#1b140f 100%)";
 const CELL_TEXT = "#ece1d8";   // warm cream — matches card feel
 const MUTED     = "#836856";
 
-export function WhyChooseUsSection() {
+// Admin → HiGlow → Why Choose Us: the first two reasons are the large cards,
+// the rest the strip below (icons in turn).
+const ICONS = [...WHY_TOP, ...WHY_STRIP].map((w) => w.icon);
+
+export function WhyChooseUsSection({ content }: { content: SiteContent["whyChooseUs"] }) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.25 });
+  const items = content.items.map((it, i) => ({
+    num: String(i < 2 ? i + 1 : i + 2).padStart(2, "0"),
+    title: it.title,
+    desc: it.text,
+    image: mediaUrl(it.image),
+    icon: ICONS[i % ICONS.length],
+  }));
+  const top = items.slice(0, 2);
+  const strip = items.slice(2);
 
   return (
     // Section bg = same dark tone as cards so everything blends
@@ -128,7 +143,7 @@ export function WhyChooseUsSection() {
         }}>
           <span style={{ flex: "0 0 50px", height: "1px", background: "linear-gradient(90deg,transparent,#c7773e)" }} />
           <span style={{ fontSize: 16, letterSpacing: ".4em", color: MUTED, textTransform: "uppercase", fontWeight: "bold" }}>
-            Why Choose Us
+            {content.eyebrow}
           </span>
           <span style={{ flex: "0 0 50px", height: "1px", background: "linear-gradient(90deg,#c7773e,transparent)" }} />
         </div>
@@ -149,7 +164,7 @@ export function WhyChooseUsSection() {
             WebkitBackgroundClip: "text",
             backgroundClip: "text",
           }}>
-            HiGlow
+            {content.heading}
           </span>
           {" "}Difference
         </h2>
@@ -158,7 +173,7 @@ export function WhyChooseUsSection() {
           marginTop: 16, fontSize: 13, color: MUTED,
           letterSpacing: ".08em", lineHeight: 1.8,
         }}>
-          Six promises that define every appointment, every service, every smile.
+          {content.description}
         </p>
       </div>
 
@@ -175,7 +190,7 @@ export function WhyChooseUsSection() {
         }}
       >
         {/* Top two cells */}
-        {WHY_TOP.map((w, i) => (
+        {top.map((w, i) => (
           <div
             key={w.num}
             className="why-cell shine-sweep"
@@ -215,7 +230,7 @@ export function WhyChooseUsSection() {
             display: "flex", flexDirection: "column", justifyContent: "flex-end",
           }}
         >
-          <img src={GALLERY[5].src} alt="" className={`hover-bg-img ${inView ? "flash-anim" : ""}`} style={{ animationDelay: "0.3s" }} />
+          <img src="/assets/gallery-6.jpg" alt="" className={`hover-bg-img ${inView ? "flash-anim" : ""}`} style={{ animationDelay: "0.3s" }} />
           <div style={{
             position: "absolute", inset: 0, zIndex: 0,
             background: "radial-gradient(ellipse 60% 50% at 50% 30%,rgba(199,119,62,0.07),transparent)",
@@ -229,7 +244,7 @@ export function WhyChooseUsSection() {
             marginBottom: 28, position: "relative", zIndex: 1,
           }}>
             <span style={{ display: "block", fontSize: 56, lineHeight: 0.6, color: "rgba(199,119,62,.22)", marginBottom: 12 }}>&ldquo;</span>
-            Beauty is confidence made visible.
+            {content.quote}
           </blockquote>
 
           <div style={{ width: 32, height: ".5px", background: "#c7773e", marginBottom: 28, position: "relative", zIndex: 1 }} />
@@ -251,11 +266,11 @@ export function WhyChooseUsSection() {
               position: "relative", zIndex: 1, transition: "color .3s",
             }}
           >
-            Luxury Ambience
+            {content.ambienceTitle}
             <span className="title-line" />
           </h3>
           <p style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.85, position: "relative", zIndex: 1 }}>
-            Step into our opulent black-and-gold sanctuary — designed to let you exhale, unwind, and emerge transformed.
+            {content.ambienceText}
           </p>
         </div>
 
@@ -266,14 +281,14 @@ export function WhyChooseUsSection() {
           background: CARD_BG,
           borderTop: "1px solid rgba(199,119,62,0.15)",
         }}>
-          {WHY_STRIP.map((w, i) => (
+          {strip.map((w, i) => (
             <div
               key={w.num}
               className="why-strip-item shine-sweep"
               style={{
                 flex: 1, padding: "38px 32px",
                 background: CARD_BG,
-                borderRight: i < WHY_STRIP.length - 1 ? "1px solid rgba(199,119,62,0.15)" : "none",
+                borderRight: i < strip.length - 1 ? "1px solid rgba(199,119,62,0.15)" : "none",
               }}
             >
               <img src={w.image} alt="" className={`hover-bg-img ${inView ? "flash-anim" : ""}`} style={{ animationDelay: `${(i + 3) * 0.15}s` }} />

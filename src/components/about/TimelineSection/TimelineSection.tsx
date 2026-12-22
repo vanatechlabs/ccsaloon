@@ -2,6 +2,7 @@
 
 import { SectionHeading } from "@/components/ui/SectionHeading/SectionHeading";
 import { GALLERY } from "@/data/gallery";
+import { mediaUrl } from "@/lib/media";
 import { useInView } from "react-intersection-observer";
 import { useState } from "react";
 
@@ -13,7 +14,11 @@ const TIMELINE = [
   { year: "2025", title: "Couture Beauty", desc: "Launching our luxury bridal couture and editorial division.", side: "left", image: GALLERY[5].src },
 ];
 
-export function TimelineSection() {
+// Admin → HiGlow → About Page → Journey (alternating sides).
+export function TimelineSection({ timeline }: { timeline?: { year: string; title: string; text: string; image: string }[] }) {
+  const TIMELINE_ITEMS = timeline
+    ? timeline.map((t, i) => ({ year: t.year, title: t.title, desc: t.text, side: i % 2 === 0 ? "left" : "right", image: mediaUrl(t.image) || GALLERY[(i + 1) % GALLERY.length].src }))
+    : TIMELINE;
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
   return (
@@ -80,7 +85,7 @@ export function TimelineSection() {
           style={{ background: "linear-gradient(to bottom, transparent 0%, rgba(197,141,100,0.5) 10%, rgba(197,141,100,0.5) 90%, transparent 100%)" }}
         />
 
-        {TIMELINE.map((item, index) => (
+        {TIMELINE_ITEMS.map((item, index) => (
           <div key={item.year} className="contents">
             {/* Left slot */}
             <div className={`flex justify-end pb-10 pr-5 ${item.side === "right" ? "invisible" : ""}`}>

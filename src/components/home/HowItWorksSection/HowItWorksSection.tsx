@@ -4,25 +4,24 @@ import { motion } from "framer-motion";
 import { CalendarCheck, CreditCard, PhoneCall, Sparkles } from "lucide-react";
 import { useBooking } from "@/components/layout/BookingDrawer/BookingDrawer";
 import { RevealText } from "@/components/ui/RevealText/RevealText";
+import { Highlighted } from "@/components/ui/Highlighted/Highlighted";
+import type { SiteContent } from "@/lib/content";
 
-const STEPS = [
-  { icon: Sparkles, title: "Choose a service", text: "Pick from 90+ hair, skin, nail, makeup and bridal services." },
-  { icon: CalendarCheck, title: "Pick your slot", text: "Any day from 10 AM to 9 PM — at our salon or at your home." },
-  { icon: CreditCard, title: "Pay securely", text: "UPI, cards or net banking via Razorpay — or pay at your visit." },
-  { icon: PhoneCall, title: "Relax, we confirm", text: "We call to confirm and send your booking on WhatsApp." },
-];
+// Step icons, in turn.
+const ICONS = [Sparkles, CalendarCheck, CreditCard, PhoneCall];
 
-// "Book in 4 easy steps" on the home page.
-export function HowItWorksSection() {
+// Admin → HiGlow → How It Works.
+export function HowItWorksSection({ content }: { content: SiteContent["howItWorks"] }) {
+  const STEPS = content.steps.map((step, i) => ({ ...step, icon: ICONS[i % ICONS.length] }));
   const { openBooking } = useBooking();
   return (
     <section className="relative overflow-hidden bg-[#1c1511] py-24">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-14 text-center">
-          <RevealText><p className="eyebrow mb-3">How it works</p></RevealText>
+          <RevealText><p className="eyebrow mb-3">{content.eyebrow}</p></RevealText>
           <RevealText delay={0.08}>
             <h2 className="font-brand text-[clamp(2.2rem,5vw,3.6rem)] leading-tight text-[#fffaf6]">
-              Book your glow in <span className="text-gradient-glow">4 easy steps</span>
+              <Highlighted text={content.heading} highlight={content.highlight} />
             </h2>
           </RevealText>
         </div>
@@ -65,7 +64,7 @@ export function HowItWorksSection() {
               onClick={() => openBooking()}
               className="hg-shine animate-glow rounded-full bg-gradient-to-r from-[#b9784f] via-[#e4bda2] to-[#c58d64] px-10 py-4 text-xs font-bold uppercase tracking-[0.25em] text-[#1c1511]"
             >
-              Book an appointment
+              {content.buttonLabel}
             </button>
           </div>
         </RevealText>

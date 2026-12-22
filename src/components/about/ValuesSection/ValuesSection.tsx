@@ -9,7 +9,11 @@ const VALUES = [
   { icon: Trophy, title: "Mastery", num: "04", desc: "Decades of combined training across hair, skin, makeup and nails." },
 ];
 
-export function ValuesSection() {
+// Admin → HiGlow → About Page → Values (icons in turn).
+export function ValuesSection({ values }: { values?: { title: string; text: string }[] }) {
+  const items = values
+    ? values.map((v, i) => ({ ...VALUES[i % VALUES.length], title: v.title, desc: v.text, num: String(i + 1).padStart(2, "0") }))
+    : VALUES;
   return (
     <section
       style={{ fontFamily: "'Jost', sans-serif" }}
@@ -53,7 +57,7 @@ export function ValuesSection() {
           background: "rgba(197,141,100,0.12)",
         }}
       >
-        {VALUES.map(({ icon: Icon, title, num, desc }) => (
+        {items.map(({ icon: Icon, title, num, desc }) => (
           <div
             key={title}
             className="group relative flex flex-col items-center bg-[#1d1510] px-6 py-9 text-center transition-colors duration-300 hover:bg-[#201812]"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { SiteContent } from "@/lib/content";
 
 const TESTIMONIALS = [
   {
@@ -59,9 +60,15 @@ const TESTIMONIALS = [
   },
 ];
 
-export function TestimonialsSection() {
+const initialsOf = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
+
+// Admin → HiGlow → Testimonials.
+export function TestimonialsSection({ content }: { content: SiteContent["testimonials"] }) {
+  const reviews = content.items.map((t) => ({ ...t, initials: initialsOf(t.name) }));
+  const words = content.heading.trim().split(/\s+/);
+  const last = words.length > 1 ? words.pop() : undefined;
   // Duplicate array for seamless marquee loop
-  const marqueeItems = [...TESTIMONIALS, ...TESTIMONIALS];
+  const marqueeItems = [...reviews, ...reviews];
 
   return (
     <section
@@ -162,7 +169,7 @@ export function TestimonialsSection() {
           marginBottom: 10,
         }}
       >
-        Voices Of Confidence
+        {content.eyebrow}
       </p>
 
       {/* Heading */}
@@ -177,8 +184,7 @@ export function TestimonialsSection() {
           lineHeight: 1.2,
         }}
       >
-        Loved By Our{" "}
-        <span style={{ color: "#c8a083", fontStyle: "italic" }}>Clients</span>
+        {words.join(" ")}{last && <>{" "}<span style={{ color: "#c8a083", fontStyle: "italic" }}>{last}</span></>}
       </h2>
 
       {/* Marquee Track */}

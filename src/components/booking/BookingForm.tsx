@@ -8,10 +8,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle, CalendarDays, Check, Clock, CreditCard, Home, Loader2, MapPin, MessageCircle, Phone, ShieldCheck, Sparkles, Store, Wallet,
 } from "lucide-react";
-import { SITE } from "@/data/site";
-import { SERVICE_CATEGORIES, formatDuration, formatPrice, serviceBySlug } from "@/data/services";
+import { formatDuration, formatPrice, type Catalog } from "@/data/services";
+import { useCatalog, useLocations, useSite } from "@/components/content/SiteContentProvider";
 import {
-  BookingApiError, ConfirmedBooking, HOME_CITIES, TIME_SLOTS, confirmPayment, createBooking, reportPaymentFailed,
+  BookingApiError, ConfirmedBooking, TIME_SLOTS, confirmPayment, createBooking, reportPaymentFailed,
 } from "@/lib/higlowApi";
 import { loadRazorpayCheckout, openRazorpayCheckout } from "@/lib/razorpay";
 import { cn } from "@/lib/utils";
@@ -65,15 +65,15 @@ const fields = z.object({
 });
 
 // A home visit (or a home-only service) also needs where to come.
-const schema = fields.superRefine((v, ctx) => {
-  const home = v.visitType === "HOME" || serviceBySlug(v.serviceSlug)?.atHome;
+const makeSchema = (catalog: Catalog) => fields.superRefine((v, ctx) => {
+  const home = v.visitType === "HOME" || catalog.bySlug(v.serviceSlug)?.atHome;
   if (!home) return;
   if (!v.address || v.address.length < 5) ctx.addIssue({ code: "custom", path: ["address"], message: "Enter your full address" });
   if (!v.pincode || !/^\d{6}$/.test(v.pincode)) ctx.addIssue({ code: "custom", path: ["pincode"], message: "Enter a 6-digit pincode" });
   if (!v.city) ctx.addIssue({ code: "custom", path: ["city"], message: "Choose your city" });
 });
 
-type FormValues = z.infer<typeof schema>;
+type FormValues = z.infer<typeof fields>;
 
 const inputCls =
   "w-full rounded-xl border border-[rgba(197,141,100,0.22)] bg-[rgba(255,250,246,0.04)] px-4 py-3 text-sm text-[#fffaf6] placeholder:text-[rgba(245,233,224,0.32)] outline-none transition-all duration-300 focus:border-[#c58d64] focus:bg-[rgba(197,141,100,0.06)] focus:shadow-[0_0_0_4px_rgba(197,141,100,0.12)]";
@@ -133,7 +133,7 @@ interface BookingFormProps {
   // Lock the service (on a service's own page).
   lockService?: boolean;
   // Location pages: start on that city's home visit, with the area as a hint.
-  defaultCity?: (typeof HOME_CITIES)[number];
+  defaultCity?: string;
   defaultVisit?: "SALON" | "HOME";
   addressHint?: string;
   onDone?: () => void;
@@ -142,6 +142,11 @@ interface BookingFormProps {
 type Stage = { kind: "form" } | { kind: "paying" } | { kind: "done"; booking: ConfirmedBooking; paid: boolean; day: string; slot: string };
 
 export function BookingForm({ initialSlug, lockService = false, defaultCity, defaultVisit = "SALON", addressHint, onDone }: BookingFormProps) {
+  const catalog = useCatalog();
+  const site = useSite();
+  const { cities } = useLocations();
+  const homeCities = cities.map((c) => c.homeCity);
+  const schema = useMemo(() => makeSchema(catalog), [catalog]);
   const days = useMemo(() => upcomingDays(), []);
   const [stage, setStage] = useState<Stage>({ kind: "form" });
   const [apiError, setApiError] = useState<string | null>(null);
@@ -153,17 +158,17 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
-      serviceSlug: initialSlug && serviceBySlug(initialSlug) ? initialSlug : "",
-      visitType: initialSlug && serviceBySlug(initialSlug)?.atHome ? "HOME" : defaultVisit,
+      serviceSlug: initialSlug && catalog.bySlug(initialSlug) ? initialSlug : "",
+      visitType: initialSlug && catalog.bySlug(initialSlug)?.atHome ? "HOME" : defaultVisit,
       preferredDate: days[0].value,
       timeSlot: "",
       paymentMode: "ONLINE",
-      city: defaultCity ?? "Ghaziabad",
+      city: defaultCity ?? homeCities[0] ?? "Ghaziabad",
     },
   });
 
   const slug = watch("serviceSlug");
-  const service = serviceBySlug(slug);
+  const service = catalog.bySlug(slug);
   const visitType = watch("visitType");
   const day = watch("preferredDate");
   const slot = watch("timeSlot");
@@ -192,7 +197,7 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
       fullName: values.fullName,
       email: values.email,
       phone: values.phone,
-      ...(home && { address: values.address, pincode: values.pincode, city: values.city as (typeof HOME_CITIES)[number] }),
+      ...(home && { address: values.address, pincode: values.pincode, city: values.city }),
       preferredDate: values.preferredDate,
       timeSlot: values.timeSlot as (typeof TIME_SLOTS)[number],
       instructions: values.instructions || undefined,
@@ -255,7 +260,7 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
   }
 
   if (stage.kind === "done") {
-    const whatsapp = `${SITE.socials.whatsapp}?text=${encodeURIComponent(`Hi HiGlow! My booking ID is ${stage.booking.registrationNo}.`)}`;
+    const whatsapp = `${site.socials.whatsapp}?text=${encodeURIComponent(`Hi HiGlow! My booking ID is ${stage.booking.registrationNo}.`)}`;
     return (
       <motion.div
         initial={{ opacity: 0, scale: 0.94 }}
@@ -325,7 +330,7 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
           <Field label="Service" error={errors.serviceSlug?.message}>
             <select {...register("serviceSlug")} className={cn(inputCls, "appearance-none")}>
               <option value="" className="bg-[#231a15]">Select a service…</option>
-              {SERVICE_CATEGORIES.map((category) => (
+              {catalog.categories.map((category) => (
                 <optgroup key={category.key} label={category.title} className="bg-[#231a15] text-[#e4bda2]">
                   {category.items.map((item) => (
                     <option key={item.slug} value={item.slug} className="bg-[#231a15] text-[#fffaf6]">
@@ -449,7 +454,7 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
                 </Field>
                 <Field label="City" error={errors.city?.message}>
                   <select {...register("city")} className={cn(inputCls, "appearance-none")}>
-                    {HOME_CITIES.map((c) => <option key={c} value={c} className="bg-[#231a15]">{c}</option>)}
+                    {homeCities.map((c) => <option key={c} value={c} className="bg-[#231a15]">{c}</option>)}
                   </select>
                 </Field>
               </div>
@@ -518,7 +523,7 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
         </button>
         <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[rgba(245,233,224,0.5)]">
           <ShieldCheck className="h-3.5 w-3.5" /> Secure payments by Razorpay ·
-          <a href={`tel:${SITE.phonesRaw[0]}`} className="inline-flex items-center gap-1 hover:text-[#e4bda2]"><Phone className="h-3 w-3" /> {SITE.phones[0]}</a>
+          <a href={`tel:${site.phonesRaw[0]}`} className="inline-flex items-center gap-1 hover:text-[#e4bda2]"><Phone className="h-3 w-3" /> {site.phones[0]}</a>
         </p>
       </div>
 

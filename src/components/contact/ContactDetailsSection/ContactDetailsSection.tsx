@@ -1,7 +1,7 @@
 "use client";
 
 import { Phone, MapPin, Clock, Mail, Instagram, Facebook } from "lucide-react";
-import { SITE } from "@/data/site";
+import { useSite } from "@/components/content/SiteContentProvider";
 import { BookingForm } from "@/components/booking/BookingForm";
 
 const INFO = [
@@ -12,6 +12,7 @@ const INFO = [
 ];
 
 export function ContactDetailsSection() {
+  const SITE = useSite();
   return (
     <section
       className="relative overflow-hidden rounded-xl bg-[#1d1510] px-6 py-14"

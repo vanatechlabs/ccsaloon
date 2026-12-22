@@ -1,10 +1,11 @@
 "use client";
 
 import { Phone } from "lucide-react";
-import { SITE } from "@/data/site";
+import { useSite } from "@/components/content/SiteContentProvider";
 
 export function FloatingContact() {
-  const phoneNumber = SITE.phonesRaw[0]; // Gets the primary number from your site config
+  const SITE = useSite();
+  const phoneNumber = SITE.phonesRaw[0]; // Admin → HiGlow → Site Settings
   const cleanPhoneNumber = phoneNumber.replace(/\D/g, "");
   const message = "Hello! I would like to book an appointment at HiGlow.";
   const whatsappUrl = `https://wa.me/${cleanPhoneNumber}?text=${encodeURIComponent(message)}`;

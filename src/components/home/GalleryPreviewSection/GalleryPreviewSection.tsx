@@ -2,9 +2,13 @@
 
 import Link from "next/link";
 import { Heart } from "lucide-react";
-import { GALLERY } from "@/data/gallery";
+import type { SiteContent } from "@/lib/content";
+import { mediaUrl } from "@/lib/media";
 
-export function GalleryPreviewSection() {
+// Admin → HiGlow → Gallery (the first 12 photos).
+export function GalleryPreviewSection({ content }: { content: SiteContent["gallery"] }) {
+  const words = content.heading.trim().split(/\s+/);
+  const last = words.length > 1 ? words.pop() : undefined;
   return (
     <section
       className="relative overflow-hidden rounded-xl bg-[#1d1510] px-6 py-14"
@@ -24,7 +28,7 @@ export function GalleryPreviewSection() {
       <div className="flex items-center justify-center gap-3 mb-4">
         <span className="h-px w-8 bg-[rgba(197,141,100,0.45)]" />
         <span className="text-[14px] font-medium tracking-[0.22em] uppercase text-[#c58d64]">
-          Gallery
+          {content.eyebrow}
         </span>
         <span className="h-px w-8 bg-[rgba(197,141,100,0.45)]" />
       </div>
@@ -34,7 +38,7 @@ export function GalleryPreviewSection() {
         className="text-center text-[48px] font-light leading-tight text-[#f5e9e0] mb-2"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
       >
-        Moments In <em className="italic text-[#ce8c5e]">Gold</em>
+        {words.join(" ")}{last && <> <em className="italic text-[#ce8c5e]">{last}</em></>}
       </h2>
       <p className="text-center text-sm font-light tracking-widest text-[rgba(245,233,224,0.3)] mb-10">
         Every look, a story. Every visit, a transformation.
@@ -45,8 +49,8 @@ export function GalleryPreviewSection() {
         className="mx-auto max-w-6xl [&>*]:break-inside-avoid"
         style={{ columns: 4, columnGap: "8px" }}
       >
-        {GALLERY.slice(0, 12).map((g, i) => (
-          <PinCard key={i} src={g.src} title={g.title} tag={g.category || "HiGlow"} />
+        {content.items.slice(0, 12).map((g, i) => (
+          <PinCard key={i} src={mediaUrl(g.image)} title={g.title} tag={g.category || "HiGlow"} />
         ))}
       </div>
 

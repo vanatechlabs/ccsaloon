@@ -5,37 +5,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SITE } from "@/data/site";
+import type { SiteContent } from "@/lib/content";
+import { mediaUrl } from "@/lib/media";
+import { useBooking } from "@/components/layout/BookingDrawer/BookingDrawer";
 
-const saloonBan1 = "/assets/banner/saloon111.png";
-const saloonBan2 = "/assets/banner/saloon222.png";
-const saloonBan3 = "/assets/banner/saloonban3.jpg";
-
-const heroSlides = [
-  {
-    id: 1,
-    image: saloonBan1,
-    subtitle: "PREMIUM BEAUTY DESTINATION",
-    title: "The Art of Hair & Styling",
-    description: "Transform your look with our expert stylists. From precision cuts to seamless color blends, step into confidence.",
-  },
-  {
-    id: 2,
-    image: saloonBan2,
-    subtitle: "REJUVENATING TREATMENTS",
-    title: "Glow From Within",
-    description: "Indulge in our luxurious facial therapies designed to refresh, restore, and reveal your natural radiance.",
-  },
-  {
-    id: 3,
-    image: saloonBan3,
-    subtitle: "BRIDAL & MAKEUP STUDIO",
-    title: "Flawless Perfection",
-    description: "Your special day deserves the ultimate touch. Experience exquisite bridal makeup and bespoke artistry in a relaxing atmosphere.",
-  },
-];
-
-export function HeroSection() {
+// Admin → HiGlow → Hero Carousel.
+export function HeroSection({ content }: { content: SiteContent["hero"] }) {
+  const { openBooking } = useBooking();
+  const heroSlides = content.slides.filter((slide) => slide.active).map((slide) => ({ ...slide, image: mediaUrl(slide.image) }));
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -43,7 +20,10 @@ export function HeroSection() {
       setCurrent((prev) => (prev + 1) % heroSlides.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [heroSlides.length]);
+
+  if (heroSlides.length === 0) return null;
+  const slide = heroSlides[current % heroSlides.length];
 
   const handleSlideChange = (index: number) => {
     setCurrent(index);
@@ -55,8 +35,8 @@ export function HeroSection() {
         <AnimatePresence>
           <motion.img
             key={current}
-            src={heroSlides[current].image}
-            alt={heroSlides[current].title}
+            src={slide.image}
+            alt={slide.title}
             className="absolute inset-0 h-full w-full object-cover brightness-[0.8]"
             initial={{ opacity: 0, scale: 1, filter: "blur(10px)" }}
             animate={{ opacity: 1, scale: 1.08, filter: "blur(0px)" }}
@@ -109,7 +89,7 @@ export function HeroSection() {
                 <span className="w-12 h-[1px] bg-[var(--gold)]/80" />
                 <span className="text-xs uppercase tracking-[0.4em] font-semibold text-[var(--gold)] flex items-center gap-2">
                   <Sparkles size={14} className="text-[var(--gold)]/70" />
-                  {heroSlides[current].subtitle}
+                  {slide.subtitle}
                 </span>
               </motion.div>
             </div>
@@ -126,7 +106,7 @@ export function HeroSection() {
                 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white"
                 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
               >
-                {heroSlides[current].title}
+                {slide.title}
               </motion.h1>
             </div>
 
@@ -142,7 +122,7 @@ export function HeroSection() {
                 className="text-sm md:text-lg font-light max-w-xl text-white/80 leading-relaxed tracking-wide"
                 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
               >
-                {heroSlides[current].description}
+                {slide.description}
               </motion.p>
             </div>
 
@@ -156,19 +136,19 @@ export function HeroSection() {
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col sm:flex-row gap-5"
             >
-              <a href={SITE.socials.whatsapp}>
+              <a href="#book" onClick={(e) => { e.preventDefault(); openBooking(); }}>
                 <button 
                   className="group relative overflow-hidden rounded-none px-5 py-3 md:px-8 md:py-4 bg-[var(--gold)] text-black transition-all duration-500 uppercase tracking-[0.25em] text-[10px] font-bold border border-[var(--gold)]"
                   style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                 >
                   <span className="relative z-10 flex items-center gap-2">
-                    Book Appointment
+                    {content.primaryLabel}
                     <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
                   </span>
                   <span className="absolute inset-0 bg-white scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
                   <span className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 text-black z-20 pointer-events-none px-5 py-3 md:px-8 md:py-4 whitespace-nowrap">
-                     Book Appointment
+                     {content.primaryLabel}
                      <ChevronRight size={14} className="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                   </span>
                 </button>
@@ -180,7 +160,7 @@ export function HeroSection() {
                   style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                 >
                   <span className="relative z-10 flex items-center gap-2">
-                    Explore Services
+                    {content.secondaryLabel}
                     <Sparkles size={14} className="group-hover:rotate-180 transition-transform duration-500" />
                   </span>
                 </button>

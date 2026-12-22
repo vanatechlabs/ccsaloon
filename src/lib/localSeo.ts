@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { SITE } from "@/data/site";
-import { CITIES, City, Faq, NCR_PATH, PRICE_FACTS } from "@/data/locations";
-import { SERVICE_CATEGORIES } from "@/data/services";
+import type { Site } from "@/data/site";
+import { City, Faq, NCR_PATH, cityPath } from "@/data/locations";
+import type { Catalog, PriceFacts } from "@/data/services";
+import { mediaUrl } from "@/lib/media";
 
-export const CITY_IMAGE: Record<string, string> = {
-  ghaziabad: "/assets/about-interior.jpg",
-  noida: "/assets/hero-hair.jpg",
-  delhi: "/assets/hero-bridal.jpg",
-  "greater-noida": "/assets/gallery-5.jpg",
-};
 export const NCR_IMAGE = "/assets/banner/saloonban3.jpg";
+export const cityImage = (city: City) => mediaUrl(city.image) || NCR_IMAGE;
 
 export function localMetadata({ title, description, path, image }: { title: string; description: string; path: string; image: string }): Metadata {
   return {
@@ -21,29 +17,32 @@ export function localMetadata({ title, description, path, image }: { title: stri
   };
 }
 
-export const localDescription = (place: string) =>
-  `HiGlow beauty salon in ${place}: haircut, facial, waxing, threading, mani-pedi, bridal makeup & salon at home from ${PRICE_FACTS.from}. Book online, pay online or after service. Call ${SITE.phones[0]}.`;
+export const localDescription = (place: string, facts: PriceFacts, site: Site) =>
+  `HiGlow beauty salon in ${place}: haircut, facial, waxing, threading, mani-pedi, bridal makeup & salon at home from ${facts.from}. Book online, pay online or after service. Call ${site.phones[0]}.`;
 
 // BeautySalon + BreadcrumbList + FAQPage structured data for a local page.
-export function localJsonLd({ place, path, areaServed, breadcrumbs, faqs }: {
+export function localJsonLd({ place, path, areaServed, breadcrumbs, faqs, site, catalog, facts }: {
   place: string;
   path: string;
   areaServed: string[];
   breadcrumbs: { name: string; href: string }[];
   faqs: Faq[];
+  site: Site;
+  catalog: Catalog;
+  facts: PriceFacts;
 }) {
-  const url = `${SITE.url}${path}`;
+  const url = `${site.url}${path}`;
   return [
     {
       "@context": "https://schema.org",
       "@type": "BeautySalon",
       "@id": `${url}#salon`,
-      name: `${SITE.name} — Beauty Salon in ${place}`,
-      description: localDescription(place),
+      name: `${site.name} — Beauty Salon in ${place}`,
+      description: localDescription(place, facts, site),
       url,
-      telephone: SITE.phonesRaw[0],
-      email: SITE.email,
-      image: `${SITE.url}/assets/hero-bridal.jpg`,
+      telephone: site.phonesRaw[0],
+      email: site.email,
+      image: `${site.url}/assets/hero-bridal.jpg`,
       priceRange: "₹₹",
       openingHours: "Mo-Su 10:00-21:00",
       address: {
@@ -58,14 +57,14 @@ export function localJsonLd({ place, path, areaServed, breadcrumbs, faqs }: {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: `Salon services in ${place}`,
-        itemListElement: SERVICE_CATEGORIES.map((c) => ({
+        itemListElement: catalog.categories.map((c) => ({
           "@type": "OfferCatalog",
           name: c.title,
           itemListElement: c.items.slice(0, 6).map((s) => ({
             "@type": "Offer",
             price: s.price,
             priceCurrency: "INR",
-            itemOffered: { "@type": "Service", name: s.name, url: `${SITE.url}/services/${s.slug}` },
+            itemOffered: { "@type": "Service", name: s.name, url: `${site.url}/services/${s.slug}` },
           })),
         })),
       },
@@ -74,7 +73,7 @@ export function localJsonLd({ place, path, areaServed, breadcrumbs, faqs }: {
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: breadcrumbs.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, item: `${SITE.url}${b.href}` })),
+      itemListElement: breadcrumbs.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, item: `${site.url}${b.href}` })),
     },
     {
       "@context": "https://schema.org",
@@ -84,7 +83,7 @@ export function localJsonLd({ place, path, areaServed, breadcrumbs, faqs }: {
   ];
 }
 
-export const otherCityLinks = (current?: City) => [
+export const otherCityLinks = (cities: City[], current?: City) => [
   { name: "Salon in Delhi NCR", href: NCR_PATH },
-  ...CITIES.filter((c) => c.slug !== current?.slug).map((c) => ({ name: `Salon in ${c.name}`, href: `/salon-in-${c.slug}` })),
+  ...cities.filter((c) => c.slug !== current?.slug).map((c) => ({ name: `Salon in ${c.name}`, href: cityPath(c) })),
 ];

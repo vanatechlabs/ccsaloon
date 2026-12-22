@@ -16,10 +16,11 @@ import {
   Clock,
   Crown,
 } from "lucide-react";
-import { SITE, NAV_LINKS } from "@/data/site";
-import { ALL_SERVICES, servicePath } from "@/data/services";
+import { NAV_LINKS } from "@/data/site";
+import { servicePath } from "@/data/services";
+import { useCatalog, useLocations, useSite } from "@/components/content/SiteContentProvider";
 import { HiGlowLogo } from "@/components/brand/HiGlowLogo";
-import { CITIES, NCR_PATH, cityPath } from "@/data/locations";
+import { NCR_PATH, cityPath } from "@/data/locations";
 
 // ─── STYLES ──────────────────────────────────────────────────────────────────
 
@@ -378,6 +379,9 @@ function WhatsAppIcon({ size = 16 }: { size?: number }) {
 // ─── COMPONENT ───────────────────────────────────────────────────────────────
 
 export function Footer() {
+  const SITE = useSite();
+  const catalog = useCatalog();
+  const { cities } = useLocations();
   return (
     <>
       <style>{CSS}</style>
@@ -469,7 +473,7 @@ export function Footer() {
           <div>
             <h4 className="ft-col-heading">Services</h4>
             <ul className="ft-nav-list">
-              {ALL_SERVICES.filter((s) => s.popular).slice(0, 7).map((s) => (
+              {catalog.all.filter((s) => s.popular).slice(0, 7).map((s) => (
                 <li key={s.slug}>
                   <Link href={servicePath(s.slug)} className="ft-nav-link">
                     {s.name}
@@ -570,7 +574,7 @@ export function Footer() {
         <div className="relative z-[1] mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-x-5 gap-y-2 px-8 pb-6 text-[12px]">
           <span className="uppercase tracking-[0.2em] text-[#c58d64]">Areas we serve:</span>
           <Link href={NCR_PATH} className="text-[rgba(245,233,224,0.7)] transition-colors hover:text-[#e4bda2]">Salon in Delhi NCR</Link>
-          {CITIES.map((c) => (
+          {cities.map((c) => (
             <Link key={c.slug} href={cityPath(c)} className="text-[rgba(245,233,224,0.7)] transition-colors hover:text-[#e4bda2]">
               Salon in {c.name}
             </Link>

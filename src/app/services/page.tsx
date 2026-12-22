@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
-import { SITE } from "@/data/site";
+import { getContent } from "@/lib/content";
 import { ServicesHeroSection } from "@/components/services/ServicesHeroSection/ServicesHeroSection";
 import { ServicesMenuSection } from "@/components/services/ServicesMenuSection/ServicesMenuSection";
 import { ServicesFaqSection } from "@/components/services/ServicesFaqSection/ServicesFaqSection";
 
-export const metadata: Metadata = {
-  title: "Services & Pricing",
-  description: "Explore luxury hair, skin, nail, makeup and bridal services at HiGlow with transparent pricing.",
-  openGraph: {
-    title: `Services & Pricing — ${SITE.name}`,
-    description: "Luxury hair, skin, nails, makeup, bridal & spa rituals — premium pricing, transparent.",
-    url: "/services",
-    images: ["/assets/hero-hair.jpg"],
-  },
-  alternates: { canonical: "/services" },
-};
+export const revalidate = 60;
 
-export default function ServicesPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getContent();
+  return {
+    title: seo.servicesTitle,
+    description: seo.servicesDescription,
+    openGraph: { title: `${seo.servicesTitle} — HiGlow`, description: seo.servicesDescription, url: "/services", images: ["/assets/hero-hair.jpg"] },
+    alternates: { canonical: "/services" },
+  };
+}
+
+export default async function ServicesPage() {
+  const { faq } = await getContent();
   return (
     <>
       <ServicesHeroSection />
       <ServicesMenuSection />
-      <ServicesFaqSection />
+      {faq.visible && <ServicesFaqSection content={faq} />}
     </>
   );
 }

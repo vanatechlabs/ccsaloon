@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, ChevronDown, Clock, CreditCard, Home, MapPin, Phone, ShieldCheck, Sparkles, Store } from "lucide-react";
-import { SITE } from "@/data/site";
+import type { Site } from "@/data/site";
+import type { SiteContent } from "@/lib/content";
 import type { Faq } from "@/data/locations";
 import type { HomeCity } from "@/lib/higlowApi";
 import { BookButton } from "@/components/booking/BookButton";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { PricingSection } from "@/components/home/PricingSection/PricingSection";
+import { QuickBookSection } from "@/components/home/QuickBookSection/QuickBookSection";
 import { RevealText } from "@/components/ui/RevealText/RevealText";
 
 interface LinkItem {
@@ -30,6 +32,9 @@ export interface LocalLandingProps {
   areas?: { title: string; links: LinkItem[] };
   others: { title: string; links: LinkItem[] };
   faqs: Faq[];
+  site: Site;
+  // Admin → HiGlow → Quick Book (shown under the hero when it's on).
+  quickBook: SiteContent["quickBook"];
 }
 
 const PROMISES = [
@@ -41,7 +46,7 @@ const PROMISES = [
 
 // Shared layout for the Delhi NCR, city and area landing pages.
 export function LocalLanding(props: LocalLandingProps) {
-  const { h1, eyebrow, lead, paragraphs, highlights, breadcrumbs, image, place, salon, form, areas, others, faqs } = props;
+  const { h1, eyebrow, lead, paragraphs, highlights, breadcrumbs, image, place, salon, form, areas, others, faqs, site, quickBook } = props;
 
   return (
     <div className="bg-[#1c1511] text-[#f5e9e0]">
@@ -79,13 +84,15 @@ export function LocalLanding(props: LocalLandingProps) {
               <BookButton className="hg-shine animate-glow inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#b9784f] via-[#e4bda2] to-[#c58d64] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#1c1511]">
                 Book in {place} <ArrowRight className="h-4 w-4" />
               </BookButton>
-              <a href={`tel:${SITE.phonesRaw[0]}`} className="inline-flex items-center gap-2 rounded-full border border-[rgba(197,141,100,0.45)] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#e4bda2] transition-colors hover:bg-[rgba(197,141,100,0.12)]">
-                <Phone className="h-4 w-4" /> {SITE.phones[0]}
+              <a href={`tel:${site.phonesRaw[0]}`} className="inline-flex items-center gap-2 rounded-full border border-[rgba(197,141,100,0.45)] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#e4bda2] transition-colors hover:bg-[rgba(197,141,100,0.12)]">
+                <Phone className="h-4 w-4" /> {site.phones[0]}
               </a>
             </div>
           </div>
         </div>
       </section>
+
+      {quickBook.visible && <QuickBookSection content={quickBook} place={place} overlap={false} />}
 
       {/* ── About this place ── */}
       <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
@@ -100,7 +107,7 @@ export function LocalLanding(props: LocalLandingProps) {
               {salon ? "Salon visit or salon at home" : "Salon at home · salon in Raj Nagar, Ghaziabad"}
             </span>
             <span className="inline-flex items-center gap-2 rounded-xl bg-[rgba(197,141,100,0.12)] px-4 py-2.5 ring-1 ring-[rgba(197,141,100,0.25)]">
-              <Clock className="h-4 w-4 text-[#e4bda2]" /> {SITE.hours}
+              <Clock className="h-4 w-4 text-[#e4bda2]" /> {site.hours}
             </span>
           </div>
         </RevealText>
