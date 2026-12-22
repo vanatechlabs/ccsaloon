@@ -43,7 +43,7 @@ export function SocialSidebar() {
         }
 
         .sb-label {
-          font-family: 'Jost', sans-serif;
+          font-family: 'Montserrat', sans-serif;
           font-size: 9px;
           font-weight: 600;
           letter-spacing: 0.25em;

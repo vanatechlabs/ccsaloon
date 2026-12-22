@@ -132,12 +132,16 @@ interface BookingFormProps {
   initialSlug?: string;
   // Lock the service (on a service's own page).
   lockService?: boolean;
+  // Location pages: start on that city's home visit, with the area as a hint.
+  defaultCity?: (typeof HOME_CITIES)[number];
+  defaultVisit?: "SALON" | "HOME";
+  addressHint?: string;
   onDone?: () => void;
 }
 
 type Stage = { kind: "form" } | { kind: "paying" } | { kind: "done"; booking: ConfirmedBooking; paid: boolean; day: string; slot: string };
 
-export function BookingForm({ initialSlug, lockService = false, onDone }: BookingFormProps) {
+export function BookingForm({ initialSlug, lockService = false, defaultCity, defaultVisit = "SALON", addressHint, onDone }: BookingFormProps) {
   const days = useMemo(() => upcomingDays(), []);
   const [stage, setStage] = useState<Stage>({ kind: "form" });
   const [apiError, setApiError] = useState<string | null>(null);
@@ -150,11 +154,11 @@ export function BookingForm({ initialSlug, lockService = false, onDone }: Bookin
     resolver: zodResolver(schema),
     defaultValues: {
       serviceSlug: initialSlug && serviceBySlug(initialSlug) ? initialSlug : "",
-      visitType: initialSlug && serviceBySlug(initialSlug)?.atHome ? "HOME" : "SALON",
+      visitType: initialSlug && serviceBySlug(initialSlug)?.atHome ? "HOME" : defaultVisit,
       preferredDate: days[0].value,
       timeSlot: "",
       paymentMode: "ONLINE",
-      city: "Ghaziabad",
+      city: defaultCity ?? "Ghaziabad",
     },
   });
 
@@ -438,7 +442,7 @@ export function BookingForm({ initialSlug, lockService = false, onDone }: Bookin
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
               <div className="grid gap-3 pt-3 sm:grid-cols-2">
                 <Field label="Home address" error={errors.address?.message} className="sm:col-span-2">
-                  <input {...register("address")} autoComplete="street-address" placeholder="House no., society / street, landmark" className={inputCls} />
+                  <input {...register("address")} autoComplete="street-address" placeholder={addressHint ?? "House no., society / street, landmark"} className={inputCls} />
                 </Field>
                 <Field label="Pincode" error={errors.pincode?.message}>
                   <input {...register("pincode")} inputMode="numeric" maxLength={6} autoComplete="postal-code" placeholder="201002" className={inputCls} />

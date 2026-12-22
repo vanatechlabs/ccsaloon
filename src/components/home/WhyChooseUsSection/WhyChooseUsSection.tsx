@@ -100,7 +100,7 @@ export function WhyChooseUsSection() {
         .why-cell:hover .cell-title{color:#dcab88 !important;}
         .why-cell .title-line{display:block;width:0;height:.5px;background:#c7773e;margin-top:8px;transition:width .4s;}
         .why-cell:hover .title-line{width:32px;}
-        .cell-num{position:absolute;right:20px;bottom:8px;font-family:'Tw Cen MT', 'Jost',serif;font-size:90px;font-weight:400;color:rgba(199,119,62,0.04);line-height:1;pointer-events:none;transition:color .4s;}
+        .cell-num{position:absolute;right:20px;bottom:8px;font-family:'Playfair Display',serif;font-size:90px;font-weight:400;color:rgba(199,119,62,0.04);line-height:1;pointer-events:none;transition:color .4s;}
         .why-cell:hover .cell-num{color:rgba(199,119,62,0.09);}
         .why-strip-item{position:relative;overflow:hidden;cursor:default;transition:background .4s;flex:1;}
         .why-strip-item::before{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:#c7773e;transition:width .5s;}
@@ -135,7 +135,7 @@ export function WhyChooseUsSection() {
 
         {/* Single-line title */}
         <h2 style={{
-          fontFamily: "var(--font-display)",
+          fontFamily: "'Playfair Display', serif",
           fontSize: "clamp(26px, 4vw, 42px)",
           fontWeight: 400,
           color: CELL_TEXT,
@@ -189,7 +189,7 @@ export function WhyChooseUsSection() {
             <h3
               className="cell-title"
               style={{
-                fontFamily: "var(--font-display)",
+                fontFamily: "'Playfair Display', serif",
                 fontSize: 18, fontWeight: 400,
                 color: CELL_TEXT,
                 marginBottom: 12, position: "relative", zIndex: 1,
@@ -224,7 +224,7 @@ export function WhyChooseUsSection() {
           <span className="cell-num" style={{ fontSize: 130, right: 8, bottom: 0 }}>✦</span>
 
           <blockquote style={{
-            fontFamily: "var(--font-display)", fontStyle: "italic",
+            fontFamily: "'Playfair Display', serif", fontStyle: "italic",
             fontSize: 26, color: "#c7773e", lineHeight: 1.4,
             marginBottom: 28, position: "relative", zIndex: 1,
           }}>
@@ -246,7 +246,7 @@ export function WhyChooseUsSection() {
           <h3
             className="cell-title"
             style={{
-              fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 400,
+              fontFamily: "'Playfair Display', serif", fontSize: 22, fontWeight: 400,
               color: CELL_TEXT, marginBottom: 14,
               position: "relative", zIndex: 1, transition: "color .3s",
             }}
@@ -284,7 +284,7 @@ export function WhyChooseUsSection() {
               <div
                 className="strip-title"
                 style={{
-                  fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 400,
+                  fontFamily: "'Playfair Display', serif", fontSize: 16, fontWeight: 400,
                   color: CELL_TEXT, marginBottom: 8, transition: "color .3s", position: "relative", zIndex: 1,
                 }}
               >

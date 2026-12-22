@@ -69,12 +69,13 @@ export function TestimonialsSection() {
         background:
           "linear-gradient(135deg, #1e1611 0%, #261c15 40%, #1e1611 100%)",
         padding: "48px 0 64px",
-        fontFamily: "var(--font-sans)",
+        fontFamily: "'Montserrat', sans-serif",
         position: "relative",
         overflow: "hidden",
       }}
     >
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
 
         .marquee-container {
           overflow: hidden;

@@ -39,6 +39,7 @@ export function MissionVisionSection() {
   return (
     <>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap');
 
         .mv-card {
           background: #1e1611;
@@ -116,7 +117,7 @@ export function MissionVisionSection() {
           <span className="h-px w-12 bg-[#b88d6f]/40" />
           <span
             className="text-[14px] font-semibold uppercase tracking-[0.38em] text-[#b88d6f]/70"
-            style={{ fontFamily: "var(--font-sans)" }}
+            style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             What Drives Us
           </span>
@@ -169,7 +170,7 @@ function MissionCard({ card, inView, index }: { card: any; inView: boolean; inde
         {/* Tag */}
         <span
           className="mb-3.5 block text-[13px] font-semibold uppercase tracking-[0.32em] text-[#b88d6f]/60"
-          style={{ fontFamily: "var(--font-sans)" }}
+          style={{ fontFamily: "'Montserrat', sans-serif" }}
         >
           {card.tag}
         </span>

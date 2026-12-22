@@ -6,7 +6,7 @@ export function ContactMapSection() {
   return (
     <section
       className="relative overflow-hidden rounded-xl bg-[#1d1510] px-6 py-14"
-      style={{ fontFamily: "var(--font-sans)" }}
+      style={{ fontFamily: "'Jost', sans-serif" }}
     >
       {/* Radial glow */}
       <div

@@ -7,6 +7,7 @@ export function ContactHeroSection() {
   return (
     <>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap');
 
         @keyframes ah-fadeup {
           from { opacity: 0; transform: translateY(24px); }
@@ -46,7 +47,7 @@ export function ContactHeroSection() {
         }
 
         .ah-eyebrow {
-          font-family: 'Jost', sans-serif;
+          font-family: 'Montserrat', sans-serif;
           font-size: 14px;
           font-weight: 600;
           letter-spacing: 0.38em;

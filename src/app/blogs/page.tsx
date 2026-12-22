@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SITE } from "@/data/site";
 import { BlogsList } from "@/components/blogs/BlogsList/BlogsList";
 
 export const metadata: Metadata = {

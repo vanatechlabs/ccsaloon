@@ -129,6 +129,7 @@ export function StatsSection() {
   return (
     <>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@300;600&display=swap');
 
         .stat-item-enter {
           opacity: 0;
@@ -165,7 +166,7 @@ export function StatsSection() {
           <span className="w-12 h-px bg-[#b88d6f]/60" />
           <span
             className="text-[12px] font-semibold tracking-[0.4em] uppercase text-[#b88d6f]"
-            style={{ fontFamily: "var(--font-sans)" }}
+            style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             Our Numbers
           </span>
@@ -209,7 +210,7 @@ export function StatsSection() {
               {/* Label */}
               <p
                 className="text-[12px] font-semibold tracking-[0.3em] uppercase text-[#ece1d8]"
-                style={{ fontFamily: "var(--font-sans)" }}
+                style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
                 {stat.label}
               </p>

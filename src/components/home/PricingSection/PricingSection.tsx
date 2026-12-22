@@ -9,8 +9,9 @@ import { useBooking } from "@/components/layout/BookingDrawer/BookingDrawer";
 import { RevealText } from "@/components/ui/RevealText/RevealText";
 import { cn } from "@/lib/utils";
 
-// Home page price list: every category, each service with its price and a Book button.
-export function PricingSection() {
+// Price list: every category, each service with its price and a Book button
+// (home page, and location pages with their own heading).
+export function PricingSection({ eyebrow = "Our prices", title }: { eyebrow?: string; title?: React.ReactNode }) {
   const [active, setActive] = useState<ServiceCategoryKey>(SERVICE_CATEGORIES[0].key);
   const { openBooking } = useBooking();
   const category = SERVICE_CATEGORIES.find((c) => c.key === active)!;
@@ -25,13 +26,13 @@ export function PricingSection() {
           <RevealText>
             <div className="mb-4 flex items-center justify-center gap-4">
               <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#c58d64]" />
-              <span className="eyebrow">Our prices</span>
+              <span className="eyebrow">{eyebrow}</span>
               <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#c58d64]" />
             </div>
           </RevealText>
           <RevealText delay={0.1}>
             <h2 className="font-brand text-[clamp(2.2rem,5vw,3.6rem)] leading-tight text-[#fffaf6]">
-              HiGlow <span className="text-gradient-glow">Salon Service</span> Price List
+              {title ?? <>HiGlow <span className="text-gradient-glow">Salon Service</span> Price List</>}
             </h2>
           </RevealText>
           <RevealText delay={0.18}>

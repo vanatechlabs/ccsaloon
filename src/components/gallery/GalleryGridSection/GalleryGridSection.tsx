@@ -18,7 +18,7 @@ export function GalleryGridSection() {
     <>
       <section
         className="relative overflow-hidden bg-[#1d1510] px-6 py-20"
-        style={{ fontFamily: "var(--font-sans)" }}
+        style={{ fontFamily: "'Jost', sans-serif" }}
       >
         {/* Radial glow */}
         <div

@@ -4,14 +4,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* HiGlow — beauty & salon …by CityCalls.
-   Brand font Tw Cen MT (Jost, its closest web font, where it isn't installed);
-   Cormorant Garamond for the italic accents. */
+/* HiGlow — beauty & salon …by CityCalls. Same fonts as the salon site always
+   had (Lato), with Cormorant Garamond for the italic accents. */
 @theme inline {
-  --font-display: "Tw Cen MT", "Tw Cen MT Std", "Jost", sans-serif;
-  --font-luxury: "Cormorant Garamond", "Tw Cen MT", serif;
-  --font-sans: "Jost", "Tw Cen MT", sans-serif;
-  --font-brand: "Tw Cen MT", "Tw Cen MT Std", "Jost", sans-serif;
+  --font-display: "Lato", sans-serif;
+  --font-luxury: "Lato", sans-serif;
+  --font-sans: "Lato", sans-serif;
+  --font-brand: "Lato", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
 
   --radius-sm: calc(var(--radius) - 4px);

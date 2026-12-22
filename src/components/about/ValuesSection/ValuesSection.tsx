@@ -12,7 +12,7 @@ const VALUES = [
 export function ValuesSection() {
   return (
     <section
-      style={{ fontFamily: "var(--font-sans)" }}
+      style={{ fontFamily: "'Jost', sans-serif" }}
       className="relative overflow-hidden bg-[#1d1510] px-6 py-14 rounded-xl"
     >
       {/* Radial glow */}

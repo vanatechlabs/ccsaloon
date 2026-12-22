@@ -19,15 +19,17 @@ import {
 import { SITE, NAV_LINKS } from "@/data/site";
 import { ALL_SERVICES, servicePath } from "@/data/services";
 import { HiGlowLogo } from "@/components/brand/HiGlowLogo";
+import { CITIES, NCR_PATH, cityPath } from "@/data/locations";
 
 // ─── STYLES ──────────────────────────────────────────────────────────────────
 
 const CSS = `
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
 
   .ft {
     position: relative;
     background: #1f1712;
-    font-family: 'Jost', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     overflow: hidden;
   }
 
@@ -88,7 +90,7 @@ const CSS = `
     background: rgba(197,141,100,0.4);
   }
   .ft-cta-heading {
-    font-family: 'Tw Cen MT', 'Jost', serif;
+    font-family: 'Playfair Display', serif;
     font-size: clamp(1.6rem, 3.5vw, 2.4rem);
     font-weight: 600;
     color: #f2e2d7;
@@ -111,7 +113,7 @@ const CSS = `
     padding: 0.75rem 1.6rem;
     background: linear-gradient(135deg, #c58d64, #ae7348);
     color: #1f1712;
-    font-family: 'Jost', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.15em;
@@ -134,7 +136,7 @@ const CSS = `
     padding: 0.75rem 1.6rem;
     background: transparent;
     color: #c58d64;
-    font-family: 'Jost', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.15em;
@@ -183,7 +185,7 @@ const CSS = `
     border: 1px solid rgba(197,141,100,0.35);
     background: rgba(197,141,100,0.05);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Tw Cen MT', 'Jost', serif;
+    font-family: 'Playfair Display', serif;
     font-size: 1.1rem;
     font-weight: 600;
     color: #c58d64;
@@ -192,7 +194,7 @@ const CSS = `
   }
   .ft-logo-text { line-height: 1; }
   .ft-logo-name {
-    font-family: 'Tw Cen MT', 'Jost', serif;
+    font-family: 'Playfair Display', serif;
     font-size: 1.1rem;
     font-weight: 600;
     color: #f2e2d7;
@@ -210,7 +212,7 @@ const CSS = `
   }
 
   .ft-tagline {
-    font-family: 'Tw Cen MT', 'Jost', serif;
+    font-family: 'Playfair Display', serif;
     font-size: 1rem;
     font-style: italic;
     font-weight: 400;
@@ -248,7 +250,7 @@ const CSS = `
 
   /* ── Column shared ── */
   .ft-col-heading {
-    font-family: 'Jost', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.38em;
@@ -564,6 +566,17 @@ export function Footer() {
         </div>
 
         {/* ── Divider ── */}
+        {/* ── Areas we serve (local pages) ── */}
+        <div className="relative z-[1] mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-x-5 gap-y-2 px-8 pb-6 text-[12px]">
+          <span className="uppercase tracking-[0.2em] text-[#c58d64]">Areas we serve:</span>
+          <Link href={NCR_PATH} className="text-[rgba(245,233,224,0.7)] transition-colors hover:text-[#e4bda2]">Salon in Delhi NCR</Link>
+          {CITIES.map((c) => (
+            <Link key={c.slug} href={cityPath(c)} className="text-[rgba(245,233,224,0.7)] transition-colors hover:text-[#e4bda2]">
+              Salon in {c.name}
+            </Link>
+          ))}
+        </div>
+
         <div className="ft-divider" />
 
         {/* ── Bottom bar ── */}

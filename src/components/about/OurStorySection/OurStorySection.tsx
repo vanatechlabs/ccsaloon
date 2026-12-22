@@ -23,6 +23,7 @@ export function OurStorySection() {
   return (
     <>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap');
 
         .os-title-underline {
           height: 0.5px;
@@ -37,7 +38,7 @@ export function OurStorySection() {
           display: inline-flex;
           align-items: center;
           gap: 12px;
-          font-family: 'Jost', sans-serif;
+          font-family: 'Montserrat', sans-serif;
           font-size: 9px;
           font-weight: 600;
           letter-spacing: 0.32em;
@@ -116,7 +117,7 @@ export function OurStorySection() {
                 </p>
                 <p
                   className="mt-1 text-[8px] font-semibold uppercase tracking-[0.28em] text-[#b88d6f]/50"
-                  style={{ fontFamily: "var(--font-sans)" }}
+                  style={{ fontFamily: "'Montserrat', sans-serif" }}
                 >
                   Years of Artistry
                 </p>
@@ -131,7 +132,7 @@ export function OurStorySection() {
               {/* Vertical ghost label */}
               <span
                 className="pointer-events-none absolute -right-6 top-1/2 -translate-y-1/2 rotate-90 select-none whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.35em] text-[#b88d6f]/15"
-                style={{ fontFamily: "var(--font-sans)" }}
+                style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
                 HiGlow
               </span>
@@ -141,7 +142,7 @@ export function OurStorySection() {
                 <span className="block h-px w-7 bg-[#b88d6f]/55" />
                 <span
                   className="text-[13px] font-semibold uppercase tracking-[0.38em] text-[#b88d6f]/80"
-                  style={{ fontFamily: "var(--font-sans)" }}
+                  style={{ fontFamily: "'Montserrat', sans-serif" }}
                 >
                   Our Story
                 </span>
@@ -182,7 +183,7 @@ export function OurStorySection() {
               {/* Body */}
               <p
                 className="font-light leading-[1.85] tracking-wide text-[#ffffff]"
-                style={{ fontFamily: "var(--font-sans)", fontSize: "13px" }}
+                style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "13px" }}
               >
                 HiGlow began as a quiet dream — to build a sanctuary where women could
                 feel pampered, understood and genuinely transformed. A decade later, we are one
@@ -198,7 +199,7 @@ export function OurStorySection() {
 
               <p
                 className="font-light leading-[1.85] tracking-wide text-[#ffffff]"
-                style={{ fontFamily: "var(--font-sans)", fontSize: "13px" }}
+                style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "13px" }}
               >
                 Our team is trained internationally, our products are sourced globally, and our
                 standards stay obsessively local — to you.
