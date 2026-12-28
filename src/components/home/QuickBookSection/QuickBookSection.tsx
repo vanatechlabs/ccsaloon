@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Loader2, PhoneCall } from "lucide-react";
+import { Check, CheckCircle2, ChevronDown, Loader2, PhoneCall, Sparkles, UserRound } from "lucide-react";
 import type { SiteContent } from "@/lib/content";
 import { createQuickBooking } from "@/lib/higlowApi";
 import { useCatalog } from "@/components/content/SiteContentProvider";
@@ -13,7 +13,9 @@ import { cn } from "@/lib/utils";
 const NOT_SURE = "Not sure — call me";
 
 const inputCls =
-  "w-full rounded-xl border border-[rgba(197,141,100,0.25)] bg-[rgba(255,250,246,0.05)] px-4 py-3 text-sm text-[#fffaf6] placeholder:text-[rgba(245,233,224,0.4)] outline-none transition-all focus:border-[#c58d64] focus:shadow-[0_0_0_4px_rgba(197,141,100,0.12)]";
+  "h-11 w-full rounded-md border border-[rgba(197,141,100,0.22)] bg-[rgba(255,250,246,0.04)] pl-9 pr-3 text-[13px] text-[#fffaf6] placeholder:text-[rgba(245,233,224,0.4)] outline-none transition-all hover:border-[rgba(197,141,100,0.4)] focus:border-[#c58d64] focus:bg-[rgba(255,250,246,0.07)] focus:shadow-[0_0_0_3px_rgba(197,141,100,0.14)]";
+const iconCls = "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#c58d64]";
+const TRUST = ["Free call back", "Slots 10 AM – 9 PM", "No spam, ever"];
 
 // Admin → HiGlow → Quick Book: name + mobile + service, and our team calls
 // back (Enquiry Section → HiGlow Quick Booking). `place` adds the area on
@@ -51,16 +53,26 @@ export function QuickBookSection({ content, place, overlap = true }: { content: 
   }
 
   return (
-    <section className={cn("relative z-20 px-4 sm:px-6", overlap ? "-mt-20 pb-6" : "py-10")}>
+    <section className={cn("relative z-40 px-4 sm:px-6", overlap ? "-mt-20" : "py-6")}>
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-auto grid max-w-6xl gap-6 rounded-3xl border border-[rgba(197,141,100,0.3)] bg-[rgba(35,26,21,0.92)] p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)] backdrop-blur-xl md:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:items-center"
+        className="relative mx-auto grid max-w-6xl gap-6 overflow-hidden rounded-lg border border-[rgba(197,141,100,0.28)] bg-[linear-gradient(135deg,#34271f_0%,#211914_55%,#1a1410_100%)] p-5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(242,210,189,0.08)] md:px-8 md:py-5 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.72fr)] lg:items-center lg:gap-6"
       >
-        <div>
-          <p className="eyebrow mb-2 flex items-center gap-2"><PhoneCall className="h-3.5 w-3.5" /> {content.eyebrow}</p>
+        {/* rose-gold light along the top edge and a soft glow behind the heading */}
+        <span aria-hidden className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#e4bda2] to-transparent opacity-70" />
+        <span aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[rgba(197,141,100,0.14)] blur-[80px]" />
+        <span aria-hidden className="pointer-events-none absolute left-0 top-6 bottom-6 w-[3px] rounded-r bg-gradient-to-b from-[#e4bda2] via-[#c58d64] to-transparent" />
+
+        <div className="relative">
+          <p className="eyebrow mb-2 flex items-center gap-2">
+            <span className="grid h-6 w-6 place-items-center rounded-full border border-[rgba(197,141,100,0.45)] bg-[rgba(197,141,100,0.12)]">
+              <PhoneCall className="h-3 w-3" />
+            </span>
+            {content.eyebrow}
+          </p>
           <h2 className="font-brand text-[clamp(1.6rem,3vw,2.2rem)] font-bold leading-tight text-[#fffaf6]">
             <Highlighted text={content.heading} highlight={content.highlight} />
           </h2>
@@ -73,7 +85,7 @@ export function QuickBookSection({ content, place, overlap = true }: { content: 
               key="done"
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-4 rounded-2xl border border-[rgba(197,141,100,0.35)] bg-[rgba(197,141,100,0.1)] p-5"
+              className="relative flex items-center gap-4 rounded-md border border-[rgba(197,141,100,0.35)] bg-[rgba(197,141,100,0.1)] p-5"
             >
               <CheckCircle2 className="h-10 w-10 shrink-0 text-[#e4bda2]" />
               <div>
@@ -82,34 +94,59 @@ export function QuickBookSection({ content, place, overlap = true }: { content: 
               </div>
             </motion.div>
           ) : (
-            <motion.form key="form" onSubmit={submit} noValidate className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.2fr_auto]">
-              <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" maxLength={80} className={inputCls} aria-label="Your name" />
-              <input
-                value={phone}
-                onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                placeholder="Mobile number"
-                inputMode="numeric"
-                autoComplete="tel-national"
-                className={inputCls}
-                aria-label="Mobile number"
-              />
-              <select value={service} onChange={(e) => setService(e.target.value)} className={cn(inputCls, "appearance-none")} aria-label="Service">
-                <option value="" className="bg-[#231a15]">{NOT_SURE}</option>
-                {catalog.categories.map((c) => (
-                  <optgroup key={c.key} label={c.title} className="bg-[#231a15] text-[#e4bda2]">
-                    {c.items.map((s) => <option key={s.slug} value={s.name} className="bg-[#231a15] text-[#fffaf6]">{s.name}</option>)}
-                  </optgroup>
-                ))}
-              </select>
+            <motion.form
+              key="form"
+              onSubmit={submit}
+              noValidate
+              className="relative grid gap-3 sm:grid-cols-2 lg:gap-x-3 lg:gap-y-2.5 lg:border-l lg:border-[rgba(197,141,100,0.16)] lg:pl-6"
+            >
+              <label className="relative">
+                <UserRound className={iconCls} />
+                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" maxLength={80} className={inputCls} aria-label="Your name" />
+              </label>
+              <label className="relative">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12.5px] font-semibold text-[#c58d64]">+91</span>
+                <input
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                  placeholder="Mobile number"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  className={cn(inputCls, "pl-10")}
+                  aria-label="Mobile number"
+                />
+              </label>
+              <label className="relative">
+                <Sparkles className={iconCls} />
+                <select value={service} onChange={(e) => setService(e.target.value)} className={cn(inputCls, "cursor-pointer appearance-none truncate pr-8")} aria-label="Service">
+                  <option value="" className="bg-[#231a15]">{NOT_SURE}</option>
+                  {catalog.categories.map((c) => (
+                    <optgroup key={c.key} label={c.title} className="bg-[#231a15] text-[#e4bda2]">
+                      {c.items.map((s) => <option key={s.slug} value={s.name} className="bg-[#231a15] text-[#fffaf6]">{s.name}</option>)}
+                    </optgroup>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[rgba(228,189,162,0.7)]" />
+              </label>
               <button
                 type="submit"
                 disabled={sending}
-                className="hg-shine flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#b9784f] via-[#e4bda2] to-[#c58d64] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1c1511] disabled:opacity-60"
+                className="hg-shine group flex h-11 items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#b9784f] via-[#e4bda2] to-[#c58d64] px-4 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1c1511] shadow-[0_10px_24px_-10px_rgba(197,141,100,0.8)] transition-shadow hover:shadow-[0_12px_28px_-8px_rgba(228,189,162,0.9)] disabled:opacity-60"
               >
-                {sending && <Loader2 className="h-4 w-4 animate-spin" />}
+                {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <PhoneCall className="h-3.5 w-3.5" />}
                 {content.buttonLabel}
               </button>
-              {error && <p role="alert" className="text-xs text-red-300 sm:col-span-2 lg:col-span-4">{error}</p>}
+              {error ? (
+                <p role="alert" className="text-xs text-red-300 sm:col-span-2">{error}</p>
+              ) : (
+                <ul className="hidden flex-wrap items-center gap-x-5 gap-y-1 sm:col-span-2 sm:flex">
+                  {TRUST.map((t) => (
+                    <li key={t} className="flex items-center gap-1.5 text-[11.5px] text-[rgba(245,233,224,0.6)]">
+                      <Check className="h-3.5 w-3.5 text-[#c58d64]" strokeWidth={2.5} /> {t}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </motion.form>
           )}
         </AnimatePresence>

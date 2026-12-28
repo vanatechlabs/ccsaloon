@@ -18,7 +18,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-// Title, description and share image of the home page (Admin → HiGlow → SEO & Meta Tags).
+// Default title, description and share image (each page can override them in
+// Admin → SEO Manager → HiGlow Website).
 export async function generateMetadata(): Promise<Metadata> {
   const { seo, settings } = await getContent();
   const site = buildSite(settings);

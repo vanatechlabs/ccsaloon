@@ -16,11 +16,12 @@ export async function getContent(): Promise<SiteContent> {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const body = (await res.json()) as { data?: Partial<Record<keyof SiteContent, unknown>> };
     const saved = body.data ?? {};
-    // A section the API didn't send (or sent broken) keeps its default.
+    // A section the API didn't send (or sent broken) keeps its default, and a
+    // field added after the section was saved gets its default value.
     return Object.fromEntries(
       (Object.keys(DEFAULTS) as (keyof SiteContent)[]).map((key) => {
         const value = saved[key];
-        return [key, value && typeof value === "object" ? value : DEFAULTS[key]];
+        return [key, value && typeof value === "object" && !Array.isArray(value) ? { ...DEFAULTS[key], ...value } : DEFAULTS[key]];
       })
     ) as SiteContent;
   } catch (error) {

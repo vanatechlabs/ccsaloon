@@ -10,7 +10,7 @@ import { RevealText } from "@/components/ui/RevealText/RevealText";
 // Admin → HiGlow → Features.
 export function FeaturedServicesSection({ content }: { content: SiteContent["features"] }) {
   return (
-    <section className="relative pt-12 pb-16 bg-[#1e1611] overflow-hidden">
+    <section className="relative pt-8 pb-16 bg-[#1e1611] overflow-hidden">
 
       {/* Top gold line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#b88d6f] to-transparent" />

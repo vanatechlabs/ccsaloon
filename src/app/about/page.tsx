@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { buildSeoMetadata } from "@/lib/seo";
+import { SeoSchema } from "@/components/seo/SeoSchema";
 import { getContent } from "@/lib/content";
 import { AboutHeroSection } from "@/components/about/AboutHeroSection/AboutHeroSection";
 import { OurStorySection } from "@/components/about/OurStorySection/OurStorySection";
@@ -11,12 +13,12 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getContent();
-  return {
+  return buildSeoMetadata("/about", {
     title: seo.aboutTitle,
     description: seo.aboutDescription,
     openGraph: { title: `${seo.aboutTitle} — HiGlow`, description: seo.aboutDescription, url: "/about", images: ["/assets/about-interior.jpg"] },
     alternates: { canonical: "/about" },
-  };
+  });
 }
 
 // Values, journey and team: Admin → HiGlow → About Page.
@@ -24,6 +26,7 @@ export default async function AboutPage() {
   const { aboutPage } = await getContent();
   return (
     <>
+      <SeoSchema path={"/about"} />
       <AboutHeroSection />
       <OurStorySection />
       <MissionVisionSection />

@@ -32,6 +32,11 @@ export function useSite() {
   return useMemo(() => buildSite(settings), [settings]);
 }
 
+// The raw saved settings (Admin → HiGlow → Footer) — footer text and links.
+export function useSettings() {
+  return useClientContent().settings;
+}
+
 export function useLocations() {
   const { locations, subLocations } = useClientContent();
   return useMemo(() => buildLocations(locations, subLocations), [locations, subLocations]);

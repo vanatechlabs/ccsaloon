@@ -42,104 +42,73 @@ export function Navbar() {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  // Split NAV_LINKS into two halves
-  const midpoint = Math.ceil(NAV_LINKS.length / 2);
-  const leftNavLinks = NAV_LINKS.slice(0, midpoint);
-  const rightNavLinks = NAV_LINKS.slice(midpoint);
+  const overHero = isHome && !isScrolled;
 
   return (
     <>
       <nav
         className={cn(
           "fixed left-0 w-full z-50 transition-all duration-700 ease-in-out",
-          isHome && !isScrolled
+          overHero
             ? "top-0 bg-transparent py-4"
             : "top-0 bg-[#251b15]/95 backdrop-blur-md py-2 border-b border-[var(--gold)]/20 shadow-sm"
         )}
       >
         <div className="container mx-auto px-6">
-          <div className="flex items-center justify-center gap-4 lg:-ml-24">
-            {/* Left Navigation Links - Flexible container */}
-            <div className="hidden lg:flex items-center space-x-4 xl:space-x-7 flex-1 max-w-[380px] justify-end">
-              {leftNavLinks.map((link) => (
-                <Link
-                  key={link.to}
-                  href={link.to}
-                  className={cn(
-                    "text-[11px] xl:text-[13px] uppercase tracking-[0.1em] xl:tracking-[0.15em] font-medium transition-all duration-300 relative group whitespace-nowrap",
-                    "text-white hover:text-[var(--gold-light)]"
-                  )}
-                  style={{ fontFamily: "'Roboto', sans-serif" }}
-                >
-                  {link.label}
-                  <span className={cn(
-                    "absolute -bottom-1 left-0 h-[2px] transition-all duration-300 group-hover:w-full",
-                    isHome && !isScrolled ? "bg-white w-0" : "bg-[var(--gold)] w-0"
-                  )} />
-                </Link>
-              ))}
-            </div>
-
-            {/* Centered Logo - Fixed width */}
+          <div className="flex items-center gap-6">
+            {/* Logo — left. Over the home hero: white HiGlow text; once
+                scrolled (and on other pages): the coke-brown HiGlow logo. */}
             <Link
               href="/"
-              className={cn(
-                "transition-all duration-500 hover:opacity-80 flex-shrink-0"
-              )}
+              aria-label="HiGlow — beauty & salon by CityCalls"
+              className="flex flex-shrink-0 items-center transition-all duration-500 hover:opacity-90"
             >
-              {/* Over the home hero: white HiGlow text; once scrolled (and on
-                  other pages): the coke-brown HiGlow logo. */}
-              <div className="flex min-w-[120px] xl:min-w-[160px] items-center justify-center" aria-label="HiGlow — beauty & salon by CityCalls">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={isHome && !isScrolled ? "plain" : "box"}
-                    initial={{ opacity: 0, y: -8, scale: 0.92 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8, scale: 0.92 }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    {isHome && !isScrolled ? (
-                      <HiGlowLogo variant="plain" size="md" className="px-0 transition-transform duration-500 hover:scale-105" />
-                    ) : (
-                      <HiGlowLogo size="sm" className="transition-transform duration-500 hover:scale-105" />
-                    )}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={overHero ? "plain" : "box"}
+                  initial={{ opacity: 0, x: -10, scale: 0.92 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -10, scale: 0.92 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {overHero ? (
+                    <HiGlowLogo variant="plain" size="md" className="px-0 transition-transform duration-500 hover:scale-105" />
+                  ) : (
+                    <HiGlowLogo size="sm" className="transition-transform duration-500 hover:scale-105" />
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </Link>
 
-            {/* Right Navigation Links - Flexible container */}
-            <div className="hidden lg:flex items-center space-x-4 xl:space-x-7 flex-1 max-w-[380px]">
-              {rightNavLinks.map((link) => (
+            {/* Navigation links — centre */}
+            <div className="hidden lg:flex flex-1 items-center justify-center space-x-5 xl:space-x-9">
+              {NAV_LINKS.map((link) => (
                 <Link
                   key={link.to}
                   href={link.to}
                   className={cn(
                     "text-[11px] xl:text-[13px] uppercase tracking-[0.1em] xl:tracking-[0.15em] font-medium transition-all duration-300 relative group whitespace-nowrap",
-                    "text-white hover:text-[var(--gold-light)]"
+                    pathname === link.to ? "text-[var(--gold-light)]" : "text-white hover:text-[var(--gold-light)]"
                   )}
                   style={{ fontFamily: "'Roboto', sans-serif" }}
                 >
                   {link.label}
                   <span className={cn(
                     "absolute -bottom-1 left-0 h-[2px] transition-all duration-300 group-hover:w-full",
-                    isHome && !isScrolled ? "bg-white w-0" : "bg-[var(--gold)] w-0"
+                    overHero ? "bg-white" : "bg-[var(--gold)]",
+                    pathname === link.to ? "w-full" : "w-0"
                   )} />
                 </Link>
               ))}
             </div>
 
-            {/* Right Side Icons - Positioned to the right */}
-            <div
-              className={cn(
-                "flex items-center gap-4 xl:gap-6 ml-auto lg:absolute lg:right-6 lg:top-1/2 lg:-translate-y-1/2 transition-colors duration-300 text-white"
-              )}
-            >
+            {/* Book + mobile menu — right */}
+            <div className="ml-auto flex items-center gap-4 xl:gap-6 text-white transition-colors duration-300 lg:ml-0">
               <button
                 onClick={() => openBooking()}
                 className={cn(
                   "hidden xl:flex items-center justify-center rounded-none uppercase text-[11px] tracking-[0.12em] font-semibold px-5 h-9 transition-all duration-300 border",
-                  isHome && !isScrolled
+                  overHero
                     ? "border-white/40 text-white hover:bg-white hover:text-black bg-transparent"
                     : "border-[var(--gold)]/50 text-[var(--gold)] hover:bg-[var(--gold)] hover:text-black bg-transparent"
                 )}

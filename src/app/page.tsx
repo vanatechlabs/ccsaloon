@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { buildSeoMetadata } from "@/lib/seo";
+import { SeoSchema } from "@/components/seo/SeoSchema";
 import { getContent } from "@/lib/content";
 import { buildLocations } from "@/data/locations";
 import { HeroSection } from "@/components/home/HeroSection/HeroSection";
@@ -23,12 +25,12 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getContent();
-  return {
+  return buildSeoMetadata("/", {
     title: { absolute: seo.homeTitle },
     description: seo.homeDescription,
     openGraph: { title: seo.homeTitle, description: seo.homeDescription, url: "/" },
     alternates: { canonical: "/" },
-  };
+  });
 }
 
 // Every section comes from Admin → Website Section → HiGlow; a section with
@@ -38,6 +40,7 @@ export default async function HomePage() {
   const locations = buildLocations(c.locations, c.subLocations);
   return (
     <>
+      <SeoSchema path={"/"} />
       <HeroSection content={c.hero} />
       {c.quickBook.visible && <QuickBookSection content={c.quickBook} />}
       {c.features.visible && <FeaturedServicesSection content={c.features} />}

@@ -5,7 +5,7 @@ import { useSite } from "@/components/content/SiteContentProvider";
 
 export function FloatingContact() {
   const SITE = useSite();
-  const phoneNumber = SITE.phonesRaw[0]; // Admin → HiGlow → Site Settings
+  const phoneNumber = SITE.phonesRaw[0]; // Admin → HiGlow → Footer
   const cleanPhoneNumber = phoneNumber.replace(/\D/g, "");
   const message = "Hello! I would like to book an appointment at HiGlow.";
   const whatsappUrl = `https://wa.me/${cleanPhoneNumber}?text=${encodeURIComponent(message)}`;

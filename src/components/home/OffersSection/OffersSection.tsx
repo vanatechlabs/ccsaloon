@@ -19,10 +19,10 @@ export function OffersSection({ content }: { content: SiteContent["offers"] }) {
   if (offers.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden bg-[#1c1511] py-20">
+    <section className="relative overflow-hidden bg-[#1c1511] py-10 md:py-12">
       <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[46rem] -translate-x-1/2 rounded-full bg-[rgba(197,141,100,0.12)] blur-[120px]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-12 text-center">
+        <div className="mb-8 text-center">
           <RevealText><p className="eyebrow mb-3">{content.eyebrow}</p></RevealText>
           <RevealText delay={0.08}>
             <h2 className="font-brand text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-tight text-[#fffaf6]">

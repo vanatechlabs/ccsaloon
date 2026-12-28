@@ -3,7 +3,7 @@ import type { SiteContent } from "@/lib/content";
 
 export type Site = ReturnType<typeof buildSite>;
 
-// Brand + contact details (Admin → HiGlow → Site Settings) in one object.
+// Brand + contact details (Admin → HiGlow → Footer) in one object.
 export function buildSite(settings: SiteContent["settings"]) {
   const whatsappDigits = settings.whatsapp.replace(/\D/g, "");
   return {

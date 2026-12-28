@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  AlertCircle, CalendarDays, Check, Clock, CreditCard, Home, Loader2, MapPin, MessageCircle, Phone, ShieldCheck, Sparkles, Store, Wallet,
+  AlertCircle, CalendarDays, Check, Clock, CreditCard, Home, Loader2, MapPin, MessageCircle, Phone, ShieldCheck, Sparkles, Wallet,
 } from "lucide-react";
 import { formatDuration, formatPrice, type Catalog } from "@/data/services";
 import { useCatalog, useLocations, useSite } from "@/components/content/SiteContentProvider";
@@ -132,16 +132,15 @@ interface BookingFormProps {
   initialSlug?: string;
   // Lock the service (on a service's own page).
   lockService?: boolean;
-  // Location pages: start on that city's home visit, with the area as a hint.
+  // Location pages: start on that city, with the area as a hint for the address.
   defaultCity?: string;
-  defaultVisit?: "SALON" | "HOME";
   addressHint?: string;
   onDone?: () => void;
 }
 
 type Stage = { kind: "form" } | { kind: "paying" } | { kind: "done"; booking: ConfirmedBooking; paid: boolean; day: string; slot: string };
 
-export function BookingForm({ initialSlug, lockService = false, defaultCity, defaultVisit = "SALON", addressHint, onDone }: BookingFormProps) {
+export function BookingForm({ initialSlug, lockService = false, defaultCity, addressHint, onDone }: BookingFormProps) {
   const catalog = useCatalog();
   const site = useSite();
   const { cities } = useLocations();
@@ -159,7 +158,8 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
     resolver: zodResolver(schema),
     defaultValues: {
       serviceSlug: initialSlug && catalog.bySlug(initialSlug) ? initialSlug : "",
-      visitType: initialSlug && catalog.bySlug(initialSlug)?.atHome ? "HOME" : defaultVisit,
+      // Every booking is a home visit: our beautician comes to you.
+      visitType: "HOME",
       preferredDate: days[0].value,
       timeSlot: "",
       paymentMode: "ONLINE",
@@ -239,13 +239,13 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
           modal: {
             ondismiss: () => {
               setStage((s) => (s.kind === "paying" ? { kind: "form" } : s));
-              setApiError("Payment was not completed. You can try again, or choose “Pay at salon / after service”.");
+              setApiError("Payment was not completed. You can try again, or choose “Pay after service”.");
             },
           },
         },
         (message) => {
           void reportPaymentFailed(checkout.orderId, message);
-          setApiError(`${message} You can try again, or choose “Pay at salon / after service”.`);
+          setApiError(`${message} You can try again, or choose “Pay after service”.`);
         }
       );
     } catch (error) {
@@ -364,26 +364,9 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
         </AnimatePresence>
       </section>
 
-      {/* 2 · Where */}
+      {/* 2 · When */}
       <section>
-        <StepTitle n={2}>Where would you like it?</StepTitle>
-        <div className="grid grid-cols-2 gap-3">
-          <Choice active={!home} disabled={!!service?.atHome} onClick={() => setValue("visitType", "SALON")} className="p-4">
-            <Store className="mb-2 h-5 w-5 text-[#e4bda2]" />
-            <p className="text-sm font-semibold">At HiGlow salon</p>
-            <p className="mt-0.5 text-[11px] opacity-70">Raj Nagar, Ghaziabad</p>
-          </Choice>
-          <Choice active={home} onClick={() => setValue("visitType", "HOME")} className="p-4">
-            <Home className="mb-2 h-5 w-5 text-[#e4bda2]" />
-            <p className="text-sm font-semibold">At my home</p>
-            <p className="mt-0.5 text-[11px] opacity-70">Ghaziabad · Noida · Delhi</p>
-          </Choice>
-        </div>
-      </section>
-
-      {/* 3 · When */}
-      <section>
-        <StepTitle n={3}>Pick a date & time</StepTitle>
+        <StepTitle n={2}>Pick a date & time</StepTitle>
         <div className="hide-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
           {days.map((d) => (
             <Choice
@@ -393,14 +376,14 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
                 setCustomDate(false);
                 setValue("preferredDate", d.value, { shouldValidate: true });
               }}
-              className="w-[66px] shrink-0 px-2 py-2.5 text-center"
+              className="min-w-[66px] shrink-0 px-2.5 py-2.5 text-center"
             >
-              <p className="text-[9px] font-semibold uppercase tracking-[0.14em] opacity-75">{d.week}</p>
+              <p className="whitespace-nowrap text-[8.5px] font-semibold uppercase tracking-[0.06em] opacity-75">{d.week}</p>
               <p className="font-brand text-xl leading-tight">{d.day}</p>
               <p className="text-[10px] uppercase opacity-70">{d.month}</p>
             </Choice>
           ))}
-          <Choice active={customDate} onClick={() => setCustomDate(true)} className="w-[66px] shrink-0 px-2 py-2.5 text-center">
+          <Choice active={customDate} onClick={() => setCustomDate(true)} className="min-w-[66px] shrink-0 px-2.5 py-2.5 text-center">
             <CalendarDays className="mx-auto mb-1 h-5 w-5 text-[#e4bda2]" />
             <p className="text-[10px] font-semibold uppercase">Other</p>
           </Choice>
@@ -430,7 +413,7 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
 
       {/* 4 · Details */}
       <section>
-        <StepTitle n={4}>Your details</StepTitle>
+        <StepTitle n={3}>Your details</StepTitle>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Full name" error={errors.fullName?.message} className="sm:col-span-2">
             <input {...register("fullName")} autoComplete="name" placeholder="Your name" className={inputCls} />
@@ -468,7 +451,7 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
 
       {/* 5 · Payment */}
       <section>
-        <StepTitle n={5}>How would you like to pay?</StepTitle>
+        <StepTitle n={4}>How would you like to pay?</StepTitle>
         <div className="grid gap-3 sm:grid-cols-2">
           <Choice active={paymentMode === "ONLINE"} onClick={() => setValue("paymentMode", "ONLINE")} className="p-4">
             <CreditCard className="mb-2 h-5 w-5 text-[#e4bda2]" />
@@ -477,8 +460,8 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
           </Choice>
           <Choice active={paymentMode === "AFTER_SERVICE"} onClick={() => setValue("paymentMode", "AFTER_SERVICE")} className="p-4">
             <Wallet className="mb-2 h-5 w-5 text-[#e4bda2]" />
-            <p className="text-sm font-semibold">Pay at salon / after service</p>
-            <p className="mt-0.5 text-[11px] opacity-70">Cash or UPI at your visit</p>
+            <p className="text-sm font-semibold">Pay after service</p>
+            <p className="mt-0.5 text-[11px] opacity-70">Cash or UPI to the beautician</p>
           </Choice>
         </div>
       </section>
@@ -500,7 +483,7 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, def
           </div>
           {slot && (
             <div className="flex items-center gap-1.5 text-[rgba(245,233,224,0.6)]">
-              <MapPin className="h-3.5 w-3.5" /> {home ? "At home" : "At HiGlow salon"} · {formatDay(day)} · {slot}
+              <MapPin className="h-3.5 w-3.5" /> At your home · {formatDay(day)} · {slot}
             </div>
           )}
           <div className="flex items-center justify-between border-t border-[rgba(197,141,100,0.2)] pt-2 font-brand text-lg text-[#fffaf6]">

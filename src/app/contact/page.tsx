@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { buildSeoMetadata } from "@/lib/seo";
+import { SeoSchema } from "@/components/seo/SeoSchema";
 import { getContent } from "@/lib/content";
 import { ContactHeroSection } from "@/components/contact/ContactHeroSection/ContactHeroSection";
 import { ContactDetailsSection } from "@/components/contact/ContactDetailsSection/ContactDetailsSection";
@@ -8,18 +10,19 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getContent();
-  return {
+  return buildSeoMetadata("/contact", {
     title: seo.contactTitle,
     description: seo.contactDescription,
     openGraph: { title: `${seo.contactTitle} — HiGlow`, description: seo.contactDescription, url: "/contact" },
     alternates: { canonical: "/contact" },
-  };
+  });
 }
 
-// Address, phone, email, hours and socials: Admin → HiGlow → Site Settings.
+// Address, phone, email, hours and socials: Admin → HiGlow → Footer.
 export default function ContactPage() {
   return (
     <>
+      <SeoSchema path={"/contact"} />
       <ContactHeroSection />
       <ContactDetailsSection />
       <ContactMapSection />

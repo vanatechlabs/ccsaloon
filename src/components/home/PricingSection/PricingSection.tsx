@@ -28,12 +28,12 @@ export function PricingSection({ eyebrow = "Our prices", title, heading, subtitl
   if (!category) return null;
 
   return (
-    <section className="relative overflow-hidden bg-[#1c1511] py-24">
+    <section className="relative overflow-hidden bg-[#1c1511] py-10 md:py-12">
       <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-[rgba(197,141,100,0.14)] blur-[120px]" />
       <div className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-[rgba(60,49,39,0.9)] blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-12 text-center">
+        <div className="mb-8 text-center">
           <RevealText>
             <div className="mb-4 flex items-center justify-center gap-4">
               <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#c58d64]" />
@@ -133,7 +133,7 @@ export function PricingSection({ eyebrow = "Our prices", title, heading, subtitl
           </div>
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-8 text-center">
           <Link href="/services" className="hg-shine group inline-flex items-center gap-3 rounded-full border border-[rgba(197,141,100,0.45)] px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#fffaf6] transition-colors hover:bg-[rgba(197,141,100,0.12)]">
             Explore the full menu <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>

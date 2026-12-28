@@ -149,7 +149,7 @@ export function LocalLanding(props: LocalLandingProps) {
             </ul>
           </RevealText>
           <div className="rounded-3xl border border-[rgba(197,141,100,0.3)] bg-[#231a15] p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
-            <BookingForm defaultCity={form.defaultCity} defaultVisit={salon ? "SALON" : "HOME"} addressHint={form.addressHint} />
+            <BookingForm defaultCity={form.defaultCity} addressHint={form.addressHint} />
           </div>
         </div>
       </section>

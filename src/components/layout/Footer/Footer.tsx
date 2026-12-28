@@ -1,8 +1,7 @@
 "use client";
 
-// HiGlow — Footer.tsx (Premium Redesign)
-// Dependencies: lucide-react, next/link
-// Replace @/data/site and @/data/services imports with your actual data files
+// HiGlow — Footer.tsx. Every text, link and toggle comes from
+// Admin → Website Section → HiGlow → Footer.
 
 import Link from "next/link";
 import {
@@ -14,11 +13,11 @@ import {
   ArrowUpRight,
   MessageCircle,
   Clock,
-  Crown,
+  Youtube,
 } from "lucide-react";
 import { NAV_LINKS } from "@/data/site";
 import { servicePath } from "@/data/services";
-import { useCatalog, useLocations, useSite } from "@/components/content/SiteContentProvider";
+import { useCatalog, useLocations, useSettings, useSite } from "@/components/content/SiteContentProvider";
 import { HiGlowLogo } from "@/components/brand/HiGlowLogo";
 import { NCR_PATH, cityPath } from "@/data/locations";
 
@@ -378,10 +377,38 @@ function WhatsAppIcon({ size = 16 }: { size?: number }) {
 
 // ─── COMPONENT ───────────────────────────────────────────────────────────────
 
+// "Ready for your transformation?" with "transformation?" in italics.
+function Highlight({ text, highlight }: { text: string; highlight: string }) {
+  const at = highlight ? text.indexOf(highlight) : -1;
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <em>{highlight}</em>
+      {text.slice(at + highlight.length)}
+    </>
+  );
+}
+
 export function Footer() {
   const SITE = useSite();
+  const settings = useSettings();
   const catalog = useCatalog();
   const { cities } = useLocations();
+  const picked = settings.services
+    .map(({ service }) => catalog.all.find((s) => s.slug === service))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const services = picked.length ? picked : catalog.all.filter((s) => s.popular).slice(0, 7);
+  const apps = [
+    { href: settings.playStoreUrl, src: "/play.png", label: "Get it on Google Play" },
+    { href: settings.appStoreUrl, src: "/apple.png", label: "Download on the App Store" },
+  ];
+  const socials = [
+    { href: SITE.socials.instagram, label: "Instagram", icon: <Instagram size={15} strokeWidth={1.5} /> },
+    { href: SITE.socials.facebook, label: "Facebook", icon: <Facebook size={15} strokeWidth={1.5} /> },
+    { href: SITE.socials.youtube, label: "YouTube", icon: <Youtube size={15} strokeWidth={1.5} /> },
+    { href: SITE.socials.whatsapp, label: "WhatsApp", icon: <WhatsAppIcon size={15} /> },
+  ].filter((s) => s.href);
   return (
     <>
       <style>{CSS}</style>
@@ -393,9 +420,9 @@ export function Footer() {
         {/* ── CTA Banner ── */}
         <div className="ft-cta">
           <div>
-            <p className="ft-cta-label">Book Your Visit</p>
+            {settings.ctaEyebrow && <p className="ft-cta-label">{settings.ctaEyebrow}</p>}
             <h2 className="ft-cta-heading">
-              Ready for your <em>transformation?</em>
+              <Highlight text={settings.ctaHeading} highlight={settings.ctaHighlight} />
             </h2>
           </div>
           <div className="ft-cta-btns">
@@ -424,39 +451,20 @@ export function Footer() {
             </Link>
 
             <p className="ft-tagline">{SITE.tagline}</p>
-            <p className="ft-desc">
-              Hair, skin, nails, makeup &amp; bridal — at our Raj Nagar salon or
-              at your home. Book online in a minute.
-            </p>
+            {settings.description && <p className="ft-desc">{settings.description}</p>}
 
             <div className="ft-socials">
-              <a
-                href={SITE.socials.instagram}
-                aria-label="Instagram"
-                className="ft-social"
-              >
-                <Instagram size={15} strokeWidth={1.5} />
-              </a>
-              <a
-                href={SITE.socials.facebook}
-                aria-label="Facebook"
-                className="ft-social"
-              >
-                <Facebook size={15} strokeWidth={1.5} />
-              </a>
-              <a
-                href={SITE.socials.whatsapp}
-                aria-label="WhatsApp"
-                className="ft-social"
-              >
-                <WhatsAppIcon size={15} />
-              </a>
+              {socials.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="ft-social">
+                  {s.icon}
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Explore */}
           <div>
-            <h4 className="ft-col-heading">Explore</h4>
+            <h4 className="ft-col-heading">{settings.exploreHeading}</h4>
             <ul className="ft-nav-list">
               {NAV_LINKS.map((l) => (
                 <li key={l.to}>
@@ -471,9 +479,9 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="ft-col-heading">Services</h4>
+            <h4 className="ft-col-heading">{settings.servicesHeading}</h4>
             <ul className="ft-nav-list">
-              {catalog.all.filter((s) => s.popular).slice(0, 7).map((s) => (
+              {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={servicePath(s.slug)} className="ft-nav-link">
                     {s.name}
@@ -486,7 +494,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="ft-col-heading">Get In Touch</h4>
+            <h4 className="ft-col-heading">{settings.contactHeading}</h4>
             <ul className="ft-contact-list">
               <li className="ft-contact-item">
                 <div className="ft-contact-icon">
@@ -539,40 +547,32 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="mt-6 pt-5 border-t border-[rgba(197,141,100,0.15)]">
-              <h4 className="ft-col-heading !mb-3">Download Our App</h4>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <a
-                  href="#"
-                  className="transition-transform hover:scale-105"
-                  aria-label="Get it on Google Play"
-                >
-                  <img
-                    src="/play.png"
-                    alt="Get it on Google Play"
-                    className="h-10 w-auto object-contain rounded"
-                  />
-                </a>
-                <a
-                  href="#"
-                  className="transition-transform hover:scale-105"
-                  aria-label="Download on the App Store"
-                >
-                  <img
-                    src="/apple.png"
-                    alt="Download on the App Store"
-                    className="h-10 w-auto object-contain rounded"
-                  />
-                </a>
+            {settings.showApps && (
+              <div className="mt-6 pt-5 border-t border-[rgba(197,141,100,0.15)]">
+                {settings.appHeading && <h4 className="ft-col-heading !mb-3">{settings.appHeading}</h4>}
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  {apps.map((app) => (
+                    <a
+                      key={app.src}
+                      href={app.href || "#"}
+                      {...(app.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="transition-transform hover:scale-105"
+                      aria-label={app.label}
+                    >
+                      <img src={app.src} alt={app.label} className="h-10 w-auto object-contain rounded" />
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
 
         {/* ── Divider ── */}
         {/* ── Areas we serve (local pages) ── */}
+        {settings.showAreas && (
         <div className="relative z-[1] mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-x-5 gap-y-2 px-8 pb-6 text-[12px]">
-          <span className="uppercase tracking-[0.2em] text-[#c58d64]">Areas we serve:</span>
+          {settings.areasLabel && <span className="uppercase tracking-[0.2em] text-[#c58d64]">{settings.areasLabel}</span>}
           <Link href={NCR_PATH} className="text-[rgba(245,233,224,0.7)] transition-colors hover:text-[#e4bda2]">Salon in Delhi NCR</Link>
           {cities.map((c) => (
             <Link key={c.slug} href={cityPath(c)} className="text-[rgba(245,233,224,0.7)] transition-colors hover:text-[#e4bda2]">
@@ -580,13 +580,14 @@ export function Footer() {
             </Link>
           ))}
         </div>
+        )}
 
         <div className="ft-divider" />
 
         {/* ── Bottom bar ── */}
         <div className="ft-bottom">
           <p className="ft-copy">
-            © {new Date().getFullYear()} {SITE.name} — beauty &amp; salon by CityCalls. All rights reserved.
+            © {new Date().getFullYear()} {SITE.name} — {settings.copyright}
           </p>
         </div>
       </footer>
