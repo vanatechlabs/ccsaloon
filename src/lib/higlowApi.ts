@@ -15,6 +15,17 @@ export const TIME_SLOTS = [
 ] as const;
 export type TimeSlot = (typeof TIME_SLOTS)[number];
 
+// Or an exact time ("07:30 AM") the customer picks, 6 AM – 10 PM.
+export const CUSTOM_TIME_FROM = 6 * 60;
+export const CUSTOM_TIME_TO = 22 * 60;
+
+// Minutes after midnight for "07:30 AM"; null for anything else.
+export function customTimeMinutes(value: string) {
+  const match = /^(0?[1-9]|1[0-2]):([0-5]\d) (AM|PM)$/.exec(value);
+  if (!match) return null;
+  return ((Number(match[1]) % 12) + (match[3] === "PM" ? 12 : 0)) * 60 + Number(match[2]);
+}
+
 // Home-visit cities are the Location Pages cities (Admin → HiGlow).
 export type HomeCity = string;
 
@@ -33,7 +44,8 @@ export interface BookingPayload {
   city?: HomeCity;
   // "2026-12-24"
   preferredDate: string;
-  timeSlot: TimeSlot;
+  // One of TIME_SLOTS, or an exact time ("07:30 AM").
+  timeSlot: string;
   instructions?: string;
   paymentMode: PaymentMode;
 }

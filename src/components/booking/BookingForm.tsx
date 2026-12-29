@@ -11,7 +11,8 @@ import {
 import { formatDuration, formatPrice, type Catalog } from "@/data/services";
 import { useCatalog, useLocations, useSite } from "@/components/content/SiteContentProvider";
 import {
-  BookingApiError, ConfirmedBooking, TIME_SLOTS, confirmPayment, createBooking, reportPaymentFailed,
+  BookingApiError, CUSTOM_TIME_FROM, CUSTOM_TIME_TO, ConfirmedBooking, TIME_SLOTS, confirmPayment, createBooking, customTimeMinutes,
+  reportPaymentFailed,
 } from "@/lib/higlowApi";
 import { loadRazorpayCheckout, openRazorpayCheckout } from "@/lib/razorpay";
 import { cn } from "@/lib/utils";
@@ -35,15 +36,33 @@ function upcomingDays(count = 7) {
   });
 }
 
+const isSlot = (value: string) => (TIME_SLOTS as readonly string[]).includes(value);
+
+function nowIstMinutes() {
+  const nowIst = new Date(Date.now() + 330 * 60 * 1000);
+  return nowIst.getUTCHours() * 60 + nowIst.getUTCMinutes();
+}
+
 // Today's slots that have already ended can't be booked.
 function slotEnded(slot: string, day: string) {
-  if (day !== istDay(new Date())) return false;
-  const end = slot.split(" - ")[1];
-  const [time, meridiem] = end.split(" ");
-  const [h, m] = time.split(":").map(Number);
-  const endMinutes = ((h % 12) + (meridiem === "PM" ? 12 : 0)) * 60 + m;
-  const nowIst = new Date(Date.now() + 330 * 60 * 1000);
-  return nowIst.getUTCHours() * 60 + nowIst.getUTCMinutes() >= endMinutes - 30;
+  if (day !== istDay(new Date()) || !isSlot(slot)) return false;
+  const endMinutes = customTimeMinutes(slot.split(" - ")[1]) ?? 0;
+  return nowIstMinutes() >= endMinutes - 30;
+}
+
+// "Choose your own time": hour, minute and AM / PM.
+const HOURS = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
+const MINUTES = Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, "0"));
+type TimeParts = { hour: string; minute: string; meridiem: "AM" | "PM" };
+const joinTime = (t: TimeParts) => `${t.hour}:${t.minute} ${t.meridiem}`;
+const CUSTOM_TIME_HINT = "Any time between 6:00 AM and 10:00 PM";
+
+// Why an exact time can't be booked, or null when it can.
+function customTimeProblem(time: string, day: string) {
+  const minutes = customTimeMinutes(time);
+  if (minutes === null || minutes < CUSTOM_TIME_FROM || minutes > CUSTOM_TIME_TO) return `Pick a time between 6:00 AM and 10:00 PM`;
+  if (day === istDay(new Date()) && minutes <= nowIstMinutes()) return "That time has already passed today — pick a later time";
+  return null;
 }
 
 const formatDay = (day: string) =>
@@ -66,6 +85,8 @@ const fields = z.object({
 
 // A home visit (or a home-only service) also needs where to come.
 const makeSchema = (catalog: Catalog) => fields.superRefine((v, ctx) => {
+  const timeProblem = v.timeSlot && !isSlot(v.timeSlot) ? customTimeProblem(v.timeSlot, v.preferredDate) : null;
+  if (timeProblem) ctx.addIssue({ code: "custom", path: ["timeSlot"], message: timeProblem });
   const home = v.visitType === "HOME" || catalog.bySlug(v.serviceSlug)?.atHome;
   if (!home) return;
   if (!v.address || v.address.length < 5) ctx.addIssue({ code: "custom", path: ["address"], message: "Enter your full address" });
@@ -151,6 +172,8 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, add
   const [apiError, setApiError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [customDate, setCustomDate] = useState(false);
+  const [customTime, setCustomTime] = useState(false);
+  const [timeParts, setTimeParts] = useState<TimeParts>({ hour: "11", minute: "00", meridiem: "AM" });
 
   const {
     register, handleSubmit, watch, setValue, setError, reset, formState: { errors },
@@ -185,6 +208,13 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, add
     if (slot && slotEnded(slot, day)) setValue("timeSlot", "");
   }, [day, slot, setValue]);
 
+  function pickTime(parts: TimeParts) {
+    setCustomTime(true);
+    setTimeParts(parts);
+    setValue("timeSlot", joinTime(parts), { shouldValidate: true });
+  }
+  const timeProblem = customTime && slot ? customTimeProblem(slot, day) : null;
+
   const minDay = days[0].value;
   const maxDay = istDay(new Date(Date.now() + BOOKING_WINDOW_DAYS * DAY_MS));
 
@@ -199,7 +229,7 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, add
       phone: values.phone,
       ...(home && { address: values.address, pincode: values.pincode, city: values.city }),
       preferredDate: values.preferredDate,
-      timeSlot: values.timeSlot as (typeof TIME_SLOTS)[number],
+      timeSlot: values.timeSlot,
       instructions: values.instructions || undefined,
       paymentMode: values.paymentMode,
     };
@@ -402,13 +432,60 @@ export function BookingForm({ initialSlug, lockService = false, defaultCity, add
           {TIME_SLOTS.map((s) => {
             const ended = slotEnded(s, day);
             return (
-              <Choice key={s} active={slot === s} disabled={ended} onClick={() => setValue("timeSlot", s, { shouldValidate: true })} className="px-3 py-2.5 text-center text-xs font-medium">
+              <Choice
+                key={s}
+                active={!customTime && slot === s}
+                disabled={ended}
+                onClick={() => {
+                  setCustomTime(false);
+                  setValue("timeSlot", s, { shouldValidate: true });
+                }}
+                className="px-3 py-2.5 text-center text-xs font-medium"
+              >
                 {s.replace(" - ", " – ")}
               </Choice>
             );
           })}
+          <Choice
+            active={customTime}
+            onClick={() => pickTime(timeParts)}
+            className="col-span-2 flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium sm:col-span-3"
+          >
+            <Clock className="h-4 w-4 text-[#e4bda2]" />
+            {customTime ? `Your time · ${joinTime(timeParts)}` : "Choose your own time"}
+          </Choice>
         </div>
-        {errors.timeSlot && <p className="mt-2 text-[11px] text-red-300">{errors.timeSlot.message}</p>}
+        <AnimatePresence>
+          {customTime && (
+            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+              <div className="mt-3 flex flex-wrap items-end gap-1.5 sm:gap-2">
+                <Field label="Hour" className="w-[68px]">
+                  <select aria-label="Hour" value={timeParts.hour} onChange={(e) => pickTime({ ...timeParts, hour: e.target.value })} className={cn(inputCls, "appearance-none px-3 text-center")}>
+                    {HOURS.map((h) => <option key={h} value={h} className="bg-[#231a15]">{h}</option>)}
+                  </select>
+                </Field>
+                <span className="pb-2.5 font-brand text-2xl text-[#e4bda2]">:</span>
+                <Field label="Minute" className="w-[68px]">
+                  <select aria-label="Minute" value={timeParts.minute} onChange={(e) => pickTime({ ...timeParts, minute: e.target.value })} className={cn(inputCls, "appearance-none px-3 text-center")}>
+                    {MINUTES.map((m) => <option key={m} value={m} className="bg-[#231a15]">{m}</option>)}
+                  </select>
+                </Field>
+                <div role="group" aria-label="AM or PM">
+                  <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#e4bda2]">AM / PM</span>
+                  <div className="flex gap-1.5">
+                    {(["AM", "PM"] as const).map((m) => (
+                      <Choice key={m} active={timeParts.meridiem === m} onClick={() => pickTime({ ...timeParts, meridiem: m })} className="w-[52px] py-3 text-center text-xs font-semibold">
+                        {m}
+                      </Choice>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              {!timeProblem && <p className="mt-2 text-[11px] text-[rgba(245,233,224,0.55)]">{CUSTOM_TIME_HINT} — our team confirms it on call.</p>}
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {(timeProblem || errors.timeSlot) && <p className="mt-2 text-[11px] text-red-300">{timeProblem ?? errors.timeSlot?.message}</p>}
       </section>
 
       {/* 4 · Details */}
