@@ -22,7 +22,9 @@ export function buildSite(settings: SiteContent["settings"]) {
     phonesRaw: [`+${whatsappDigits}`] as readonly string[],
     hours: settings.hours,
     email: settings.email,
-    address: settings.address,
+    // Up to 4 salon addresses; the first is the one on the contact page map.
+    addresses: settings.addresses as readonly string[],
+    address: settings.addresses[0] ?? "",
     socials: {
       instagram: settings.instagram,
       facebook: settings.facebook,

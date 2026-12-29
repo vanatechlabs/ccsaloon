@@ -15,7 +15,6 @@ import {
   Clock,
   Youtube,
 } from "lucide-react";
-import { NAV_LINKS } from "@/data/site";
 import { servicePath } from "@/data/services";
 import { useCatalog, useLocations, useSettings, useSite } from "@/components/content/SiteContentProvider";
 import { HiGlowLogo } from "@/components/brand/HiGlowLogo";
@@ -413,7 +412,7 @@ export function Footer() {
     <>
       <style>{CSS}</style>
 
-      <footer className="ft">
+      <footer id="footer" className="ft">
         {/* top shimmer */}
         <div className="ft-shimmer" />
 
@@ -463,19 +462,28 @@ export function Footer() {
           </div>
 
           {/* Explore */}
-          <div>
-            <h4 className="ft-col-heading">{settings.exploreHeading}</h4>
-            <ul className="ft-nav-list">
-              {NAV_LINKS.map((l) => (
-                <li key={l.to}>
-                  <Link href={l.to} className="ft-nav-link">
-                    {l.label}
-                    <ArrowUpRight size={11} strokeWidth={2} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {settings.exploreLinks.length > 0 && (
+            <div>
+              <h4 className="ft-col-heading">{settings.exploreHeading}</h4>
+              <ul className="ft-nav-list">
+                {settings.exploreLinks.map((l, i) => (
+                  <li key={`${l.href}-${i}`}>
+                    {l.href.startsWith("/") ? (
+                      <Link href={l.href} className="ft-nav-link">
+                        {l.label}
+                        <ArrowUpRight size={11} strokeWidth={2} />
+                      </Link>
+                    ) : (
+                      <a href={l.href} className="ft-nav-link" {...(/^https?:/i.test(l.href) && { target: "_blank", rel: "noopener noreferrer" })}>
+                        {l.label}
+                        <ArrowUpRight size={11} strokeWidth={2} />
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Services */}
           <div>
@@ -531,8 +539,10 @@ export function Footer() {
                   <MapPin size={14} strokeWidth={1.5} />
                 </div>
                 <div>
-                  <span className="ft-contact-label">Location</span>
-                  <span className="ft-contact-value">{SITE.address}</span>
+                  <span className="ft-contact-label">{SITE.addresses.length > 1 ? "Locations" : "Location"}</span>
+                  {SITE.addresses.map((address, i) => (
+                    <span key={i} className={`ft-contact-value${i > 0 ? " mt-2" : ""}`}>{address}</span>
+                  ))}
                 </div>
               </li>
 
