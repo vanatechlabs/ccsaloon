@@ -28,7 +28,7 @@ export function TimelineSection({ content }: { content: { eyebrow: string; headi
     <section
       ref={ref}
       className="relative overflow-hidden rounded-xl bg-[#1d1510] px-6 py-14"
-      style={{ fontFamily: "'Jost', sans-serif" }}
+      style={{ fontFamily: "var(--font-sans)" }}
     >
       <style>{`
         .hover-bg-img {
@@ -71,7 +71,7 @@ export function TimelineSection({ content }: { content: { eyebrow: string; headi
       {/* Heading */}
       <h2
         className="text-center text-[40px] font-light leading-tight text-[#f5e9e0] mb-2"
-        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        style={{ fontFamily: "var(--font-sans)" }}
       >
         <GoldText text={content.heading} highlight={content.highlight} className="italic text-[#ce8c5e]" />
       </h2>
@@ -140,13 +140,13 @@ function TimelineCard({ year, title, desc, image, inView, index }: { year: strin
       <div className="relative z-10">
         <p
           className="mb-1 text-[32px] font-light leading-none text-[#c58d64]"
-          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          style={{ fontFamily: "var(--font-sans)" }}
         >
           {year}
         </p>
         <h4
           className="mb-3 text-[17px] font-semibold leading-snug text-[#f5e9e0]"
-          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          style={{ fontFamily: "var(--font-sans)" }}
         >
           {title}
         </h4>

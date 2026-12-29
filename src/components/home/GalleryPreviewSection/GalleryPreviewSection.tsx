@@ -12,7 +12,7 @@ export function GalleryPreviewSection({ content }: { content: SiteContent["galle
   return (
     <section
       className="relative overflow-hidden rounded-xl bg-[#1d1510] px-6 py-14"
-      style={{ fontFamily: "'Jost', sans-serif" }}
+      style={{ fontFamily: "var(--font-sans)" }}
     >
       {/* Radial glow */}
       <div
@@ -36,7 +36,7 @@ export function GalleryPreviewSection({ content }: { content: SiteContent["galle
       {/* Heading */}
       <h2
         className="text-center text-[48px] font-light leading-tight text-[#f5e9e0] mb-2"
-        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        style={{ fontFamily: "var(--font-sans)" }}
       >
         {words.join(" ")}{last && <> <em className="italic text-[#ce8c5e]">{last}</em></>}
       </h2>
@@ -121,7 +121,7 @@ function PinCard({ src, title, tag }: { src: string; title: string; tag: string 
         </p>
         <p
           className="text-[15px] font-light leading-tight text-[#f5e9e0]"
-          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          style={{ fontFamily: "var(--font-sans)" }}
         >
           {title}
         </p>

@@ -23,12 +23,11 @@ import { NCR_PATH, cityPath } from "@/data/locations";
 // ─── STYLES ──────────────────────────────────────────────────────────────────
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
 
   .ft {
     position: relative;
     background: #1f1712;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     overflow: hidden;
   }
 
@@ -89,7 +88,7 @@ const CSS = `
     background: rgba(197,141,100,0.4);
   }
   .ft-cta-heading {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.6rem, 3.5vw, 2.4rem);
     font-weight: 600;
     color: #f2e2d7;
@@ -112,7 +111,7 @@ const CSS = `
     padding: 0.75rem 1.6rem;
     background: linear-gradient(135deg, #c58d64, #ae7348);
     color: #1f1712;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.15em;
@@ -135,7 +134,7 @@ const CSS = `
     padding: 0.75rem 1.6rem;
     background: transparent;
     color: #c58d64;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.15em;
@@ -184,7 +183,7 @@ const CSS = `
     border: 1px solid rgba(197,141,100,0.35);
     background: rgba(197,141,100,0.05);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-sans);
     font-size: 1.1rem;
     font-weight: 600;
     color: #c58d64;
@@ -193,7 +192,7 @@ const CSS = `
   }
   .ft-logo-text { line-height: 1; }
   .ft-logo-name {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-sans);
     font-size: 1.1rem;
     font-weight: 600;
     color: #f2e2d7;
@@ -211,7 +210,7 @@ const CSS = `
   }
 
   .ft-tagline {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-sans);
     font-size: 1rem;
     font-style: italic;
     font-weight: 400;
@@ -249,7 +248,7 @@ const CSS = `
 
   /* ── Column shared ── */
   .ft-col-heading {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.38em;

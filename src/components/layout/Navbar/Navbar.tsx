@@ -90,7 +90,7 @@ export function Navbar() {
                     "text-[11px] xl:text-[13px] uppercase tracking-[0.1em] xl:tracking-[0.15em] font-medium transition-all duration-300 relative group whitespace-nowrap",
                     pathname === link.to ? "text-[var(--gold-light)]" : "text-white hover:text-[var(--gold-light)]"
                   )}
-                  style={{ fontFamily: "'Roboto', sans-serif" }}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {link.label}
                   <span className={cn(
@@ -112,7 +112,7 @@ export function Navbar() {
                     ? "border-white/40 text-white hover:bg-white hover:text-black bg-transparent"
                     : "border-[var(--gold)]/50 text-[var(--gold)] hover:bg-[var(--gold)] hover:text-black bg-transparent"
                 )}
-                style={{ fontFamily: "'Roboto', sans-serif" }}
+                style={{ fontFamily: "var(--font-sans)" }}
               >
                 Book Appointment
               </button>
@@ -151,7 +151,7 @@ export function Navbar() {
                 <div className="flex items-center justify-between p-6 border-b border-white/10">
                   <span
                     className="text-lg font-semibold tracking-wider uppercase"
-                    style={{ fontFamily: "'Roboto', sans-serif" }}
+                    style={{ fontFamily: "var(--font-sans)" }}
                   >
                     Menu
                   </span>
@@ -168,7 +168,7 @@ export function Navbar() {
                         href={link.to}
                         onClick={() => setIsMobileMenuOpen(false)}
                         className="text-base uppercase tracking-[0.12em] font-medium py-3 border-b border-white/10 hover:text-[var(--gold)] transition-colors"
-                        style={{ fontFamily: "'Roboto', sans-serif" }}
+                        style={{ fontFamily: "var(--font-sans)" }}
                       >
                         {link.label}
                       </Link>
@@ -182,7 +182,7 @@ export function Navbar() {
                         openBooking();
                       }}
                       className="w-full flex items-center justify-center rounded-none uppercase text-xs tracking-[0.15em] font-semibold h-11 bg-[var(--gold)] hover:bg-[var(--gold)]/90 text-black"
-                      style={{ fontFamily: "'Roboto', sans-serif" }}
+                      style={{ fontFamily: "var(--font-sans)" }}
                     >
                       Book Appointment
                     </button>
@@ -192,7 +192,7 @@ export function Navbar() {
                 <div className="p-6 border-t border-white/10 bg-black/40">
                   <p
                     className="text-xs text-white/50 uppercase tracking-wider"
-                    style={{ fontFamily: "'Roboto', sans-serif" }}
+                    style={{ fontFamily: "var(--font-sans)" }}
                   >
                     HiGlow · beauty &amp; salon …by CityCalls
                   </p>

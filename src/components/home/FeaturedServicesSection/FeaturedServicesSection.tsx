@@ -35,7 +35,7 @@ export function FeaturedServicesSection({ content }: { content: SiteContent["fea
 
         <h2
           className="font-display text-[clamp(42px,6vw,72px)] font-light text-[#efeae6] leading-[1.1] tracking-tight mb-5"
-          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          style={{ fontFamily: "var(--font-sans)" }}
         >
           <Highlighted text={content.heading} highlight={content.highlight} as="em" className="italic text-[#b88d6f]" />
         </h2>
@@ -80,7 +80,7 @@ export function FeaturedServicesSection({ content }: { content: SiteContent["fea
                 {/* Card number */}
                 <span
                   className="absolute top-6 right-6 font-light text-[14px] tracking-[0.2em] text-[#b88d6f]/50 group-hover:text-[#b88d6f]/90 transition-colors duration-400"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   0{i + 1}
                 </span>
@@ -92,7 +92,7 @@ export function FeaturedServicesSection({ content }: { content: SiteContent["fea
                   </span>
                   <h3
                     className="text-[34px] font-light text-[#efeae6] leading-[1.15] mb-2"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    style={{ fontFamily: "var(--font-sans)" }}
                   >
                     {s.title}
                   </h3>

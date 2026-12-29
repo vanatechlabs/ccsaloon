@@ -2,8 +2,6 @@
 
 // HiGlow — ServicesFaqSection.tsx (Premium Redesign)
 // Dependencies: lucide-react, framer-motion, React 18+
-// Google Fonts in index.html / layout.tsx:
-// <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 
 import { useState } from "react";
 import { Plus, Minus, Sparkles } from "lucide-react";
@@ -47,7 +45,6 @@ const FAQS = [
 // ─── STYLES ──────────────────────────────────────────────────────────────────
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
 
   .faq-section {
     background: #18120e;
@@ -78,7 +75,7 @@ const CSS = `
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 10px;
     font-weight: 400;
     letter-spacing: 0.4em;
@@ -92,7 +89,7 @@ const CSS = `
     border-radius: 50%;
   }
   .faq-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-sans);
     font-size: clamp(2.2rem, 5vw, 3.8rem);
     font-weight: 600;
     color: #f2e2d7;
@@ -173,7 +170,7 @@ const CSS = `
   .faq-q-wrap { display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 0; }
 
   .faq-num {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 400;
     font-style: italic;
@@ -185,7 +182,7 @@ const CSS = `
   .faq-item.open .faq-num { color: #c58d64; }
 
   .faq-q {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-sans);
     font-size: 1.05rem;
     font-weight: 600;
     color: #e1d3c8;
@@ -224,7 +221,7 @@ const CSS = `
   }
 
   .faq-a {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 300;
     color: #a5978e;
@@ -247,13 +244,13 @@ const CSS = `
     z-index: 1;
   }
   .faq-bottom-text {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 300;
     color: rgba(225,211,200,0.45);
   }
   .faq-bottom-link {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 500;
     color: #c58d64;

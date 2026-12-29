@@ -38,7 +38,15 @@ ARG NEXT_PUBLIC_SITE_URL=https://salon.citycalls.in
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN npm run build
+# next/font downloads the Inter font during the build, over the same flaky
+# network: prefer IPv4 here too, and retry the build up to 3 times (a failed
+# font download fails the whole Turbopack build).
+ENV NODE_OPTIONS=--dns-result-order=ipv4first
+RUN for attempt in 1 2 3; do \
+      npm run build && break; \
+      if [ "$attempt" = 3 ]; then exit 1; fi; \
+      echo "next build failed (attempt $attempt/3), retrying in 15s..."; sleep 15; \
+    done
 
 # ---- runner: minimal production image ----
 FROM node:22-alpine AS runner

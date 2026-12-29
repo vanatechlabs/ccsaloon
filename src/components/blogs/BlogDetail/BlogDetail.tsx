@@ -11,7 +11,7 @@ export function BlogDetail({ blog, related }: { blog: BlogPost; related: BlogSum
   const image = mediaUrl(blog.image);
 
   return (
-    <article className="bg-[#1d1510] text-[#f5e9e0] min-h-screen font-['Jost',sans-serif] -mt-[68px] md:-mt-[100px] pt-[68px] md:pt-[100px]">
+    <article className="bg-[#1d1510] text-[#f5e9e0] min-h-screen font-sans -mt-[68px] md:-mt-[100px] pt-[68px] md:pt-[100px]">
       {/* ── Header ── */}
       <header className="relative pt-8 pb-12 lg:pt-10 lg:pb-16 border-b border-[rgba(197,141,100,0.15)]">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-8 bg-gradient-to-b from-transparent to-[#c58d64]" />
@@ -27,7 +27,7 @@ export function BlogDetail({ blog, related }: { blog: BlogPost; related: BlogSum
             <span className="text-[#c58d64]">{blog.category}</span>
           </nav>
 
-          <h1 className="font-['Cormorant_Garamond',serif] text-[clamp(2.2rem,5vw,3.8rem)] font-light leading-[1.1] text-[#f5e9e0] mb-6">
+          <h1 className="font-sans text-[clamp(2.2rem,5vw,3.8rem)] font-light leading-[1.1] text-[#f5e9e0] mb-6">
             {heading}
           </h1>
 
@@ -65,7 +65,7 @@ export function BlogDetail({ blog, related }: { blog: BlogPost; related: BlogSum
 
       {/* ── Article ── */}
       <div className="mx-auto max-w-3xl px-6 py-14 lg:py-20">
-        <p className="mb-10 text-center font-['Cormorant_Garamond',serif] text-xl italic leading-relaxed text-[#c58d64] lg:text-2xl">
+        <p className="mb-10 text-center font-sans text-xl italic leading-relaxed text-[#c58d64] lg:text-2xl">
           {blog.excerpt}
         </p>
 
@@ -95,7 +95,7 @@ export function BlogDetail({ blog, related }: { blog: BlogPost; related: BlogSum
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="border-t border-[rgba(197,141,100,0.12)] bg-[#211812] py-16">
           <div className="mx-auto max-w-5xl px-6">
-            <h2 id="related-heading" className="mb-8 text-center font-['Cormorant_Garamond',serif] text-3xl font-light text-[#f5e9e0]">
+            <h2 id="related-heading" className="mb-8 text-center font-sans text-3xl font-light text-[#f5e9e0]">
               Keep <em className="italic text-[#c58d64]">reading</em>
             </h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -111,7 +111,7 @@ export function BlogDetail({ blog, related }: { blog: BlogPost; related: BlogSum
                   </div>
                   <div className="p-5">
                     <p className="mb-2 text-[9px] font-medium uppercase tracking-[0.25em] text-[rgba(197,141,100,0.7)]">{post.category} · {post.readingMinutes} min</p>
-                    <h3 className="font-['Cormorant_Garamond',serif] text-xl font-light leading-snug text-[#f5e9e0] transition-colors group-hover:text-[#c58d64]">{post.title}</h3>
+                    <h3 className="font-sans text-xl font-light leading-snug text-[#f5e9e0] transition-colors group-hover:text-[#c58d64]">{post.title}</h3>
                     <span className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#c58d64]">
                       Read <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                     </span>

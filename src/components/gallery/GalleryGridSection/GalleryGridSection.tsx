@@ -22,7 +22,7 @@ export function GalleryGridSection({ content }: { content: SiteContent["gallery"
     <>
       <section
         className="relative overflow-hidden bg-[#1d1510] px-6 py-20"
-        style={{ fontFamily: "'Jost', sans-serif" }}
+        style={{ fontFamily: "var(--font-sans)" }}
       >
         {/* Radial glow */}
         <div
@@ -42,7 +42,7 @@ export function GalleryGridSection({ content }: { content: SiteContent["gallery"
 
           <h2
             className="mb-2 text-[40px] font-light leading-tight text-[#f5e9e0]"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            style={{ fontFamily: "var(--font-sans)" }}
           >
             Hand-Picked <em className="italic text-[#ce8c5e]">Transformations</em>
           </h2>
@@ -117,7 +117,7 @@ export function GalleryGridSection({ content }: { content: SiteContent["gallery"
                   </p>
                   <p
                     className="text-[15px] font-light leading-tight text-[#f5e9e0]"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    style={{ fontFamily: "var(--font-sans)" }}
                   >
                     {g.title}
                   </p>

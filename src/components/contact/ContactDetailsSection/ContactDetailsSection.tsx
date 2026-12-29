@@ -16,7 +16,7 @@ export function ContactDetailsSection() {
   return (
     <section
       className="relative overflow-hidden rounded-xl bg-[#1d1510] px-6 py-14"
-      style={{ fontFamily: "'Jost', sans-serif" }}
+      style={{ fontFamily: "var(--font-sans)" }}
     >
       {/* Radial glow */}
       <div
@@ -42,7 +42,7 @@ export function ContactDetailsSection() {
 
           <h2
             className="text-[32px] font-light leading-tight text-[#f5e9e0]"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            style={{ fontFamily: "var(--font-sans)" }}
           >
             Walk in, dial in,{" "}
             <br />

@@ -41,7 +41,6 @@ export function OurStorySection({ content }: { content: OurStoryContent }) {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap');
 
         .os-title-underline {
           height: 0.5px;
@@ -56,7 +55,7 @@ export function OurStorySection({ content }: { content: OurStoryContent }) {
           display: inline-flex;
           align-items: center;
           gap: 12px;
-          font-family: 'Montserrat', sans-serif;
+          font-family: var(--font-sans);
           font-size: 9px;
           font-weight: 600;
           letter-spacing: 0.32em;
@@ -130,13 +129,13 @@ export function OurStorySection({ content }: { content: OurStoryContent }) {
               >
                 <p
                   className="leading-none text-[#b88d6f]"
-                  style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "38px", fontWeight: 300 }}
+                  style={{ fontFamily: "var(--font-sans)", fontSize: "38px", fontWeight: 300 }}
                 >
                   {content.statNumber}
                 </p>
                 <p
                   className="mt-1 text-[8px] font-semibold uppercase tracking-[0.28em] text-[#b88d6f]/50"
-                  style={{ fontFamily: "'Montserrat', sans-serif" }}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {content.statLabel}
                 </p>
@@ -152,7 +151,7 @@ export function OurStorySection({ content }: { content: OurStoryContent }) {
               {/* Vertical ghost label */}
               <span
                 className="pointer-events-none absolute -right-6 top-1/2 -translate-y-1/2 rotate-90 select-none whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.35em] text-[#b88d6f]/15"
-                style={{ fontFamily: "'Montserrat', sans-serif" }}
+                style={{ fontFamily: "var(--font-sans)" }}
               >
                 HiGlow
               </span>
@@ -162,7 +161,7 @@ export function OurStorySection({ content }: { content: OurStoryContent }) {
                 <span className="block h-px w-7 bg-[#b88d6f]/55" />
                 <span
                   className="text-[13px] font-semibold uppercase tracking-[0.38em] text-[#b88d6f]/80"
-                  style={{ fontFamily: "'Montserrat', sans-serif" }}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {content.eyebrow}
                 </span>
@@ -172,7 +171,7 @@ export function OurStorySection({ content }: { content: OurStoryContent }) {
               <h2
                 className="mb-1.5 font-light leading-[1.08] text-[#efeae6]"
                 style={{
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "var(--font-sans)",
                   fontSize: "clamp(38px, 4vw, 56px)",
                 }}
               >
@@ -196,7 +195,7 @@ export function OurStorySection({ content }: { content: OurStoryContent }) {
               <p
                 className="mb-5 border-l border-[#b88d6f]/30 pl-4 font-light italic leading-relaxed text-[#b88d6f]/75"
                 style={{
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "var(--font-sans)",
                   fontSize: "19px",
                   letterSpacing: "0.03em",
                 }}
@@ -209,7 +208,7 @@ export function OurStorySection({ content }: { content: OurStoryContent }) {
               {firstParagraph && (
                 <p
                   className="font-light leading-[1.85] tracking-wide text-[#ffffff]"
-                  style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "13px" }}
+                  style={{ fontFamily: "var(--font-sans)", fontSize: "13px" }}
                 >
                   {firstParagraph}
                 </p>
@@ -227,7 +226,7 @@ export function OurStorySection({ content }: { content: OurStoryContent }) {
                 <p
                   key={i}
                   className="mt-3 font-light leading-[1.85] tracking-wide text-[#ffffff] first:mt-0"
-                  style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "13px" }}
+                  style={{ fontFamily: "var(--font-sans)", fontSize: "13px" }}
                 >
                   {paragraph}
                 </p>

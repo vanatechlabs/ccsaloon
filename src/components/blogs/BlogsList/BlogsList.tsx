@@ -69,7 +69,7 @@ export function BlogsList({ blogs, hero }: { blogs: BlogSummary[]; hero: BlogsHe
 
   return (
     <div
-      className="bg-[#1d1510] text-[#f5e9e0] min-h-screen font-['Jost',sans-serif] -mt-[68px] md:-mt-[100px] pt-[68px] md:pt-[100px]"
+      className="bg-[#1d1510] text-[#f5e9e0] min-h-screen font-sans -mt-[68px] md:-mt-[100px] pt-[68px] md:pt-[100px]"
       style={{
         backgroundImage:
           "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(197,141,100,0.08), transparent)",
@@ -80,7 +80,7 @@ export function BlogsList({ blogs, hero }: { blogs: BlogSummary[]; hero: BlogsHe
         {/* faint background type */}
         <span
           aria-hidden
-          className="pointer-events-none select-none absolute inset-x-0 top-6 text-center font-['Cormorant_Garamond',serif] text-[22vw] leading-none font-light text-[rgba(197,141,100,0.04)] whitespace-nowrap"
+          className="pointer-events-none select-none absolute inset-x-0 top-6 text-center font-sans text-[22vw] leading-none font-light text-[rgba(197,141,100,0.04)] whitespace-nowrap"
         >
           {hero.ghostWord}
         </span>
@@ -92,7 +92,7 @@ export function BlogsList({ blogs, hero }: { blogs: BlogSummary[]; hero: BlogsHe
             <span className="h-px w-8 bg-[#c58d64]/50" />
           </div>
 
-          <h1 className="font-['Cormorant_Garamond',serif] text-[clamp(2.75rem,7vw,5.5rem)] font-light leading-[1.05] text-[#f5e9e0]">
+          <h1 className="font-sans text-[clamp(2.75rem,7vw,5.5rem)] font-light leading-[1.05] text-[#f5e9e0]">
             {hero.titleWhite}{hero.titleGold && " "}
             {hero.titleGold && <em className="italic text-[#c58d64]">{hero.titleGold}</em>}
           </h1>
@@ -132,7 +132,7 @@ export function BlogsList({ blogs, hero }: { blogs: BlogSummary[]; hero: BlogsHe
                 <p className="text-[10px] font-medium tracking-[0.25em] uppercase text-[rgba(197,141,100,0.7)] mb-3">
                   {featured.date} · {featured.category}
                 </p>
-                <h2 className="font-['Cormorant_Garamond',serif] text-2xl md:text-3xl font-light leading-tight text-[#f5e9e0] mb-3 group-hover:text-[#c58d64] transition-colors duration-300">
+                <h2 className="font-sans text-2xl md:text-3xl font-light leading-tight text-[#f5e9e0] mb-3 group-hover:text-[#c58d64] transition-colors duration-300">
                   {featured.title}
                 </h2>
                 <p className="text-[13px] font-light text-[rgba(245,233,224,0.6)] leading-relaxed mb-6 line-clamp-2">
@@ -189,7 +189,7 @@ export function BlogsList({ blogs, hero }: { blogs: BlogSummary[]; hero: BlogsHe
                     href={`/blogs/${blog.slug}`}
                     className="block group-hover:text-[#c58d64] transition-colors duration-300"
                   >
-                    <h2 className="font-['Cormorant_Garamond',serif] text-2xl font-semibold text-[#f5e9e0] mb-3 leading-tight">
+                    <h2 className="font-sans text-2xl font-semibold text-[#f5e9e0] mb-3 leading-tight">
                       {blog.title}
                     </h2>
                   </Link>

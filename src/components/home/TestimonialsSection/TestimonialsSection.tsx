@@ -76,13 +76,12 @@ export function TestimonialsSection({ content }: { content: SiteContent["testimo
         background:
           "linear-gradient(135deg, #1e1611 0%, #261c15 40%, #1e1611 100%)",
         padding: "48px 0 64px",
-        fontFamily: "'Montserrat', sans-serif",
+        fontFamily: "var(--font-sans)",
         position: "relative",
         overflow: "hidden",
       }}
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
 
         .marquee-container {
           overflow: hidden;
@@ -176,7 +175,7 @@ export function TestimonialsSection({ content }: { content: SiteContent["testimo
       <h2
         style={{
           textAlign: "center",
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "var(--font-sans)",
           fontSize: 40,
           fontWeight: 400,
           color: "#f2e9e3",
@@ -235,7 +234,7 @@ function TestimonialCard({
       {/* Opening quote mark */}
       <span
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "var(--font-sans)",
           fontSize: 52,
           lineHeight: 1,
           color: "#c8a083",
@@ -265,7 +264,7 @@ function TestimonialCard({
       {/* Quote */}
       <p
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "var(--font-sans)",
           fontStyle: "italic",
           fontSize: 15,
           lineHeight: 1.75,
@@ -299,7 +298,7 @@ function TestimonialCard({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "var(--font-sans)",
           fontSize: 16,
           color: "#c8a083",
           fontWeight: 500,

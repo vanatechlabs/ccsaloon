@@ -9,7 +9,6 @@ export function AboutHeroSection({ content }: { content: PageHeroContent }) {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap');
 
         @keyframes ah-fadeup {
           from { opacity: 0; transform: translateY(24px); }
@@ -29,7 +28,7 @@ export function AboutHeroSection({ content }: { content: PageHeroContent }) {
         }
 
         .ah-title-plain {
-          font-family: 'Cormorant Garamond', serif;
+          font-family: var(--font-sans);
           display: inline-block;
           font-size: clamp(52px, 8vw, 88px);
           font-weight: 300;
@@ -40,7 +39,7 @@ export function AboutHeroSection({ content }: { content: PageHeroContent }) {
         }
 
         .ah-title-gold {
-          font-family: 'Cormorant Garamond', serif;
+          font-family: var(--font-sans);
           display: inline-block;
           font-size: clamp(52px, 8vw, 88px);
           font-weight: 300;
@@ -56,7 +55,7 @@ export function AboutHeroSection({ content }: { content: PageHeroContent }) {
         }
 
         .ah-subtitle {
-          font-family: 'Cormorant Garamond', serif;
+          font-family: var(--font-sans);
           font-size: clamp(17px, 2vw, 22px);
           font-weight: 300;
           font-style: italic;
@@ -67,7 +66,7 @@ export function AboutHeroSection({ content }: { content: PageHeroContent }) {
         }
 
         .ah-eyebrow {
-          font-family: 'Montserrat', sans-serif;
+          font-family: var(--font-sans);
           font-size: 14px;
           font-weight: 600;
           letter-spacing: 0.38em;

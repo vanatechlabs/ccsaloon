@@ -26,7 +26,7 @@ export function TopBar() {
         <div className="flex items-center">
           <a
             href={`tel:${SITE.phonesRaw[0]}`}
-            className="flex items-center gap-1.5 pr-3 text-[11px] font-normal tracking-[0.04em] text-white transition-colors hover:text-white/80 font-['Inter',sans-serif]"
+            className="flex items-center gap-1.5 pr-3 text-[11px] font-normal tracking-[0.04em] text-white transition-colors hover:text-white/80 font-sans"
           >
             <Phone className="h-3 w-3 text-[#cd8653]" />
             {SITE.phones[0]}
@@ -36,7 +36,7 @@ export function TopBar() {
         </div>
 
         {/* Center — Hours */}
-        <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white font-['Inter',sans-serif]">
+        <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white font-sans">
           <span className="h-1.5 w-1.5 rounded-full bg-[#cd8653] opacity-60" />
           <Clock className="h-2.5 w-2.5 text-[#cd8653]" />
           {SITE.hours}

@@ -41,7 +41,7 @@ export function Marquee({ phrases = PHRASES }: { phrases?: { text: string; fille
             {/* The phrase — alternates filled / stroke */}
             <span
               style={{
-                fontFamily: "var(--font-display, 'Playfair Display', serif)",
+                fontFamily: "var(--font-sans)",
                 fontSize: "clamp(1.1rem, 2.2vw, 2rem)",
                 letterSpacing: "0.12em",
                 lineHeight: 1,

@@ -40,7 +40,6 @@ export function MissionVisionSection({ content }: { content: MissionVisionConten
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap');
 
         .mv-card {
           background: #1e1611;
@@ -118,7 +117,7 @@ export function MissionVisionSection({ content }: { content: MissionVisionConten
           <span className="h-px w-12 bg-[#b88d6f]/40" />
           <span
             className="text-[14px] font-semibold uppercase tracking-[0.38em] text-[#b88d6f]/70"
-            style={{ fontFamily: "'Montserrat', sans-serif" }}
+            style={{ fontFamily: "var(--font-sans)" }}
           >
             {content.eyebrow}
           </span>
@@ -161,7 +160,7 @@ function MissionCard({ card, inView, index }: { card: MissionCardView; inView: b
         {/* Large faded background letter */}
         <span
           className="pointer-events-none absolute -bottom-5 -right-2.5 select-none leading-none text-[#b88d6f]/[0.04]"
-          style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "180px", fontWeight: 300 }}
+          style={{ fontFamily: "var(--font-sans)", fontSize: "180px", fontWeight: 300 }}
           aria-hidden="true"
         >
           {card.bgLetter}
@@ -173,7 +172,7 @@ function MissionCard({ card, inView, index }: { card: MissionCardView; inView: b
         {/* Tag */}
         <span
           className="mb-3.5 block text-[13px] font-semibold uppercase tracking-[0.32em] text-[#b88d6f]/60"
-          style={{ fontFamily: "'Montserrat', sans-serif" }}
+          style={{ fontFamily: "var(--font-sans)" }}
         >
           {card.tag}
         </span>
@@ -181,7 +180,7 @@ function MissionCard({ card, inView, index }: { card: MissionCardView; inView: b
         {/* Title */}
         <h3
           className="mb-2 font-light leading-[1.05] text-[#efeae6]"
-          style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(34px, 3.5vw, 44px)" }}
+          style={{ fontFamily: "var(--font-sans)", fontSize: "clamp(34px, 3.5vw, 44px)" }}
         >
           {card.title}
         </h3>
@@ -192,7 +191,7 @@ function MissionCard({ card, inView, index }: { card: MissionCardView; inView: b
         {/* Body */}
         <p
           className="font-light italic leading-[1.7] tracking-wide text-[rgba(226,218,212,0.68)]"
-          style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "18px", letterSpacing: "0.02em" }}
+          style={{ fontFamily: "var(--font-sans)", fontSize: "18px", letterSpacing: "0.02em" }}
         >
           {card.body}
         </p>

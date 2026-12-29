@@ -19,7 +19,7 @@ export function ValuesSection({ content }: { content: { eyebrow: string; heading
     : VALUES;
   return (
     <section
-      style={{ fontFamily: "'Jost', sans-serif" }}
+      style={{ fontFamily: "var(--font-sans)" }}
       className="relative overflow-hidden bg-[#1d1510] px-6 py-14 rounded-xl"
     >
       {/* Radial glow */}
@@ -43,7 +43,7 @@ export function ValuesSection({ content }: { content: { eyebrow: string; heading
       {/* Heading */}
       <h2
         className="text-center text-[42px] font-light leading-tight text-[#f5e9e0] mb-2"
-        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        style={{ fontFamily: "var(--font-sans)" }}
       >
         <GoldText text={content.heading} highlight={content.highlight} className="italic text-[#ce8c5e]" />
       </h2>
@@ -76,7 +76,7 @@ export function ValuesSection({ content }: { content: { eyebrow: string; heading
             {/* Number */}
             <span
               className="mb-1 text-[10px] tracking-[0.15em] text-[rgba(197,141,100,0.3)]"
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              style={{ fontFamily: "var(--font-sans)" }}
             >
               {num}
             </span>
@@ -84,7 +84,7 @@ export function ValuesSection({ content }: { content: { eyebrow: string; heading
             {/* Title */}
             <h3
               className="mb-3 text-[23px] font-semibold leading-none text-[#f5e9e0]"
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              style={{ fontFamily: "var(--font-sans)" }}
             >
               {title}
             </h3>

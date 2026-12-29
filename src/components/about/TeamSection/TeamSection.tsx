@@ -13,7 +13,7 @@ export function TeamSection({ content }: { content: { eyebrow: string; heading: 
   return (
     <section
       className="relative overflow-hidden rounded-xl bg-[#1d1510] px-6 py-14"
-      style={{ fontFamily: "'Jost', sans-serif" }}
+      style={{ fontFamily: "var(--font-sans)" }}
     >
       {/* Radial glow */}
       <div
@@ -37,7 +37,7 @@ export function TeamSection({ content }: { content: { eyebrow: string; heading: 
       {/* Heading */}
       <h2
         className="text-center text-[40px] font-light leading-tight text-[#f5e9e0] mb-2"
-        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        style={{ fontFamily: "var(--font-sans)" }}
       >
         <GoldText text={content.heading} highlight={content.highlight} className="italic text-[#ce8c5e]" />
       </h2>
@@ -99,7 +99,7 @@ function TeamCard({
         </p>
         <h3
           className="text-[20px] font-semibold leading-tight text-[#f5e9e0] mb-1"
-          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          style={{ fontFamily: "var(--font-sans)" }}
         >
           {name}
         </h3>

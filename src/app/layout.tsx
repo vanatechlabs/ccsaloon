@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar/Navbar";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { SocialSidebar } from "@/components/layout/SocialSidebar/SocialSidebar";
@@ -12,6 +13,14 @@ import { buildLocations } from "@/data/locations";
 import { getContent } from "@/lib/content";
 import { mediaUrl } from "@/lib/media";
 import "./globals.css";
+
+// One font for the whole site, as on the ClapPro (Help Now) website: Inter.
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   themeColor: "#3c3127",
@@ -84,22 +93,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   };
   return (
     // data-scroll-behavior: page changes jump instantly, not through the smooth scroll.
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* Loaded as <link> (not a CSS @import): Next's CSS pipeline drops the
-            Lato @import, and components reference these families by name. */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
-        />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
-        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       {/* Browser extensions (e.g. ColorZilla adds cz-shortcut-listen) put attributes on
