@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { BLOGS } from "@/data/blogs";
+import { blogDate, type BlogSummary } from "@/lib/blogs";
+import { mediaUrl } from "@/lib/media";
+
+export interface BlogsHeroContent {
+  eyebrow: string;
+  titleWhite: string;
+  titleGold: string;
+  ghostWord: string;
+  subtitle: string;
+}
 
 const GOLD = "#c58d64";
 const CREAM = "#f5e9e0";
@@ -44,8 +53,19 @@ function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; 
   );
 }
 
-export function BlogsList() {
-  const [featured, ...rest] = BLOGS;
+// Admin → Website Section → Blogs → HiGlow (articles) and HiGlow → Blogs Page Banner (heading).
+export function BlogsList({ blogs, hero }: { blogs: BlogSummary[]; hero: BlogsHeroContent }) {
+  const items = blogs.map((b) => ({
+    id: b._id,
+    slug: b.slug,
+    title: b.title,
+    excerpt: b.excerpt,
+    category: b.category,
+    image: mediaUrl(b.image),
+    alt: b.imageAlt || b.title,
+    date: [blogDate(b.publishedAt), `${b.readingMinutes} min read`].filter(Boolean).join(" · "),
+  }));
+  const [featured, ...rest] = items;
 
   return (
     <div
@@ -62,27 +82,30 @@ export function BlogsList() {
           aria-hidden
           className="pointer-events-none select-none absolute inset-x-0 top-6 text-center font-['Cormorant_Garamond',serif] text-[22vw] leading-none font-light text-[rgba(197,141,100,0.04)] whitespace-nowrap"
         >
-          Journal
+          {hero.ghostWord}
         </span>
 
         <div className="relative">
           <div className="mx-auto mb-6 flex w-fit items-center gap-3 text-[14px] font-medium tracking-[0.4em] uppercase text-[#c58d64]">
             <span className="h-px w-8 bg-[#c58d64]/50" />
-            Insights &amp; Trends
+            {hero.eyebrow}
             <span className="h-px w-8 bg-[#c58d64]/50" />
           </div>
 
           <h1 className="font-['Cormorant_Garamond',serif] text-[clamp(2.75rem,7vw,5.5rem)] font-light leading-[1.05] text-[#f5e9e0]">
-            The HiGlow{" "}
-            <em className="italic text-[#c58d64]">Journal</em>
+            {hero.titleWhite}{hero.titleGold && " "}
+            {hero.titleGold && <em className="italic text-[#c58d64]">{hero.titleGold}</em>}
           </h1>
 
           <p className="mt-6 text-[12px] sm:text-[13px] font-light tracking-[0.05em] text-[rgba(245,233,224,0.55)] max-w-xl mx-auto leading-relaxed">
-            Notes on beauty rituals, seasonal trends and the craft behind
-            every appointment — written by the HiGlow team.
+            {hero.subtitle}
           </p>
         </div>
       </header>
+
+      {!featured && (
+        <p className="px-6 pb-24 text-center text-sm text-[rgba(245,233,224,0.55)]">New articles are on their way — check back soon.</p>
+      )}
 
       {/* ── Featured Post ── */}
       {featured && (
@@ -95,7 +118,7 @@ export function BlogsList() {
               <div className="relative aspect-[4/3] md:aspect-auto md:h-[280px] overflow-hidden">
                 <img
                   src={featured.image}
-                  alt={featured.title}
+                  alt={featured.alt}
                   className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
                   loading="lazy"
                 />
@@ -148,7 +171,7 @@ export function BlogsList() {
                 >
                   <img
                     src={blog.image}
-                    alt={blog.title}
+                    alt={blog.alt}
                     className="w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                     loading="lazy"
                   />

@@ -19,11 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Photos: Admin → HiGlow → Gallery.
 export default async function GalleryPage() {
-  const { gallery } = await getContent();
+  const { gallery, galleryHero } = await getContent();
   return (
     <>
       <SeoSchema path={"/gallery"} />
-      <GalleryHeroSection />
+      <GalleryHeroSection content={galleryHero} />
       <GalleryGridSection content={gallery} />
     </>
   );

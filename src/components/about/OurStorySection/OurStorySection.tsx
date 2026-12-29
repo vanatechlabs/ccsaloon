@@ -3,9 +3,27 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { RevealText } from "@/components/ui/RevealText/RevealText";
-const aboutInterior = "/assets/about-interior.jpg";
+import { mediaUrl } from "@/lib/media";
+import { GoldText } from "../GoldText";
 
-export function OurStorySection() {
+export interface OurStoryContent {
+  image: string;
+  imageAlt: string;
+  statNumber: string;
+  statLabel: string;
+  eyebrow: string;
+  headingLine1: string;
+  headingLine2: string;
+  highlight: string;
+  lead: string;
+  paragraphs: string[];
+  buttonLabel: string;
+  buttonLink: string;
+}
+
+// Admin → Website Section → HiGlow → About Page → Our Story.
+export function OurStorySection({ content }: { content: OurStoryContent }) {
+  const [firstParagraph, ...moreParagraphs] = content.paragraphs;
   const lineRef = useRef<HTMLDivElement>(null);
   const [lineActive, setLineActive] = useState(false);
 
@@ -97,14 +115,15 @@ export function OurStorySection() {
                 <div className="absolute -bottom-4 -right-4 h-12 w-12 border-b border-r border-[#b88d6f]/60 pointer-events-none" />
 
                 <img
-                  src={aboutInterior}
-                  alt="Our atelier"
+                  src={mediaUrl(content.image) || "/assets/about-interior.jpg"}
+                  alt={content.imageAlt || content.eyebrow}
                   loading="lazy"
                   className="h-[500px] w-full object-cover brightness-90 saturate-[0.85]"
                 />
               </div>
 
               {/* Floating stat badge */}
+              {content.statNumber && (
               <div
                 className="absolute -left-5 bottom-8 border border-[#b88d6f]/30 bg-[#1a130e] px-5 py-3.5"
                 style={{ zIndex: 10 }}
@@ -113,15 +132,16 @@ export function OurStorySection() {
                   className="leading-none text-[#b88d6f]"
                   style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "38px", fontWeight: 300 }}
                 >
-                  10+
+                  {content.statNumber}
                 </p>
                 <p
                   className="mt-1 text-[8px] font-semibold uppercase tracking-[0.28em] text-[#b88d6f]/50"
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
                 >
-                  Years of Artistry
+                  {content.statLabel}
                 </p>
               </div>
+              )}
             </div>
           </RevealText>
 
@@ -144,7 +164,7 @@ export function OurStorySection() {
                   className="text-[13px] font-semibold uppercase tracking-[0.38em] text-[#b88d6f]/80"
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
                 >
-                  Our Story
+                  {content.eyebrow}
                 </span>
               </div>
 
@@ -156,10 +176,13 @@ export function OurStorySection() {
                   fontSize: "clamp(38px, 4vw, 56px)",
                 }}
               >
-                Built on artistry,
-                <br />
-                refined by{" "}
-                <em className="italic text-[#b88d6f]" style={{ fontStyle: "italic" }}>time</em>
+                {content.headingLine1}
+                {content.headingLine2 && (
+                  <>
+                    <br />
+                    <GoldText text={content.headingLine2} highlight={content.highlight} className="italic text-[#b88d6f]" />
+                  </>
+                )}
               </h2>
 
               {/* Animated underline */}
@@ -169,6 +192,7 @@ export function OurStorySection() {
               />
 
               {/* Lead quote */}
+              {content.lead && (
               <p
                 className="mb-5 border-l border-[#b88d6f]/30 pl-4 font-light italic leading-relaxed text-[#b88d6f]/75"
                 style={{
@@ -177,39 +201,45 @@ export function OurStorySection() {
                   letterSpacing: "0.03em",
                 }}
               >
-                A studio born from love for craft.
+                {content.lead}
               </p>
+              )}
 
-              {/* Body */}
-              <p
-                className="font-light leading-[1.85] tracking-wide text-[#ffffff]"
-                style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "13px" }}
-              >
-                HiGlow began as a quiet dream — to build a sanctuary where women could
-                feel pampered, understood and genuinely transformed. A decade later, we are one
-                of the most loved luxury salons in the country.
-              </p>
+              {/* Body: the first paragraph, an ornament, then the rest */}
+              {firstParagraph && (
+                <p
+                  className="font-light leading-[1.85] tracking-wide text-[#ffffff]"
+                  style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "13px" }}
+                >
+                  {firstParagraph}
+                </p>
+              )}
 
-              {/* Ornament divider */}
-              <div className="my-6 flex items-center gap-2.5 opacity-35">
-                <span className="block h-px w-10 bg-[#b88d6f]" />
-                <span className="block h-1 w-1 rotate-45 bg-[#b88d6f]" />
-                <span className="block h-px w-10 bg-[#b88d6f]" />
-              </div>
+              {moreParagraphs.length > 0 && (
+                <div className="my-6 flex items-center gap-2.5 opacity-35">
+                  <span className="block h-px w-10 bg-[#b88d6f]" />
+                  <span className="block h-1 w-1 rotate-45 bg-[#b88d6f]" />
+                  <span className="block h-px w-10 bg-[#b88d6f]" />
+                </div>
+              )}
 
-              <p
-                className="font-light leading-[1.85] tracking-wide text-[#ffffff]"
-                style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "13px" }}
-              >
-                Our team is trained internationally, our products are sourced globally, and our
-                standards stay obsessively local — to you.
-              </p>
+              {moreParagraphs.map((paragraph, i) => (
+                <p
+                  key={i}
+                  className="mt-3 font-light leading-[1.85] tracking-wide text-[#ffffff] first:mt-0"
+                  style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "13px" }}
+                >
+                  {paragraph}
+                </p>
+              ))}
 
               {/* CTA */}
-              <Link href="/services" className="os-cta mt-8 inline-flex">
-                Our Services
-                <span className="os-arrow" />
-              </Link>
+              {content.buttonLabel && (
+                <Link href={content.buttonLink || "/services"} className="os-cta mt-8 inline-flex">
+                  {content.buttonLabel}
+                  <span className="os-arrow" />
+                </Link>
+              )}
             </div>
           </RevealText>
 

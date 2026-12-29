@@ -1,9 +1,11 @@
 "use client";
 
 import { Parallax } from "@/components/ui/ClientParallax/ClientParallax";
-const servicesBg = "/assets/banner/servicesbg.jpg";
+import type { PageHeroContent } from "@/lib/content";
+import { mediaUrl } from "@/lib/media";
 
-export function ServicesHeroSection() {
+// Text and image: Admin → Website Section → HiGlow (page banner).
+export function ServicesHeroSection({ content }: { content: PageHeroContent }) {
   return (
     <>
       <style>{`
@@ -70,7 +72,7 @@ export function ServicesHeroSection() {
 
       <section className="relative -mt-[68px] h-[80vh] overflow-hidden md:-mt-[100px]">
         <Parallax
-          bgImage={servicesBg}
+          bgImage={mediaUrl(content.image) || "/assets/banner/servicesbg.jpg"}
           strength={350}
           bgImageStyle={{ objectFit: "cover", objectPosition: "center 30%" }}
         >
@@ -106,14 +108,14 @@ export function ServicesHeroSection() {
               {/* Eyebrow */}
               <div className="flex items-center justify-center gap-3 mb-6">
                 <span className="block w-12 h-px bg-[#c69571] opacity-70" />
-                <span className="ah-eyebrow">Our Services</span>
+                <span className="ah-eyebrow">{content.eyebrow}</span>
                 <span className="block w-12 h-px bg-[#c69571] opacity-70" />
               </div>
 
               {/* Title */}
-              <h1 className="mb-6 whitespace-nowrap">
-                <span className="ah-title-plain">Luxury,</span>{" "}
-                <span className="ah-title-gold !mb-0">Service By Service</span>
+              <h1 className="mb-6 md:whitespace-nowrap">
+                <span className="ah-title-plain">{content.titleWhite}</span>{" "}
+                {content.titleGold && <span className="ah-title-gold !mb-0">{content.titleGold}</span>}
               </h1>
 
               {/* Gold ornament divider */}
@@ -124,10 +126,7 @@ export function ServicesHeroSection() {
               </div>
 
               {/* Subtitle */}
-              <p className="ah-subtitle mx-auto max-w-lg">
-                Transparent pricing. Premium products.<br className="hidden md:block" />
-                Senior artistry.
-              </p>
+              {content.subtitle && <p className="ah-subtitle mx-auto max-w-lg">{content.subtitle}</p>}
             </div>
           </div>
         </Parallax>

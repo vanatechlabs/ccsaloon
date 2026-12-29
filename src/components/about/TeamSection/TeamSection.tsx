@@ -3,9 +3,12 @@
 import { SectionHeading } from "@/components/ui/SectionHeading/SectionHeading";
 import { TEAM } from "@/data/team";
 import { mediaUrl } from "@/lib/media";
+import { GoldText } from "../GoldText";
 
 // Admin → HiGlow → About Page → Team.
-export function TeamSection({ team }: { team?: { name: string; role: string; experience: string; image: string }[] }) {
+// Admin → Website Section → HiGlow → About Page → Our Team.
+export function TeamSection({ content }: { content: { eyebrow: string; heading: string; highlight: string; subtitle: string; team: { name: string; role: string; experience: string; image: string }[] } }) {
+  const { team } = content;
   const members = team ? team.map((m) => ({ ...m, image: mediaUrl(m.image) })) : TEAM;
   return (
     <section
@@ -26,7 +29,7 @@ export function TeamSection({ team }: { team?: { name: string; role: string; exp
       <div className="flex items-center justify-center gap-3 mb-4">
         <span className="h-px w-8 bg-[rgba(197,141,100,0.45)]" />
         <span className="text-[14px] font-medium tracking-[0.22em] uppercase text-[#c58d64]">
-          Meet The Team
+          {content.eyebrow}
         </span>
         <span className="h-px w-8 bg-[rgba(197,141,100,0.45)]" />
       </div>
@@ -36,10 +39,10 @@ export function TeamSection({ team }: { team?: { name: string; role: string; exp
         className="text-center text-[40px] font-light leading-tight text-[#f5e9e0] mb-2"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
       >
-        Artists Behind <em className="italic text-[#ce8c5e]">The Magic</em>
+        <GoldText text={content.heading} highlight={content.highlight} className="italic text-[#ce8c5e]" />
       </h2>
       <p className="text-center text-xs font-light tracking-widest text-[rgba(245,233,224,0.3)] mb-10">
-        Each hand. Each eye. Each vision — curated.
+        {content.subtitle}
       </p>
 
       {/* Cards */}

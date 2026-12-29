@@ -21,18 +21,18 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-// Values, journey and team: Admin → HiGlow → About Page.
+// Every section: Admin → Website Section → HiGlow → About Page.
 export default async function AboutPage() {
-  const { aboutPage } = await getContent();
+  const c = await getContent();
   return (
     <>
       <SeoSchema path={"/about"} />
-      <AboutHeroSection />
-      <OurStorySection />
-      <MissionVisionSection />
-      {aboutPage.values.length > 0 && <ValuesSection values={aboutPage.values} />}
-      {aboutPage.timeline.length > 0 && <TimelineSection timeline={aboutPage.timeline} />}
-      {aboutPage.team.length > 0 && <TeamSection team={aboutPage.team} />}
+      <AboutHeroSection content={c.aboutHero} />
+      {c.aboutStory.visible && <OurStorySection content={c.aboutStory} />}
+      {c.aboutMission.visible && c.aboutMission.cards.length > 0 && <MissionVisionSection content={c.aboutMission} />}
+      {c.aboutValues.visible && c.aboutValues.values.length > 0 && <ValuesSection content={c.aboutValues} />}
+      {c.aboutJourney.visible && c.aboutJourney.timeline.length > 0 && <TimelineSection content={c.aboutJourney} />}
+      {c.aboutTeam.visible && c.aboutTeam.team.length > 0 && <TeamSection content={c.aboutTeam} />}
       {/* <AboutCTASection /> — hidden on the live site */}
     </>
   );

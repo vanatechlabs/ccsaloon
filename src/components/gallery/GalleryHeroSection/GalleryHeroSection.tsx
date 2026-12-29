@@ -1,9 +1,11 @@
 "use client";
 
 import { Parallax } from "@/components/ui/ClientParallax/ClientParallax";
-const galleryBg = "/assets/banner/gallerybg.jpg";
+import type { PageHeroContent } from "@/lib/content";
+import { mediaUrl } from "@/lib/media";
 
-export function GalleryHeroSection() {
+// Text and image: Admin → Website Section → HiGlow (page banner).
+export function GalleryHeroSection({ content }: { content: PageHeroContent }) {
   return (
     <>
       <style>{`
@@ -59,7 +61,7 @@ export function GalleryHeroSection() {
 
       <section className="relative -mt-[68px] h-[80vh] overflow-hidden md:-mt-[100px]">
         <Parallax
-          bgImage={galleryBg}
+          bgImage={mediaUrl(content.image) || "/assets/banner/gallerybg.jpg"}
           strength={300}
           bgImageStyle={{ objectFit: "cover", objectPosition: "center 30%" }}
         >
@@ -95,15 +97,16 @@ export function GalleryHeroSection() {
               {/* Eyebrow */}
               <div className="flex items-center justify-center gap-3 mb-6">
                 <span className="block w-12 h-px bg-[#c69571] opacity-70" />
-                <span className="ah-eyebrow">Gallery</span>
+                <span className="ah-eyebrow">{content.eyebrow}</span>
                 <span className="block w-12 h-px bg-[#c69571] opacity-70" />
               </div>
 
               {/* Title */}
-              <h1 className="mb-0 whitespace-nowrap">
-                <span className="ah-title-plain">Moments In</span>{" "}
-                <span className="ah-title-gold !mb-0">Gold</span>
+              <h1 className="mb-0 md:whitespace-nowrap">
+                <span className="ah-title-plain">{content.titleWhite}</span>{" "}
+                {content.titleGold && <span className="ah-title-gold !mb-0">{content.titleGold}</span>}
               </h1>
+              {content.subtitle && <p className="ah-subtitle mx-auto mt-6 max-w-lg">{content.subtitle}</p>}
             </div>
           </div>
         </Parallax>

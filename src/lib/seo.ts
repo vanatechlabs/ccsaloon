@@ -37,7 +37,7 @@ export async function fetchSeo(path: string): Promise<HiGlowSeoMeta | null> {
 
 // Pulls property/name → content out of the admin's pasted OG / Twitter tags,
 // written either as <meta> tags or as one "key: value" per line.
-function parseMetaTags(html?: string): Record<string, string> {
+export function parseMetaTags(html?: string): Record<string, string> {
   const tags: Record<string, string> = {};
   if (!html) return tags;
   for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {

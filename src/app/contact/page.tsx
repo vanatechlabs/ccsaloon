@@ -19,11 +19,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Address, phone, email, hours and socials: Admin → HiGlow → Footer.
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { contactHero } = await getContent();
   return (
     <>
       <SeoSchema path={"/contact"} />
-      <ContactHeroSection />
+      <ContactHeroSection content={contactHero} />
       <ContactDetailsSection />
       <ContactMapSection />
     </>

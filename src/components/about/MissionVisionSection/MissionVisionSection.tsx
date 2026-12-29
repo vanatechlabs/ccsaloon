@@ -2,40 +2,41 @@
 
 import { RevealText } from "@/components/ui/RevealText/RevealText";
 import { GALLERY } from "@/data/gallery";
+import { mediaUrl } from "@/lib/media";
 import { useInView } from "react-intersection-observer";
 import { useState } from "react";
 
-const CARDS = [
-  {
-    tag: "Our Mission",
-    bgLetter: "M",
-    title: <>The art of<br /><em className="italic text-[#b88d6f]">celebration</em></>,
-    body: "To celebrate every woman through the art of beauty, blending world-class technique with warm, intentional hospitality.",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </svg>
-    ),
-    image: GALLERY[3].src,
-  },
-  {
-    tag: "Our Vision",
-    bgLetter: "V",
-    title: <>Luxury,<br /><em className="italic text-[#b88d6f]">redefined</em></>,
-    body: "To redefine what luxury beauty feels like in India — intimate, inclusive, and quietly opulent.",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="12" y1="8" x2="12" y2="12" />
-        <line x1="12" y1="16" x2="12.01" y2="16" />
-      </svg>
-    ),
-    image: GALLERY[4].src,
-  },
-];
+const svg = (children: React.ReactNode) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
+    {children}
+  </svg>
+);
 
-export function MissionVisionSection() {
+const ICONS: Record<string, React.ReactNode> = {
+  shield: svg(<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />),
+  eye: svg(<><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></>),
+  target: svg(<><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></>),
+  heart: svg(<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />),
+  sparkles: svg(<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />),
+  star: svg(<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" />),
+};
+
+export interface MissionVisionContent {
+  eyebrow: string;
+  cards: { tag: string; titleLine1: string; titleGold: string; text: string; image: string; letter: string; icon: string }[];
+}
+
+// Admin → Website Section → HiGlow → About Page → Mission & Vision.
+export function MissionVisionSection({ content }: { content: MissionVisionContent }) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.25 });
+  const cards = content.cards.map((c, i) => ({
+    tag: c.tag,
+    bgLetter: c.letter,
+    title: <>{c.titleLine1}{c.titleGold && <><br /><em className="italic text-[#b88d6f]">{c.titleGold}</em></>}</>,
+    body: c.text,
+    icon: ICONS[c.icon] ?? ICONS.sparkles,
+    image: mediaUrl(c.image) || GALLERY[(i + 3) % GALLERY.length].src,
+  }));
   return (
     <>
       <style>{`
@@ -119,7 +120,7 @@ export function MissionVisionSection() {
             className="text-[14px] font-semibold uppercase tracking-[0.38em] text-[#b88d6f]/70"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            What Drives Us
+            {content.eyebrow}
           </span>
           <span className="h-px w-12 bg-[#b88d6f]/40" />
         </div>
@@ -129,7 +130,7 @@ export function MissionVisionSection() {
           className="mx-auto grid max-w-4xl grid-cols-1 gap-px md:grid-cols-2"
           style={{ background: "rgba(184,141,111,0.10)", border: "0.5px solid rgba(184,141,111,0.12)" }}
         >
-          {CARDS.map((card, i) => (
+          {cards.map((card, i) => (
             <RevealText key={card.tag} delay={i * 0.12}>
               <MissionCard card={card} inView={inView} index={i} />
             </RevealText>
@@ -140,7 +141,9 @@ export function MissionVisionSection() {
   );
 }
 
-function MissionCard({ card, inView, index }: { card: any; inView: boolean; index: number }) {
+type MissionCardView = { tag: string; bgLetter: string; title: React.ReactNode; body: string; icon: React.ReactNode; image: string };
+
+function MissionCard({ card, inView, index }: { card: MissionCardView; inView: boolean; index: number }) {
   const [loaded, setLoaded] = useState(false);
 
   return (

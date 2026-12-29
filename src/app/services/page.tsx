@@ -19,11 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ServicesPage() {
-  const { faq } = await getContent();
+  const { faq, servicesHero } = await getContent();
   return (
     <>
       <SeoSchema path={"/services"} />
-      <ServicesHeroSection />
+      <ServicesHeroSection content={servicesHero} />
       <ServicesMenuSection />
       {faq.visible && <ServicesFaqSection content={faq} />}
     </>

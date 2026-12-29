@@ -1,6 +1,7 @@
 "use client";
 
 import { Crown, Heart, Eye, Trophy } from "lucide-react";
+import { GoldText } from "../GoldText";
 
 const VALUES = [
   { icon: Crown, title: "Excellence", num: "01", desc: "Nothing leaves our chairs unless it meets a senior stylist's standard." },
@@ -10,7 +11,9 @@ const VALUES = [
 ];
 
 // Admin → HiGlow → About Page → Values (icons in turn).
-export function ValuesSection({ values }: { values?: { title: string; text: string }[] }) {
+// Admin → Website Section → HiGlow → About Page → Our Values.
+export function ValuesSection({ content }: { content: { eyebrow: string; heading: string; highlight: string; subtitle: string; values: { title: string; text: string }[] } }) {
+  const { values } = content;
   const items = values
     ? values.map((v, i) => ({ ...VALUES[i % VALUES.length], title: v.title, desc: v.text, num: String(i + 1).padStart(2, "0") }))
     : VALUES;
@@ -32,7 +35,7 @@ export function ValuesSection({ values }: { values?: { title: string; text: stri
       <div className="flex items-center justify-center gap-3 mb-5">
         <span className="h-px w-9 bg-[rgba(197,141,100,0.45)]" />
         <span className="text-[14px] font-medium tracking-[0.22em] uppercase text-[#c58d64]">
-          Brand Values
+          {content.eyebrow}
         </span>
         <span className="h-px w-9 bg-[rgba(197,141,100,0.45)]" />
       </div>
@@ -42,10 +45,10 @@ export function ValuesSection({ values }: { values?: { title: string; text: stri
         className="text-center text-[42px] font-light leading-tight text-[#f5e9e0] mb-2"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
       >
-        Crafted With <em className="italic text-[#ce8c5e]">Intention</em>
+        <GoldText text={content.heading} highlight={content.highlight} className="italic text-[#ce8c5e]" />
       </h2>
       <p className="text-center text-[12.5px] font-light tracking-widest text-[rgba(245,233,224,0.35)] mb-12">
-        Every visit. Every detail. Every time.
+        {content.subtitle}
       </p>
 
       {/* Cards grid */}

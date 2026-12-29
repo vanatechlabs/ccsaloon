@@ -3,6 +3,7 @@
 import { SectionHeading } from "@/components/ui/SectionHeading/SectionHeading";
 import { GALLERY } from "@/data/gallery";
 import { mediaUrl } from "@/lib/media";
+import { GoldText } from "../GoldText";
 import { useInView } from "react-intersection-observer";
 import { useState } from "react";
 
@@ -15,7 +16,9 @@ const TIMELINE = [
 ];
 
 // Admin → HiGlow → About Page → Journey (alternating sides).
-export function TimelineSection({ timeline }: { timeline?: { year: string; title: string; text: string; image: string }[] }) {
+// Admin → Website Section → HiGlow → About Page → Our Journey.
+export function TimelineSection({ content }: { content: { eyebrow: string; heading: string; highlight: string; subtitle: string; timeline: { year: string; title: string; text: string; image: string }[] } }) {
+  const { timeline } = content;
   const TIMELINE_ITEMS = timeline
     ? timeline.map((t, i) => ({ year: t.year, title: t.title, desc: t.text, side: i % 2 === 0 ? "left" : "right", image: mediaUrl(t.image) || GALLERY[(i + 1) % GALLERY.length].src }))
     : TIMELINE;
@@ -60,7 +63,7 @@ export function TimelineSection({ timeline }: { timeline?: { year: string; title
       <div className="flex items-center justify-center gap-3 mb-4">
         <span className="h-px w-8 bg-[rgba(197,141,100,0.45)]" />
         <span className="text-[14px] font-medium tracking-[0.22em] uppercase text-[#c58d64]">
-          Our Journey
+          {content.eyebrow}
         </span>
         <span className="h-px w-8 bg-[rgba(197,141,100,0.45)]" />
       </div>
@@ -70,10 +73,10 @@ export function TimelineSection({ timeline }: { timeline?: { year: string; title
         className="text-center text-[40px] font-light leading-tight text-[#f5e9e0] mb-2"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
       >
-        A Decade Of <em className="italic text-[#ce8c5e]">Beauty</em>
+        <GoldText text={content.heading} highlight={content.highlight} className="italic text-[#ce8c5e]" />
       </h2>
       <p className="text-center text-xs font-light tracking-widest text-[rgba(245,233,224,0.3)] mb-12">
-        From a single chair to a city institution.
+        {content.subtitle}
       </p>
 
       {/* Timeline grid */}

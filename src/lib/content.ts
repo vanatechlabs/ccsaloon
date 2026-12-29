@@ -5,6 +5,15 @@ import DEFAULTS from "@/data/content.defaults.json";
 // site falls back to its own copy of the default content, so it never breaks.
 export type SiteContent = typeof DEFAULTS;
 
+// A page's top banner (About / Services / Gallery / Contact), from the admin.
+export interface PageHeroContent {
+  eyebrow: string;
+  titleWhite: string;
+  titleGold: string;
+  subtitle: string;
+  image: string;
+}
+
 const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000/api/v1").replace(/\/$/, "");
 export const CONTENT_REVALIDATE_SECONDS = 60;
 

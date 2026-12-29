@@ -32,6 +32,10 @@ COPY . .
 # they must be passed as build args (Coolify: mark the env var as a Build Variable).
 ARG NEXT_PUBLIC_API_BASE_URL=https://api.citycalls.in/api/v1
 ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
+# The address the site is served from (canonical links, sitemap). Set to
+# https://www.higlow.in once that domain points to this app.
+ARG NEXT_PUBLIC_SITE_URL=https://salon.citycalls.in
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN npm run build
